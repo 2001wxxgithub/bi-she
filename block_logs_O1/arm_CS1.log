@@ -1,0 +1,257 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+ Block 0x0 (loop)
+   Address: 0x0 - 0x4
+   Instructions: 2
+   Source lines: [11]
+   0x00000000: cmn    src=['w0']   dst=[]
+   0x00000004: b.lt    src=[]   dst=[]
+
+ Block 0x8 (loop)
+   Address: 0x8 - 0x1c
+   Instructions: 6
+   Source lines: [11]
+   0x00000008: add    src=['w0']   dst=['w10']
+   0x0000000c: mov    src=['wzr']   dst=['w9']
+   0x00000010: mov    src=['wzr']   dst=['w8']
+   0x00000014: bic    src=['w10', 'w10']   dst=['w10']
+   0x00000018: mov    src=[]   dst=['w11']
+   0x0000001c: b    src=[]   dst=[]
+
+ Block 0x20 (loop)
+   Address: 0x20 - 0x28
+   Instructions: 3
+   Source lines: [11]
+   0x00000020: cmp    src=['w10']   dst=['w9']
+   0x00000024: add    src=['w9']   dst=['w9']
+   0x00000028: b.eq    src=[]   dst=[]
+
+ Block 0x2c (loop)
+   Address: 0x2c - 0x30
+   Instructions: 2
+   Source lines: [12]
+   0x0000002c: cmp    src=['w0']   dst=[]
+   0x00000030: b.gt    src=[]   dst=[]
+
+ Block 0x34 (loop)
+   Address: 0x34 - 0x38
+   Instructions: 2
+   Source lines: [12]
+   0x00000034: mov    src=['w0']   dst=['w12']
+   0x00000038: b    src=[]   dst=[]
+
+ Block 0x3c (loop)
+   Address: 0x3c - 0x4c
+   Instructions: 5
+   Source lines: [12, 14]
+   0x0000003c: add    src=['w8']   dst=['w8']
+   0x00000040: orr    src=['w8']   dst=['w8']
+   0x00000044: add    src=['w12']   dst=['w12']
+   0x00000048: cmp    src=['w12']   dst=[]
+   0x0000004c: b.eq    src=[]   dst=[]
+
+ Block 0x50 (loop)
+   Address: 0x50 - 0x54
+   Instructions: 2
+   Source lines: [13]
+   0x00000050: cmp    src=['w12']   dst=[]
+   0x00000054: b.gt    src=[]   dst=[]
+
+ Block 0x58 (loop)
+   Address: 0x58 - 0x5c
+   Instructions: 2
+   Source lines: [13]
+   0x00000058: cmp    src=['w12']   dst=[]
+   0x0000005c: b.le    src=[]   dst=[]
+
+ Block 0x60 (loop)
+   Address: 0x60 - 0x64
+   Instructions: 2
+   Source lines: [13]
+   0x00000060: cmp    src=['w12']   dst=[]
+   0x00000064: b.eq    src=[]   dst=[]
+
+ Block 0x68 (loop)
+   Address: 0x68 - 0x6c
+   Instructions: 2
+   Source lines: [13]
+   0x00000068: cmp    src=['w12']   dst=[]
+   0x0000006c: b.eq    src=[]   dst=[]
+
+ Block 0x70 (loop)
+   Address: 0x70 - 0x74
+   Instructions: 2
+   Source lines: [13]
+   0x00000070: cmp    src=['w12']   dst=[]
+   0x00000074: b.ne    src=[]   dst=[]
+
+ Block 0x78 (loop)
+   Address: 0x78 - 0x80
+   Instructions: 3
+   Source lines: [18]
+   0x00000078: sub    src=['w8']   dst=['w8']
+   0x0000007c: orr    src=['w8', 'w11']   dst=['w8']
+   0x00000080: b    src=[]   dst=[]
+
+ Block 0x84 (loop)
+   Address: 0x84 - 0x88
+   Instructions: 2
+   Source lines: [13]
+   0x00000084: cmp    src=['w12']   dst=[]
+   0x00000088: b.le    src=[]   dst=[]
+
+ Block 0x8c (loop)
+   Address: 0x8c - 0x90
+   Instructions: 2
+   Source lines: [13]
+   0x0000008c: cmp    src=['w12']   dst=[]
+   0x00000090: b.eq    src=[]   dst=[]
+
+ Block 0x94 (loop)
+   Address: 0x94 - 0x98
+   Instructions: 2
+   Source lines: [13]
+   0x00000094: cmp    src=['w12']   dst=[]
+   0x00000098: b.eq    src=[]   dst=[]
+
+ Block 0x9c (loop)
+   Address: 0x9c - 0xa0
+   Instructions: 2
+   Source lines: [13]
+   0x0000009c: cmp    src=['w12']   dst=[]
+   0x000000a0: b.ne    src=[]   dst=[]
+
+ Block 0xa4 (loop)
+   Address: 0xa4 - 0xac
+   Instructions: 3
+   Source lines: [23]
+   0x000000a4: sub    src=['w8']   dst=['w8']
+   0x000000a8: orr    src=['w8']   dst=['w8']
+   0x000000ac: b    src=[]   dst=[]
+
+ Block 0xb0 (loop)
+   Address: 0xb0 - 0xb0
+   Instructions: 1
+   Source lines: [13]
+   0x000000b0: cbz    src=['w12']   dst=[]
+
+ Block 0xb4 (loop)
+   Address: 0xb4 - 0xb8
+   Instructions: 2
+   Source lines: [13]
+   0x000000b4: cmp    src=['w12']   dst=[]
+   0x000000b8: b.ne    src=[]   dst=[]
+
+ Block 0xbc (loop)
+   Address: 0xbc - 0xc4
+   Instructions: 3
+   Source lines: [15, 17]
+   0x000000bc: add    src=['w8']   dst=['w8']
+   0x000000c0: orr    src=['w8']   dst=['w8']
+   0x000000c4: b    src=[]   dst=[]
+
+ Block 0xc8 (loop)
+   Address: 0xc8 - 0xcc
+   Instructions: 2
+   Source lines: [13]
+   0x000000c8: cmp    src=['w12']   dst=[]
+   0x000000cc: b.eq    src=[]   dst=[]
+
+ Block 0xd0 (loop)
+   Address: 0xd0 - 0xd4
+   Instructions: 2
+   Source lines: [13]
+   0x000000d0: cmp    src=['w12']   dst=[]
+   0x000000d4: b.ne    src=[]   dst=[]
+
+ Block 0xd8 (loop)
+   Address: 0xd8 - 0xdc
+   Instructions: 2
+   Source lines: [20]
+   0x000000d8: sub    src=['w8']   dst=['w8']
+   0x000000dc: b    src=[]   dst=[]
+
+ Block 0xe0 (loop)
+   Address: 0xe0 - 0xe4
+   Instructions: 2
+   Source lines: [19]
+   0x000000e0: add    src=['w8']   dst=['w8']
+   0x000000e4: b    src=[]   dst=[]
+
+ Block 0xe8 (loop)
+   Address: 0xe8 - 0xf0
+   Instructions: 3
+   Source lines: [16]
+   0x000000e8: orr    src=['w8']   dst=['w8']
+   0x000000ec: sub    src=['w8']   dst=['w8']
+   0x000000f0: b    src=[]   dst=[]
+
+ Block 0xf4 (loop)
+   Address: 0xf4 - 0xf8
+   Instructions: 2
+   Source lines: [21]
+   0x000000f4: sub    src=['w8']   dst=['w8']
+   0x000000f8: b    src=[]   dst=[]
+
+ Block 0xfc (loop)
+   Address: 0xfc - 0x104
+   Instructions: 3
+   Source lines: [17]
+   0x000000fc: add    src=['w8']   dst=['w8']
+   0x00000100: orr    src=['w8']   dst=['w8']
+   0x00000104: b    src=[]   dst=[]
+
+ Block 0x108 (loop)
+   Address: 0x108 - 0x110
+   Instructions: 3
+   Source lines: [22]
+   0x00000108: sub    src=['w8']   dst=['w8']
+   0x0000010c: orr    src=['w8']   dst=['w8']
+   0x00000110: b    src=[]   dst=[]
+
+ Block 0x114 (loop)
+   Address: 0x114 - 0x118
+   Instructions: 2
+   Source lines: [27]
+   0x00000114: mov    src=['wzr']   dst=['w0']
+   0x00000118: ret    src=[]   dst=[]
+
+ Block 0x11c (loop)
+   Address: 0x11c - 0x120
+   Instructions: 2
+   Source lines: [27]
+   0x0000011c: mov    src=['w8']   dst=['w0']
+   0x00000120: ret    src=[]   dst=[]
+
+ Block 0x124 (main)
+   Address: 0x124 - 0x138
+   Instructions: 6
+   Source lines: [30, 31, 33]
+   0x00000124: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000128: str    src=['x19', 'sp']   dst=[]
+   0x0000012c: mov    src=['sp']   dst=['x29']
+   0x00000130: mov    src=[]   dst=['w8']
+   0x00000134: and    src=['w0', 'w8']   dst=['w0']
+   0x00000138: bl    src=[]   dst=[]
+
+ Block 0x13c (main)
+   Address: 0x13c - 0x148
+   Instructions: 4
+   Source lines: [33, 34]
+   0x0000013c: mov    src=['w0']   dst=['w19']
+   0x00000140: adrp    src=[]   dst=['x0']
+   0x00000144: add    src=['x0']   dst=['x0']
+   0x00000148: bl    src=[]   dst=[]
+
+ Block 0x14c (main)
+   Address: 0x14c - 0x15c
+   Instructions: 5
+   Source lines: [35, 36]
+   0x0000014c: mov    src=['wzr']   dst=['w0']
+   0x00000150: str    src=['w19', 'x29']   dst=[]
+   0x00000154: ldr    src=['sp']   dst=['x19']
+   0x00000158: ldp    src=['sp']   dst=['x29', 'x30']
+   0x0000015c: ret    src=[]   dst=[]
