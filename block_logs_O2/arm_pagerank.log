@@ -1,0 +1,1068 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+ Block 0x0 (parse_pr_mtx)
+   Address: 0x0 - 0x2c
+   Instructions: 12
+   Source lines: [34, 35]
+   0x00000000: sub    src=['sp']   dst=['sp']
+   0x00000004: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000008: stp    src=['x28', 'x27', 'sp']   dst=[]
+   0x0000000c: stp    src=['x26', 'x25', 'sp']   dst=[]
+   0x00000010: stp    src=['x24', 'x23', 'sp']   dst=[]
+   0x00000014: stp    src=['x22', 'x21', 'sp']   dst=[]
+   0x00000018: stp    src=['x20', 'x19', 'sp']   dst=[]
+   0x0000001c: add    src=['sp']   dst=['x29']
+   0x00000020: adrp    src=[]   dst=['x1']
+   0x00000024: add    src=['x1']   dst=['x1']
+   0x00000028: mov    src=['x0']   dst=['x20']
+   0x0000002c: bl    src=[]   dst=[]
+
+ Block 0x30 (parse_pr_mtx)
+   Address: 0x30 - 0x30
+   Instructions: 1
+   Source lines: [38]
+   0x00000030: cbz    src=['x0']   dst=[]
+
+ Block 0x34 (parse_pr_mtx)
+   Address: 0x34 - 0x44
+   Instructions: 5
+   Source lines: [38, 42]
+   0x00000034: mov    src=['x0']   dst=['x19']
+   0x00000038: adrp    src=[]   dst=['x0']
+   0x0000003c: add    src=['x0']   dst=['x0']
+   0x00000040: mov    src=['x20']   dst=['x1']
+   0x00000044: bl    src=[]   dst=[]
+
+ Block 0x48 (parse_pr_mtx)
+   Address: 0x48 - 0x4c
+   Instructions: 2
+   Source lines: [47]
+   0x00000048: mov    src=['x19']   dst=['x0']
+   0x0000004c: bl    src=[]   dst=[]
+
+ Block 0x50 (parse_pr_mtx)
+   Address: 0x50 - 0x60
+   Instructions: 5
+   Source lines: [47, 48]
+   0x00000050: mov    src=['x0']   dst=['x20']
+   0x00000054: mov    src=['sp']   dst=['x0']
+   0x00000058: mov    src=[]   dst=['w1']
+   0x0000005c: mov    src=['x19']   dst=['x2']
+   0x00000060: bl    src=[]   dst=[]
+
+ Block 0x64 (parse_pr_mtx)
+   Address: 0x64 - 0x64
+   Instructions: 1
+   Source lines: [48]
+   0x00000064: cbz    src=['x0']   dst=[]
+
+ Block 0x68 (parse_pr_mtx)
+   Address: 0x68 - 0x74
+   Instructions: 4
+   Source lines: [49, 50]
+   0x00000068: ldrb    src=['sp']   dst=['w8']
+   0x0000006c: mov    src=['x19']   dst=['x0']
+   0x00000070: cmp    src=['w8']   dst=[]
+   0x00000074: b.eq    src=[]   dst=[]
+
+ Block 0x78 (parse_pr_mtx)
+   Address: 0x78 - 0x80
+   Instructions: 3
+   Source lines: [50]
+   0x00000078: mov    src=['x20']   dst=['x1']
+   0x0000007c: mov    src=['wzr']   dst=['w2']
+   0x00000080: bl    src=[]   dst=[]
+
+ Block 0x84 (parse_pr_mtx)
+   Address: 0x84 - 0xb0
+   Instructions: 12
+   Source lines: [57]
+   0x00000084: adrp    src=[]   dst=['x20']
+   0x00000088: add    src=['x20']   dst=['x20']
+   0x0000008c: adrp    src=[]   dst=['x21']
+   0x00000090: add    src=['x21']   dst=['x21']
+   0x00000094: adrp    src=[]   dst=['x1']
+   0x00000098: add    src=['x1']   dst=['x1']
+   0x0000009c: adrp    src=[]   dst=['x4']
+   0x000000a0: add    src=['x4']   dst=['x4']
+   0x000000a4: mov    src=['x19']   dst=['x0']
+   0x000000a8: mov    src=['x20']   dst=['x2']
+   0x000000ac: mov    src=['x21']   dst=['x3']
+   0x000000b0: bl    src=[]   dst=[]
+
+ Block 0xb4 (parse_pr_mtx)
+   Address: 0xb4 - 0xc0
+   Instructions: 4
+   Source lines: [58]
+   0x000000b4: ldr    src=['x20']   dst=['w8']
+   0x000000b8: ldr    src=['x21']   dst=['w9']
+   0x000000bc: cmp    src=['w9']   dst=['w8']
+   0x000000c0: b.ne    src=[]   dst=[]
+
+ Block 0xc4 (parse_pr_mtx)
+   Address: 0xc4 - 0xcc
+   Instructions: 3
+   Source lines: [61]
+   0x000000c4: sbfiz    src=['x8']   dst=['x8']
+   0x000000c8: add    src=['x8']   dst=['x0']
+   0x000000cc: bl    src=[]   dst=[]
+
+ Block 0xd0 (parse_pr_mtx)
+   Address: 0xd0 - 0xe8
+   Instructions: 7
+   Source lines: [61, 62]
+   0x000000d0: adrp    src=[]   dst=['x25']
+   0x000000d4: adrp    src=[]   dst=['x27']
+   0x000000d8: ldrsw    src=['x25']   dst=['x8']
+   0x000000dc: str    src=['x0', 'x27']   dst=[]
+   0x000000e0: lsl    src=['x8']   dst=['x8']
+   0x000000e4: mov    src=['x8']   dst=['x0']
+   0x000000e8: bl    src=[]   dst=[]
+
+ Block 0xec (parse_pr_mtx)
+   Address: 0xec - 0x104
+   Instructions: 7
+   Source lines: [62, 63]
+   0x000000ec: adrp    src=[]   dst=['x8']
+   0x000000f0: adrp    src=[]   dst=['x24']
+   0x000000f4: ldrsw    src=['x8']   dst=['x8']
+   0x000000f8: str    src=['x0', 'x24']   dst=[]
+   0x000000fc: lsl    src=['x8']   dst=['x8']
+   0x00000100: mov    src=['x8']   dst=['x0']
+   0x00000104: bl    src=[]   dst=[]
+
+ Block 0x108 (parse_pr_mtx)
+   Address: 0x108 - 0x120
+   Instructions: 7
+   Source lines: [63, 64]
+   0x00000108: adrp    src=[]   dst=['x26']
+   0x0000010c: adrp    src=[]   dst=['x21']
+   0x00000110: ldrsw    src=['x26']   dst=['x8']
+   0x00000114: str    src=['x0', 'x21']   dst=[]
+   0x00000118: lsl    src=['x8']   dst=['x8']
+   0x0000011c: mov    src=['x8']   dst=['x0']
+   0x00000120: bl    src=[]   dst=[]
+
+ Block 0x124 (parse_pr_mtx)
+   Address: 0x124 - 0x138
+   Instructions: 6
+   Source lines: [64, 65]
+   0x00000124: ldrsw    src=['x26']   dst=['x8']
+   0x00000128: adrp    src=[]   dst=['x9']
+   0x0000012c: str    src=['x0', 'x9']   dst=[]
+   0x00000130: lsl    src=['x8']   dst=['x8']
+   0x00000134: mov    src=['x8']   dst=['x0']
+   0x00000138: bl    src=[]   dst=[]
+
+ Block 0x13c (parse_pr_mtx)
+   Address: 0x13c - 0x150
+   Instructions: 6
+   Source lines: [65, 66]
+   0x0000013c: ldrsw    src=['x26']   dst=['x8']
+   0x00000140: adrp    src=[]   dst=['x22']
+   0x00000144: str    src=['x0', 'x22']   dst=[]
+   0x00000148: lsl    src=['x8']   dst=['x8']
+   0x0000014c: mov    src=['x8']   dst=['x0']
+   0x00000150: bl    src=[]   dst=[]
+
+ Block 0x154 (parse_pr_mtx)
+   Address: 0x154 - 0x168
+   Instructions: 6
+   Source lines: [66, 69]
+   0x00000154: ldrsw    src=['x25']   dst=['x8']
+   0x00000158: adrp    src=[]   dst=['x23']
+   0x0000015c: str    src=['x0', 'x23']   dst=[]
+   0x00000160: lsl    src=['x8']   dst=['x8']
+   0x00000164: mov    src=['x8']   dst=['x0']
+   0x00000168: bl    src=[]   dst=[]
+
+ Block 0x16c (parse_pr_mtx)
+   Address: 0x16c - 0x178
+   Instructions: 4
+   Source lines: [69, 70]
+   0x0000016c: ldr    src=['x25']   dst=['w9']
+   0x00000170: mov    src=['x0']   dst=['x20']
+   0x00000174: cmp    src=['w9']   dst=[]
+   0x00000178: b.lt    src=[]   dst=[]
+
+ Block 0x17c (parse_pr_mtx)
+   Address: 0x17c - 0x1ac
+   Instructions: 13
+   Source lines: [70, 71]
+   0x0000017c: mov    src=['x24']   dst=['x23']
+   0x00000180: mov    src=['x22']   dst=['x24']
+   0x00000184: mov    src=['x21']   dst=['x27']
+   0x00000188: mov    src=['xzr']   dst=['x28']
+   0x0000018c: adrp    src=[]   dst=['x21']
+   0x00000190: add    src=['x21']   dst=['x21']
+   0x00000194: mov    src=['x20']   dst=['x22']
+   0x00000198: add    src=['x22']   dst=['x3']
+   0x0000019c: add    src=['x22']   dst=['x4']
+   0x000001a0: mov    src=['x19']   dst=['x0']
+   0x000001a4: mov    src=['x21']   dst=['x1']
+   0x000001a8: mov    src=['x22']   dst=['x2']
+   0x000001ac: bl    src=[]   dst=[]
+
+ Block 0x1b0 (parse_pr_mtx)
+   Address: 0x1b0 - 0x1cc
+   Instructions: 8
+   Source lines: [70, 72]
+   0x000001b0: movi    src=[]   dst=[]
+   0x000001b4: ldr    src=[]   dst=['x22']
+   0x000001b8: ldrsw    src=['x25']   dst=['x9']
+   0x000001bc: add    src=['x28']   dst=['x28']
+   0x000001c0: cmp    src=['x9']   dst=['x28']
+   0x000001c4: add    src=[]   dst=[]
+   0x000001c8: str    src=[]   dst=['x22']
+   0x000001cc: b.lt    src=[]   dst=[]
+
+ Block 0x1d0 (parse_pr_mtx)
+   Address: 0x1d0 - 0x1e8
+   Instructions: 7
+   Source lines: [70, 77]
+   0x000001d0: mov    src=['x27']   dst=['x21']
+   0x000001d4: mov    src=['x24']   dst=['x22']
+   0x000001d8: mov    src=['x23']   dst=['x24']
+   0x000001dc: adrp    src=[]   dst=['x23']
+   0x000001e0: adrp    src=[]   dst=['x27']
+   0x000001e4: ldr    src=['x26']   dst=['w8']
+   0x000001e8: tbnz    src=['w8']   dst=[]
+
+ Block 0x1ec (parse_pr_mtx)
+   Address: 0x1ec - 0x204
+   Instructions: 7
+   Source lines: [77, 78]
+   0x000001ec: ldr    src=['x27']   dst=['x9']
+   0x000001f0: mov    src=[]   dst=['x10']
+   0x000001f4: str    src=['wzr', 'x9']   dst=[]
+   0x000001f8: add    src=['x10']   dst=['x10']
+   0x000001fc: ldrsw    src=['x26']   dst=['x8']
+   0x00000200: cmp    src=['x8']   dst=['x10']
+   0x00000204: b.lt    src=[]   dst=[]
+
+ Block 0x208 (parse_pr_mtx)
+   Address: 0x208 - 0x210
+   Instructions: 3
+   Source lines: [80]
+   0x00000208: ldr    src=['x25']   dst=['w9']
+   0x0000020c: cmp    src=['w9']   dst=[]
+   0x00000210: b.lt    src=[]   dst=[]
+
+ Block 0x214 (parse_pr_mtx)
+   Address: 0x214 - 0x250
+   Instructions: 16
+   Source lines: [80, 81, 82]
+   0x00000214: ldr    src=['x27']   dst=['x10']
+   0x00000218: ldr    src=['x24']   dst=['x9']
+   0x0000021c: mov    src=['xzr']   dst=['x8']
+   0x00000220: add    src=['x20']   dst=['x11']
+   0x00000224: add    src=['x10']   dst=['x10']
+   0x00000228: ldr    src=['x11']   dst=['w12']
+   0x0000022c: str    src=['w12', 'x9', 'x8']   dst=[]
+   0x00000230: add    src=['x8']   dst=['x8']
+   0x00000234: ldursw    src=['x11']   dst=['x12']
+   0x00000238: add    src=['x11']   dst=['x11']
+   0x0000023c: ldr    src=['x10', 'x12']   dst=['w13']
+   0x00000240: add    src=['w13']   dst=['w13']
+   0x00000244: str    src=['w13', 'x10', 'x12']   dst=[]
+   0x00000248: ldrsw    src=['x25']   dst=['x12']
+   0x0000024c: cmp    src=['x12']   dst=['x8']
+   0x00000250: b.lt    src=[]   dst=[]
+
+ Block 0x254 (parse_pr_mtx)
+   Address: 0x254 - 0x260
+   Instructions: 4
+   Source lines: [84]
+   0x00000254: ldr    src=['x26']   dst=['w8']
+   0x00000258: mov    src=['w12']   dst=['w9']
+   0x0000025c: cmp    src=['w8']   dst=[]
+   0x00000260: b.lt    src=[]   dst=[]
+
+ Block 0x264 (parse_pr_mtx)
+   Address: 0x264 - 0x288
+   Instructions: 10
+   Source lines: [84, 85]
+   0x00000264: ldr    src=['x27']   dst=['x8']
+   0x00000268: mov    src=['xzr']   dst=['x10']
+   0x0000026c: ldr    src=['x8']   dst=['w9']
+   0x00000270: ldr    src=['x8', 'x10']   dst=['w11']
+   0x00000274: add    src=['w11', 'w9']   dst=['w9']
+   0x00000278: str    src=['w9', 'x8', 'x10']   dst=[]
+   0x0000027c: add    src=['x10']   dst=['x10']
+   0x00000280: ldrsw    src=['x26']   dst=['x11']
+   0x00000284: cmp    src=['x11']   dst=['x10']
+   0x00000288: b.lt    src=[]   dst=[]
+
+ Block 0x28c (parse_pr_mtx)
+   Address: 0x28c - 0x298
+   Instructions: 4
+   Source lines: [89]
+   0x0000028c: ldr    src=['x25']   dst=['w9']
+   0x00000290: mov    src=['w11']   dst=['w8']
+   0x00000294: cmp    src=['w9']   dst=[]
+   0x00000298: b.lt    src=[]   dst=[]
+
+ Block 0x29c (parse_pr_mtx)
+   Address: 0x29c - 0x2c4
+   Instructions: 11
+   Source lines: [89, 90]
+   0x0000029c: ldr    src=['x22']   dst=['x8']
+   0x000002a0: ldr    src=['x24']   dst=['x9']
+   0x000002a4: mov    src=['xzr']   dst=['x10']
+   0x000002a8: ldrsw    src=['x9', 'x10']   dst=['x11']
+   0x000002ac: add    src=['x10']   dst=['x10']
+   0x000002b0: ldr    src=['x8', 'x11']   dst=['w12']
+   0x000002b4: add    src=['w12']   dst=['w12']
+   0x000002b8: str    src=['w12', 'x8', 'x11']   dst=[]
+   0x000002bc: ldrsw    src=['x25']   dst=['x11']
+   0x000002c0: cmp    src=['x11']   dst=['x10']
+   0x000002c4: b.lt    src=[]   dst=[]
+
+ Block 0x2c8 (parse_pr_mtx)
+   Address: 0x2c8 - 0x2d0
+   Instructions: 3
+   Source lines: [89, 92]
+   0x000002c8: ldr    src=['x26']   dst=['w8']
+   0x000002cc: cmp    src=['w8']   dst=[]
+   0x000002d0: b.lt    src=[]   dst=[]
+
+ Block 0x2d4 (parse_pr_mtx)
+   Address: 0x2d4 - 0x304
+   Instructions: 13
+   Source lines: [92, 93]
+   0x000002d4: fmov    src=[]   dst=[]
+   0x000002d8: ldr    src=['x22']   dst=['x10']
+   0x000002dc: ldr    src=['x24']   dst=['x11']
+   0x000002e0: ldr    src=['x23']   dst=['x12']
+   0x000002e4: mov    src=['w8']   dst=['w9']
+   0x000002e8: mov    src=['x9']   dst=['x13']
+   0x000002ec: ldrsw    src=['x11']   dst=['x14']
+   0x000002f0: subs    src=['x13']   dst=['x13']
+   0x000002f4: ldr    src=['x10', 'x14']   dst=['w14']
+   0x000002f8: scvtf    src=[]   dst=['w14']
+   0x000002fc: fdiv    src=[]   dst=[]
+   0x00000300: str    src=[]   dst=['x12']
+   0x00000304: b.ne    src=[]   dst=[]
+
+ Block 0x308 (parse_pr_mtx)
+   Address: 0x308 - 0x30c
+   Instructions: 2
+   Source lines: [97]
+   0x00000308: cmp    src=['w8']   dst=[]
+   0x0000030c: b.lt    src=[]   dst=[]
+
+ Block 0x310 (parse_pr_mtx)
+   Address: 0x310 - 0x328
+   Instructions: 7
+   Source lines: [97, 98]
+   0x00000310: ucvtf    src=[]   dst=['w8']
+   0x00000314: fmov    src=[]   dst=[]
+   0x00000318: ldr    src=['x21']   dst=['x8']
+   0x0000031c: fdiv    src=[]   dst=[]
+   0x00000320: subs    src=['x9']   dst=['x9']
+   0x00000324: str    src=[]   dst=['x8']
+   0x00000328: b.ne    src=[]   dst=[]
+
+ Block 0x32c (parse_pr_mtx)
+   Address: 0x32c - 0x330
+   Instructions: 2
+   Source lines: [102]
+   0x0000032c: mov    src=['x20']   dst=['x0']
+   0x00000330: bl    src=[]   dst=[]
+
+ Block 0x334 (parse_pr_mtx)
+   Address: 0x334 - 0x338
+   Instructions: 2
+   Source lines: [103]
+   0x00000334: mov    src=['x19']   dst=['x0']
+   0x00000338: bl    src=[]   dst=[]
+
+ Block 0x33c (parse_pr_mtx)
+   Address: 0x33c - 0x358
+   Instructions: 8
+   Source lines: [104]
+   0x0000033c: ldp    src=['sp']   dst=['x20', 'x19']
+   0x00000340: ldp    src=['sp']   dst=['x22', 'x21']
+   0x00000344: ldp    src=['sp']   dst=['x24', 'x23']
+   0x00000348: ldp    src=['sp']   dst=['x26', 'x25']
+   0x0000034c: ldp    src=['sp']   dst=['x28', 'x27']
+   0x00000350: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000354: add    src=['sp']   dst=['sp']
+   0x00000358: ret    src=[]   dst=[]
+
+ Block 0x35c (parse_pr_mtx)
+   Address: 0x35c - 0x364
+   Instructions: 3
+   Source lines: [39]
+   0x0000035c: adrp    src=[]   dst=['x0']
+   0x00000360: add    src=['x0']   dst=['x0']
+   0x00000364: bl    src=[]   dst=[]
+
+ Block 0x368 (parse_pr_mtx)
+   Address: 0x368 - 0x36c
+   Instructions: 2
+   Source lines: [40]
+   0x00000368: mov    src=['wzr']   dst=['w0']
+   0x0000036c: bl    src=[]   dst=[]
+
+ Block 0x370 (parse_pr_mtx)
+   Address: 0x370 - 0x38c
+   Instructions: 8
+   Source lines: [58]
+   0x00000370: adrp    src=[]   dst=['x0']
+   0x00000374: add    src=['x0']   dst=['x0']
+   0x00000378: adrp    src=[]   dst=['x1']
+   0x0000037c: add    src=['x1']   dst=['x1']
+   0x00000380: adrp    src=[]   dst=['x3']
+   0x00000384: add    src=['x3']   dst=['x3']
+   0x00000388: mov    src=[]   dst=['w2']
+   0x0000038c: bl    src=[]   dst=[]
+
+ Block 0x390 (free_pr_csr)
+   Address: 0x390 - 0x3a0
+   Instructions: 5
+   Source lines: [106, 107]
+   0x00000390: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000394: mov    src=['sp']   dst=['x29']
+   0x00000398: adrp    src=[]   dst=['x8']
+   0x0000039c: ldr    src=['x8']   dst=['x0']
+   0x000003a0: bl    src=[]   dst=[]
+
+ Block 0x3a4 (free_pr_csr)
+   Address: 0x3a4 - 0x3ac
+   Instructions: 3
+   Source lines: [108]
+   0x000003a4: adrp    src=[]   dst=['x8']
+   0x000003a8: ldr    src=['x8']   dst=['x0']
+   0x000003ac: bl    src=[]   dst=[]
+
+ Block 0x3b0 (free_pr_csr)
+   Address: 0x3b0 - 0x3b8
+   Instructions: 3
+   Source lines: [109]
+   0x000003b0: adrp    src=[]   dst=['x8']
+   0x000003b4: ldr    src=['x8']   dst=['x0']
+   0x000003b8: bl    src=[]   dst=[]
+
+ Block 0x3bc (free_pr_csr)
+   Address: 0x3bc - 0x3c4
+   Instructions: 3
+   Source lines: [110]
+   0x000003bc: adrp    src=[]   dst=['x8']
+   0x000003c0: ldr    src=['x8']   dst=['x0']
+   0x000003c4: bl    src=[]   dst=[]
+
+ Block 0x3c8 (free_pr_csr)
+   Address: 0x3c8 - 0x3d0
+   Instructions: 3
+   Source lines: [111]
+   0x000003c8: adrp    src=[]   dst=['x8']
+   0x000003cc: ldr    src=['x8']   dst=['x0']
+   0x000003d0: bl    src=[]   dst=[]
+
+ Block 0x3d4 (free_pr_csr)
+   Address: 0x3d4 - 0x3e0
+   Instructions: 4
+   Source lines: [112]
+   0x000003d4: adrp    src=[]   dst=['x8']
+   0x000003d8: ldr    src=['x8']   dst=['x0']
+   0x000003dc: ldp    src=['sp']   dst=['x29', 'x30']
+   0x000003e0: b    src=[]   dst=[]
+
+ Block 0x3e4 (check_converge)
+   Address: 0x3e4 - 0x400
+   Instructions: 8
+   Source lines: [117, 120]
+   0x000003e4: adrp    src=[]   dst=['x10']
+   0x000003e8: adrp    src=[]   dst=['x9']
+   0x000003ec: ldr    src=['x10']   dst=['w8']
+   0x000003f0: ldr    src=['x9']   dst=['w9']
+   0x000003f4: add    src=['w8']   dst=['w11']
+   0x000003f8: cmp    src=['w9']   dst=[]
+   0x000003fc: str    src=['w11', 'x10']   dst=[]
+   0x00000400: b.lt    src=[]   dst=[]
+
+ Block 0x404 (check_converge)
+   Address: 0x404 - 0x43c
+   Instructions: 15
+   Source lines: [120, 121, 122]
+   0x00000404: movi    src=[]   dst=[]
+   0x00000408: adrp    src=[]   dst=['x10']
+   0x0000040c: adrp    src=[]   dst=['x11']
+   0x00000410: ldr    src=['x10']   dst=['x10']
+   0x00000414: ldr    src=['x11']   dst=['x11']
+   0x00000418: ldr    src=[]   dst=['x10']
+   0x0000041c: ldr    src=[]   dst=['x11']
+   0x00000420: fsub    src=[]   dst=[]
+   0x00000424: fsub    src=[]   dst=[]
+   0x00000428: fcmp    src=[]   dst=[]
+   0x0000042c: str    src=[]   dst=['x11']
+   0x00000430: fcsel    src=[]   dst=[]
+   0x00000434: subs    src=['x9']   dst=['x9']
+   0x00000438: fadd    src=[]   dst=[]
+   0x0000043c: b.ne    src=[]   dst=[]
+
+ Block 0x440 (check_converge)
+   Address: 0x440 - 0x450
+   Instructions: 5
+   Source lines: [120, 124]
+   0x00000440: adrp    src=[]   dst=['x9']
+   0x00000444: ldr    src=[]   dst=['x9']
+   0x00000448: fcmp    src=[]   dst=[]
+   0x0000044c: cset    src=[]   dst=['w9']
+   0x00000450: b    src=[]   dst=[]
+
+ Block 0x454 (check_converge)
+   Address: 0x454 - 0x464
+   Instructions: 5
+   Source lines: [124, 125, 126]
+   0x00000454: mov    src=['wzr']   dst=['w9']
+   0x00000458: cmp    src=['w8']   dst=[]
+   0x0000045c: cset    src=[]   dst=['w8']
+   0x00000460: and    src=['w8', 'w9']   dst=['w0']
+   0x00000464: ret    src=[]   dst=[]
+
+ Block 0x468 (PR_kernel)
+   Address: 0x468 - 0x4ac
+   Instructions: 18
+   Source lines: [129]
+   0x00000468: str    src=[]   dst=['sp']
+   0x0000046c: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000470: str    src=['x25', 'sp']   dst=[]
+   0x00000474: stp    src=['x24', 'x23', 'sp']   dst=[]
+   0x00000478: stp    src=['x22', 'x21', 'sp']   dst=[]
+   0x0000047c: stp    src=['x20', 'x19', 'sp']   dst=[]
+   0x00000480: add    src=['sp']   dst=['x29']
+   0x00000484: adrp    src=[]   dst=['x8']
+   0x00000488: mov    src=[]   dst=['x25']
+   0x0000048c: adrp    src=[]   dst=['x19']
+   0x00000490: ldr    src=[]   dst=['x8']
+   0x00000494: adrp    src=[]   dst=['x20']
+   0x00000498: adrp    src=[]   dst=['x21']
+   0x0000049c: adrp    src=[]   dst=['x22']
+   0x000004a0: adrp    src=[]   dst=['x23']
+   0x000004a4: adrp    src=[]   dst=['x24']
+   0x000004a8: movk    src=[]   dst=['x25']
+   0x000004ac: b    src=[]   dst=[]
+
+ Block 0x4b0 (PR_kernel)
+   Address: 0x4b0 - 0x4b0
+   Instructions: 1
+   Source lines: [148]
+   0x000004b0: bl    src=[]   dst=[]
+
+ Block 0x4b4 (PR_kernel)
+   Address: 0x4b4 - 0x4b4
+   Instructions: 1
+   Source lines: [148]
+   0x000004b4: cbz    src=['w0']   dst=[]
+
+ Block 0x4b8 (PR_kernel)
+   Address: 0x4b8 - 0x4c0
+   Instructions: 3
+   Source lines: [134, 148]
+   0x000004b8: ldr    src=['x19']   dst=['w8']
+   0x000004bc: cmp    src=['w8']   dst=[]
+   0x000004c0: b.lt    src=[]   dst=[]
+
+ Block 0x4c4 (PR_kernel)
+   Address: 0x4c4 - 0x4e8
+   Instructions: 10
+   Source lines: [134, 135]
+   0x000004c4: ucvtf    src=[]   dst=['w8']
+   0x000004c8: ldr    src=['x20']   dst=['x9']
+   0x000004cc: ldr    src=['x21']   dst=['x10']
+   0x000004d0: ldr    src=['x22']   dst=['x11']
+   0x000004d4: ldr    src=['x23']   dst=['x12']
+   0x000004d8: mov    src=['xzr']   dst=['x14']
+   0x000004dc: ldr    src=['x24']   dst=['x13']
+   0x000004e0: ldr    src=['x9']   dst=['w18']
+   0x000004e4: fdiv    src=[]   dst=[]
+   0x000004e8: b    src=[]   dst=[]
+
+ Block 0x4ec (PR_kernel)
+   Address: 0x4ec - 0x4f8
+   Instructions: 4
+   Source lines: [134]
+   0x000004ec: cmp    src=['x8']   dst=['x15']
+   0x000004f0: mov    src=['w16']   dst=['w18']
+   0x000004f4: mov    src=['x15']   dst=['x14']
+   0x000004f8: b.eq    src=[]   dst=[]
+
+ Block 0x4fc (PR_kernel)
+   Address: 0x4fc - 0x50c
+   Instructions: 5
+   Source lines: [136, 137, 138]
+   0x000004fc: add    src=['x14']   dst=['x15']
+   0x00000500: str    src=['x10', 'x14']   dst=[]
+   0x00000504: ldr    src=['x9', 'x15']   dst=['w16']
+   0x00000508: cmp    src=['w16']   dst=['w18']
+   0x0000050c: b.ge    src=[]   dst=[]
+
+ Block 0x510 (PR_kernel)
+   Address: 0x510 - 0x540
+   Instructions: 13
+   Source lines: [138, 139]
+   0x00000510: sxtw    src=['w16']   dst=['x0']
+   0x00000514: fmov    src=[]   dst=[]
+   0x00000518: add    src=['x12', 'w18']   dst=['x17']
+   0x0000051c: sub    src=['x0', 'w18']   dst=['x18']
+   0x00000520: ldrsw    src=['x17']   dst=['x0']
+   0x00000524: fmov    src=[]   dst=['x25']
+   0x00000528: subs    src=['x18']   dst=['x18']
+   0x0000052c: ldr    src=['x0']   dst=['x11']
+   0x00000530: fmul    src=[]   dst=[]
+   0x00000534: ldr    src=['x0']   dst=['x13']
+   0x00000538: fmadd    src=[]   dst=[]
+   0x0000053c: str    src=['x10', 'x14']   dst=[]
+   0x00000540: b.ne    src=[]   dst=[]
+
+ Block 0x544 (PR_kernel)
+   Address: 0x544 - 0x544
+   Instructions: 1
+   Source lines: [138]
+   0x00000544: b    src=[]   dst=[]
+
+ Block 0x548 (PR_kernel)
+   Address: 0x548 - 0x54c
+   Instructions: 2
+   Source lines: [145]
+   0x00000548: cmp    src=['w8']   dst=[]
+   0x0000054c: b.lt    src=[]   dst=[]
+
+ Block 0x550 (PR_kernel)
+   Address: 0x550 - 0x568
+   Instructions: 7
+   Source lines: [145]
+   0x00000550: movi    src=[]   dst=[]
+   0x00000554: ldr    src=['x21']   dst=['x9']
+   0x00000558: mov    src=['x8']   dst=['x10']
+   0x0000055c: ldr    src=[]   dst=['x9']
+   0x00000560: subs    src=['x10']   dst=['x10']
+   0x00000564: fadd    src=[]   dst=[]
+   0x00000568: b.ne    src=[]   dst=[]
+
+ Block 0x56c (PR_kernel)
+   Address: 0x56c - 0x570
+   Instructions: 2
+   Source lines: [146]
+   0x0000056c: cmp    src=['w8']   dst=[]
+   0x00000570: b.lt    src=[]   dst=[]
+
+ Block 0x574 (PR_kernel)
+   Address: 0x574 - 0x588
+   Instructions: 6
+   Source lines: [146]
+   0x00000574: ldr    src=['x21']   dst=['x9']
+   0x00000578: ldr    src=[]   dst=['x9']
+   0x0000057c: subs    src=['x8']   dst=['x8']
+   0x00000580: fdiv    src=[]   dst=[]
+   0x00000584: str    src=[]   dst=['x9']
+   0x00000588: b.ne    src=[]   dst=[]
+
+ Block 0x58c (PR_kernel)
+   Address: 0x58c - 0x58c
+   Instructions: 1
+   Source lines: [146]
+   0x0000058c: b    src=[]   dst=[]
+
+ Block 0x590 (PR_kernel)
+   Address: 0x590 - 0x5a8
+   Instructions: 7
+   Source lines: [149]
+   0x00000590: ldp    src=['sp']   dst=['x20', 'x19']
+   0x00000594: ldr    src=['sp']   dst=['x25']
+   0x00000598: ldp    src=['sp']   dst=['x22', 'x21']
+   0x0000059c: ldp    src=['sp']   dst=['x24', 'x23']
+   0x000005a0: ldp    src=['sp']   dst=['x29', 'x30']
+   0x000005a4: ldr    src=[]   dst=['sp']
+   0x000005a8: ret    src=[]   dst=[]
+
+ Block 0x5ac (main)
+   Address: 0x5ac - 0x5c0
+   Instructions: 6
+   Source lines: [151, 152]
+   0x000005ac: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x000005b0: str    src=['x21', 'sp']   dst=[]
+   0x000005b4: stp    src=['x20', 'x19', 'sp']   dst=[]
+   0x000005b8: mov    src=['sp']   dst=['x29']
+   0x000005bc: cmp    src=['w0']   dst=[]
+   0x000005c0: b.ne    src=[]   dst=[]
+
+ Block 0x5c4 (main)
+   Address: 0x5c4 - 0x5cc
+   Instructions: 3
+   Source lines: [153]
+   0x000005c4: ldr    src=['x1']   dst=['x0']
+   0x000005c8: mov    src=['x1']   dst=['x19']
+   0x000005cc: bl    src=[]   dst=[]
+
+ Block 0x5d0 (main)
+   Address: 0x5d0 - 0x5dc
+   Instructions: 4
+   Source lines: [155]
+   0x000005d0: ldr    src=['x19']   dst=['x8']
+   0x000005d4: ldrb    src=['x8']   dst=['w8']
+   0x000005d8: cmp    src=['w8']   dst=[]
+   0x000005dc: b.ne    src=[]   dst=[]
+
+ Block 0x5e0 (main)
+   Address: 0x5e0 - 0x5e0
+   Instructions: 1
+   Source lines: [157]
+   0x000005e0: bl    src=[]   dst=[]
+
+ Block 0x5e4 (main)
+   Address: 0x5e4 - 0x5e4
+   Instructions: 1
+   Source lines: [157]
+   0x000005e4: bl    src=[]   dst=[]
+
+ Block 0x5e8 (main)
+   Address: 0x5e8 - 0x5fc
+   Instructions: 6
+   Source lines: [157, 160, 161]
+   0x000005e8: adrp    src=[]   dst=['x8']
+   0x000005ec: adrp    src=[]   dst=['x9']
+   0x000005f0: ldr    src=['x8']   dst=['w8']
+   0x000005f4: str    src=['wzr', 'x9']   dst=[]
+   0x000005f8: cmp    src=['w8']   dst=[]
+   0x000005fc: b.le    src=[]   dst=[]
+
+ Block 0x600 (main)
+   Address: 0x600 - 0x61c
+   Instructions: 8
+   Source lines: [161, 162]
+   0x00000600: ucvtf    src=[]   dst=['w8']
+   0x00000604: fmov    src=[]   dst=[]
+   0x00000608: adrp    src=[]   dst=['x9']
+   0x0000060c: ldr    src=['x9']   dst=['x9']
+   0x00000610: fdiv    src=[]   dst=[]
+   0x00000614: subs    src=['x8']   dst=['x8']
+   0x00000618: str    src=[]   dst=['x9']
+   0x0000061c: b.ne    src=[]   dst=[]
+
+ Block 0x620 (main)
+   Address: 0x620 - 0x628
+   Instructions: 3
+   Source lines: [164]
+   0x00000620: adrp    src=[]   dst=['x0']
+   0x00000624: add    src=['x0']   dst=['x0']
+   0x00000628: bl    src=[]   dst=[]
+
+ Block 0x62c (main)
+   Address: 0x62c - 0x62c
+   Instructions: 1
+   Source lines: [173]
+   0x0000062c: bl    src=[]   dst=[]
+
+ Block 0x630 (main)
+   Address: 0x630 - 0x638
+   Instructions: 3
+   Source lines: [180]
+   0x00000630: adrp    src=[]   dst=['x0']
+   0x00000634: add    src=['x0']   dst=['x0']
+   0x00000638: bl    src=[]   dst=[]
+
+ Block 0x63c (main)
+   Address: 0x63c - 0x658
+   Instructions: 8
+   Source lines: [180, 182]
+   0x0000063c: mov    src=['xzr']   dst=['x20']
+   0x00000640: adrp    src=[]   dst=['x21']
+   0x00000644: adrp    src=[]   dst=['x19']
+   0x00000648: add    src=['x19']   dst=['x19']
+   0x0000064c: ldr    src=['x21']   dst=['x8']
+   0x00000650: mov    src=['x19']   dst=['x0']
+   0x00000654: ldr    src=['x20']   dst=['x8']
+   0x00000658: bl    src=[]   dst=[]
+
+ Block 0x65c (main)
+   Address: 0x65c - 0x664
+   Instructions: 3
+   Source lines: [181]
+   0x0000065c: add    src=['x20']   dst=['x20']
+   0x00000660: cmp    src=['x20']   dst=[]
+   0x00000664: b.ne    src=[]   dst=[]
+
+ Block 0x668 (main)
+   Address: 0x668 - 0x668
+   Instructions: 1
+   Source lines: [185]
+   0x00000668: bl    src=[]   dst=[]
+
+ Block 0x66c (main)
+   Address: 0x66c - 0x67c
+   Instructions: 5
+   Source lines: [187]
+   0x0000066c: mov    src=['wzr']   dst=['w0']
+   0x00000670: ldp    src=['sp']   dst=['x20', 'x19']
+   0x00000674: ldr    src=['sp']   dst=['x21']
+   0x00000678: ldp    src=['sp']   dst=['x29', 'x30']
+   0x0000067c: ret    src=[]   dst=[]
+
+ Block 0x680 (main)
+   Address: 0x680 - 0x69c
+   Instructions: 8
+   Source lines: [152]
+   0x00000680: adrp    src=[]   dst=['x0']
+   0x00000684: add    src=['x0']   dst=['x0']
+   0x00000688: adrp    src=[]   dst=['x1']
+   0x0000068c: add    src=['x1']   dst=['x1']
+   0x00000690: adrp    src=[]   dst=['x3']
+   0x00000694: add    src=['x3']   dst=['x3']
+   0x00000698: mov    src=[]   dst=['w2']
+   0x0000069c: bl    src=[]   dst=[]
+
+ Block 0x6a0 (c_print_results)
+   Address: 0x6a0 - 0x6bc
+   Instructions: 8
+   Source lines: [26, 29]
+   0x000006a0: str    src=[]   dst=['sp']
+   0x000006a4: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x000006a8: add    src=['sp']   dst=['x29']
+   0x000006ac: mov    src=['x0']   dst=['x1']
+   0x000006b0: adrp    src=[]   dst=['x0']
+   0x000006b4: add    src=['x0']   dst=['x0']
+   0x000006b8: fmov    src=[]   dst=[]
+   0x000006bc: bl    src=[]   dst=[]
+
+ Block 0x6c0 (c_print_results)
+   Address: 0x6c0 - 0x6d4
+   Instructions: 6
+   Source lines: [31]
+   0x000006c0: adrp    src=[]   dst=['x0']
+   0x000006c4: add    src=['x0']   dst=['x0']
+   0x000006c8: fmov    src=[]   dst=[]
+   0x000006cc: ldp    src=['sp']   dst=['x29', 'x30']
+   0x000006d0: ldr    src=[]   dst=['sp']
+   0x000006d4: b    src=[]   dst=[]
+
+ Block 0x6d8 (randlc)
+   Address: 0x6d8 - 0x75c
+   Instructions: 34
+   Source lines: [18, 51, 52, 53, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70]
+   0x000006d8: mov    src=[]   dst=['x8']
+   0x000006dc: ldr    src=[]   dst=['x0']
+   0x000006e0: mov    src=[]   dst=['x9']
+   0x000006e4: fmov    src=[]   dst=['x8']
+   0x000006e8: fmul    src=[]   dst=[]
+   0x000006ec: fcvtzs    src=[]   dst=['w8']
+   0x000006f0: fmul    src=[]   dst=[]
+   0x000006f4: scvtf    src=[]   dst=['w8']
+   0x000006f8: fcvtzs    src=[]   dst=['w8']
+   0x000006fc: fmov    src=[]   dst=['x9']
+   0x00000700: fmadd    src=[]   dst=[]
+   0x00000704: scvtf    src=[]   dst=['w8']
+   0x00000708: fmadd    src=[]   dst=[]
+   0x0000070c: fmul    src=[]   dst=[]
+   0x00000710: fmadd    src=[]   dst=[]
+   0x00000714: fmul    src=[]   dst=[]
+   0x00000718: fmul    src=[]   dst=[]
+   0x0000071c: fcvtzs    src=[]   dst=['w8']
+   0x00000720: scvtf    src=[]   dst=['w8']
+   0x00000724: mov    src=[]   dst=['x8']
+   0x00000728: fmadd    src=[]   dst=[]
+   0x0000072c: fmov    src=[]   dst=['x8']
+   0x00000730: mov    src=[]   dst=['x8']
+   0x00000734: fmadd    src=[]   dst=[]
+   0x00000738: fmov    src=[]   dst=['x8']
+   0x0000073c: fmul    src=[]   dst=[]
+   0x00000740: fcvtzs    src=[]   dst=['w8']
+   0x00000744: scvtf    src=[]   dst=['w8']
+   0x00000748: mov    src=[]   dst=['x8']
+   0x0000074c: fmov    src=[]   dst=['x8']
+   0x00000750: fmadd    src=[]   dst=[]
+   0x00000754: fmul    src=[]   dst=[]
+   0x00000758: str    src=[]   dst=['x0']
+   0x0000075c: ret    src=[]   dst=[]
+
+ Block 0x760 (vranlc)
+   Address: 0x760 - 0x768
+   Instructions: 3
+   Source lines: [113, 118]
+   0x00000760: ldr    src=[]   dst=['x1']
+   0x00000764: cmp    src=['w0']   dst=[]
+   0x00000768: b.lt    src=[]   dst=[]
+
+ Block 0x76c (vranlc)
+   Address: 0x76c - 0x80c
+   Instructions: 41
+   Source lines: [118, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134]
+   0x0000076c: mov    src=[]   dst=['x8']
+   0x00000770: mov    src=[]   dst=['x9']
+   0x00000774: mov    src=[]   dst=['x10']
+   0x00000778: fmov    src=[]   dst=['x8']
+   0x0000077c: fmov    src=[]   dst=['x9']
+   0x00000780: fmov    src=[]   dst=['x10']
+   0x00000784: add    src=['w0']   dst=['w9']
+   0x00000788: sub    src=['x9']   dst=['x9']
+   0x0000078c: fmul    src=[]   dst=[]
+   0x00000790: fcvtzs    src=[]   dst=['w8']
+   0x00000794: scvtf    src=[]   dst=['w8']
+   0x00000798: mov    src=[]   dst=['x8']
+   0x0000079c: fmov    src=[]   dst=['x8']
+   0x000007a0: mov    src=[]   dst=['x8']
+   0x000007a4: fmadd    src=[]   dst=[]
+   0x000007a8: fmov    src=[]   dst=['x8']
+   0x000007ac: mov    src=[]   dst=['x8']
+   0x000007b0: fmov    src=[]   dst=['x8']
+   0x000007b4: mov    src=[]   dst=['x8']
+   0x000007b8: fmov    src=[]   dst=['x8']
+   0x000007bc: add    src=['x2']   dst=['x8']
+   0x000007c0: fmul    src=[]   dst=[]
+   0x000007c4: subs    src=['x9']   dst=['x9']
+   0x000007c8: fcvtzs    src=[]   dst=['w10']
+   0x000007cc: scvtf    src=[]   dst=['w10']
+   0x000007d0: fmadd    src=[]   dst=[]
+   0x000007d4: fmul    src=[]   dst=[]
+   0x000007d8: fmadd    src=[]   dst=[]
+   0x000007dc: fmul    src=[]   dst=[]
+   0x000007e0: fmul    src=[]   dst=[]
+   0x000007e4: fcvtzs    src=[]   dst=['w10']
+   0x000007e8: scvtf    src=[]   dst=['w10']
+   0x000007ec: fmadd    src=[]   dst=[]
+   0x000007f0: fmadd    src=[]   dst=[]
+   0x000007f4: fmul    src=[]   dst=[]
+   0x000007f8: fcvtzs    src=[]   dst=['w10']
+   0x000007fc: scvtf    src=[]   dst=['w10']
+   0x00000800: fmadd    src=[]   dst=[]
+   0x00000804: fmul    src=[]   dst=[]
+   0x00000808: str    src=[]   dst=['x8']
+   0x0000080c: b.ne    src=[]   dst=[]
+
+ Block 0x810 (vranlc)
+   Address: 0x810 - 0x814
+   Instructions: 2
+   Source lines: [136, 137]
+   0x00000810: str    src=[]   dst=['x1']
+   0x00000814: ret    src=[]   dst=[]
+
+ Block 0x818 (elapsed_time)
+   Address: 0x818 - 0x828
+   Instructions: 5
+   Source lines: [12, 15]
+   0x00000818: sub    src=['sp']   dst=['sp']
+   0x0000081c: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000820: add    src=['sp']   dst=['x29']
+   0x00000824: add    src=['sp']   dst=['x0']
+   0x00000828: bl    src=[]   dst=[]
+
+ Block 0x82c (elapsed_time)
+   Address: 0x82c - 0x838
+   Instructions: 4
+   Source lines: [16]
+   0x0000082c: ldr    src=[]   dst=['sp']
+   0x00000830: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000834: add    src=['sp']   dst=['sp']
+   0x00000838: ret    src=[]   dst=[]
+
+ Block 0x83c (timer_clear)
+   Address: 0x83c - 0x848
+   Instructions: 4
+   Source lines: [27, 28]
+   0x0000083c: adrp    src=[]   dst=['x8']
+   0x00000840: add    src=['x8']   dst=['x8']
+   0x00000844: str    src=['xzr', 'x8', 'w0']   dst=[]
+   0x00000848: ret    src=[]   dst=[]
+
+ Block 0x84c (timer_start)
+   Address: 0x84c - 0x85c
+   Instructions: 5
+   Source lines: [35, 36]
+   0x0000084c: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000850: str    src=['x19', 'sp']   dst=[]
+   0x00000854: mov    src=['sp']   dst=['x29']
+   0x00000858: mov    src=['w0']   dst=['w19']
+   0x0000085c: bl    src=[]   dst=[]
+
+ Block 0x860 (timer_start)
+   Address: 0x860 - 0x874
+   Instructions: 6
+   Source lines: [36, 37]
+   0x00000860: adrp    src=[]   dst=['x8']
+   0x00000864: add    src=['x8']   dst=['x8']
+   0x00000868: str    src=['x8', 'w19']   dst=[]
+   0x0000086c: ldr    src=['sp']   dst=['x19']
+   0x00000870: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000874: ret    src=[]   dst=[]
+
+ Block 0x878 (timer_stop)
+   Address: 0x878 - 0x888
+   Instructions: 5
+   Source lines: [44, 47]
+   0x00000878: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x0000087c: str    src=['x19', 'sp']   dst=[]
+   0x00000880: mov    src=['sp']   dst=['x29']
+   0x00000884: mov    src=['w0']   dst=['w19']
+   0x00000888: bl    src=[]   dst=[]
+
+ Block 0x88c (timer_stop)
+   Address: 0x88c - 0x8b8
+   Instructions: 12
+   Source lines: [48, 49, 51]
+   0x0000088c: adrp    src=[]   dst=['x8']
+   0x00000890: add    src=['x8']   dst=['x8']
+   0x00000894: ldr    src=['w19']   dst=['x8']
+   0x00000898: adrp    src=[]   dst=['x8']
+   0x0000089c: add    src=['x8']   dst=['x8']
+   0x000008a0: fsub    src=[]   dst=[]
+   0x000008a4: ldr    src=['w19']   dst=['x8']
+   0x000008a8: fadd    src=[]   dst=[]
+   0x000008ac: str    src=['x8', 'w19']   dst=[]
+   0x000008b0: ldr    src=['sp']   dst=['x19']
+   0x000008b4: ldp    src=['sp']   dst=['x29', 'x30']
+   0x000008b8: ret    src=[]   dst=[]
+
+ Block 0x8bc (timer_read)
+   Address: 0x8bc - 0x8c8
+   Instructions: 4
+   Source lines: [59]
+   0x000008bc: adrp    src=[]   dst=['x8']
+   0x000008c0: add    src=['x8']   dst=['x8']
+   0x000008c4: ldr    src=['w0']   dst=['x8']
+   0x000008c8: ret    src=[]   dst=[]
+
+ Block 0x8cc (wtime_)
+   Address: 0x8cc - 0x8e8
+   Instructions: 8
+   Source lines: [5, 8]
+   0x000008cc: sub    src=['sp']   dst=['sp']
+   0x000008d0: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x000008d4: str    src=['x19', 'sp']   dst=[]
+   0x000008d8: add    src=['sp']   dst=['x29']
+   0x000008dc: mov    src=['x0']   dst=['x19']
+   0x000008e0: mov    src=['sp']   dst=['x0']
+   0x000008e4: mov    src=['xzr']   dst=['x1']
+   0x000008e8: bl    src=[]   dst=[]
+
+ Block 0x8ec (wtime_)
+   Address: 0x8ec - 0x8f8
+   Instructions: 4
+   Source lines: [9, 10]
+   0x000008ec: adrp    src=[]   dst=['x9']
+   0x000008f0: ldr    src=['sp']   dst=['x8']
+   0x000008f4: ldr    src=['x9']   dst=['w10']
+   0x000008f8: tbz    src=['w10']   dst=[]
+
+ Block 0x8fc (wtime_)
+   Address: 0x8fc - 0x930
+   Instructions: 14
+   Source lines: [9, 10, 11]
+   0x000008fc: mov    src=['w8']   dst=['w10']
+   0x00000900: str    src=['w8', 'x9']   dst=[]
+   0x00000904: sub    src=['x8', 'w10']   dst=['x8']
+   0x00000908: ldr    src=[]   dst=['sp']
+   0x0000090c: scvtf    src=[]   dst=['x8']
+   0x00000910: scvtf    src=[]   dst=[]
+   0x00000914: adrp    src=[]   dst=['x8']
+   0x00000918: ldr    src=[]   dst=['x8']
+   0x0000091c: fmadd    src=[]   dst=[]
+   0x00000920: str    src=[]   dst=['x19']
+   0x00000924: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000928: ldr    src=['sp']   dst=['x19']
+   0x0000092c: add    src=['sp']   dst=['sp']
+   0x00000930: ret    src=[]   dst=[]

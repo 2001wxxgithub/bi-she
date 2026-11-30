@@ -1,0 +1,106 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+ Block 0x0 (fib)
+   Address: 0x0 - 0x14
+   Instructions: 6
+   Source lines: [9, 10]
+   0x00000000: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000004: stp    src=['x20', 'x19', 'sp']   dst=[]
+   0x00000008: mov    src=['sp']   dst=['x29']
+   0x0000000c: mov    src=['w0']   dst=['w19']
+   0x00000010: cmp    src=['w0']   dst=[]
+   0x00000014: b.cs    src=[]   dst=[]
+
+ Block 0x18 (fib)
+   Address: 0x18 - 0x1c
+   Instructions: 2
+   Source lines: [10]
+   0x00000018: mov    src=['wzr']   dst=['w20']
+   0x0000001c: b    src=[]   dst=[]
+
+ Block 0x20 (fib)
+   Address: 0x20 - 0x28
+   Instructions: 3
+   Source lines: [10, 12]
+   0x00000020: mov    src=['wzr']   dst=['w20']
+   0x00000024: sub    src=['w19']   dst=['w0']
+   0x00000028: bl    src=[]   dst=[]
+
+ Block 0x2c (fib)
+   Address: 0x2c - 0x38
+   Instructions: 4
+   Source lines: [10, 12]
+   0x0000002c: sub    src=['w19']   dst=['w19']
+   0x00000030: add    src=['w0', 'w20']   dst=['w20']
+   0x00000034: cmp    src=['w19']   dst=[]
+   0x00000038: b.hi    src=[]   dst=[]
+
+ Block 0x3c (fib)
+   Address: 0x3c - 0x48
+   Instructions: 4
+   Source lines: [13]
+   0x0000003c: add    src=['w19', 'w20']   dst=['w0']
+   0x00000040: ldp    src=['sp']   dst=['x20', 'x19']
+   0x00000044: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000048: ret    src=[]   dst=[]
+
+ Block 0x4c (loop)
+   Address: 0x4c - 0x64
+   Instructions: 7
+   Source lines: [16, 19]
+   0x0000004c: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x00000050: stp    src=['x20', 'x19', 'sp']   dst=[]
+   0x00000054: mov    src=['sp']   dst=['x29']
+   0x00000058: mov    src=['wzr']   dst=['w20']
+   0x0000005c: mov    src=['wzr']   dst=['w19']
+   0x00000060: mov    src=['w20']   dst=['w0']
+   0x00000064: bl    src=[]   dst=[]
+
+ Block 0x68 (loop)
+   Address: 0x68 - 0x74
+   Instructions: 4
+   Source lines: [18, 19]
+   0x00000068: add    src=['w20']   dst=['w20']
+   0x0000006c: add    src=['w0', 'w19']   dst=['w19']
+   0x00000070: cmp    src=['w20']   dst=[]
+   0x00000074: b.ne    src=[]   dst=[]
+
+ Block 0x78 (loop)
+   Address: 0x78 - 0x84
+   Instructions: 4
+   Source lines: [21]
+   0x00000078: mov    src=['w19']   dst=['w0']
+   0x0000007c: ldp    src=['sp']   dst=['x20', 'x19']
+   0x00000080: ldp    src=['sp']   dst=['x29', 'x30']
+   0x00000084: ret    src=[]   dst=[]
+
+ Block 0x88 (main)
+   Address: 0x88 - 0x94
+   Instructions: 4
+   Source lines: [24, 27]
+   0x00000088: stp    src=['x29', 'x30', 'sp']   dst=[]
+   0x0000008c: str    src=['x19', 'sp']   dst=[]
+   0x00000090: mov    src=['sp']   dst=['x29']
+   0x00000094: bl    src=[]   dst=[]
+
+ Block 0x98 (main)
+   Address: 0x98 - 0xa4
+   Instructions: 4
+   Source lines: [27, 28]
+   0x00000098: mov    src=['w0']   dst=['w19']
+   0x0000009c: adrp    src=[]   dst=['x0']
+   0x000000a0: add    src=['x0']   dst=['x0']
+   0x000000a4: bl    src=[]   dst=[]
+
+ Block 0xa8 (main)
+   Address: 0xa8 - 0xb8
+   Instructions: 5
+   Source lines: [29, 30]
+   0x000000a8: mov    src=['wzr']   dst=['w0']
+   0x000000ac: str    src=['w19', 'x29']   dst=[]
+   0x000000b0: ldr    src=['sp']   dst=['x19']
+   0x000000b4: ldp    src=['sp']   dst=['x29', 'x30']
+   0x000000b8: ret    src=[]   dst=[]

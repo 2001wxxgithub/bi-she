@@ -1,0 +1,123 @@
+================================================================================
+RISCV 基本块分析（IR元数据路径）
+================================================================================
+
+
+ Block 0x0 (loop)
+   Address: 0x0 - 0x3c
+   Instructions: 16
+   Source lines: [12, 14]
+   0x00000000: li    src=[]   dst=['a2']
+   0x00000004: li    src=[]   dst=['a1']
+   0x00000008: addiw    src=['a0']   dst=['a3']
+   0x0000000c: sgtz    src=['a3']   dst=['a4']
+   0x00000010: neg    src=['a4']   dst=['a4']
+   0x00000014: and    src=['a4', 'a3']   dst=['a4']
+   0x00000018: lui    src=[]   dst=['a3']
+   0x0000001c: mv    src=['a3']   dst=['a3']
+   0x00000020: add    src=['a4', 'a3']   dst=['a4']
+   0x00000024: addi    src=['a4']   dst=['a4']
+   0x00000028: sext.w    src=['a0']   dst=['a0']
+   0x0000002c: li    src=[]   dst=['a5']
+   0x00000030: lui    src=[]   dst=['a6']
+   0x00000034: mv    src=['a6']   dst=['a6']
+   0x00000038: li    src=[]   dst=['a7']
+   0x0000003c: j    src=[]   dst=[]
+
+ Block 0x40 (loop)
+   Address: 0x40 - 0x44
+   Instructions: 2
+   Source lines: [14]
+   0x00000040: addiw    src=['a2']   dst=['a2']
+   0x00000044: beq    src=['a2', 'a7']   dst=[]
+
+ Block 0x48 (loop)
+   Address: 0x48 - 0x48
+   Instructions: 1
+   Source lines: [15]
+   0x00000048: blt    src=['a0', 'a5']   dst=[]
+
+ Block 0x4c (loop)
+   Address: 0x4c - 0x54
+   Instructions: 3
+   Source lines: [15]
+   0x0000004c: mv    src=['a3']   dst=['t0']
+   0x00000050: mv    src=['a6']   dst=['t1']
+   0x00000054: j    src=[]   dst=[]
+
+ Block 0x58 (loop)
+   Address: 0x58 - 0x70
+   Instructions: 7
+   Source lines: [15, 20]
+   0x00000058: slli    src=['a1']   dst=['t2']
+   0x0000005c: slli    src=['a1']   dst=['a1']
+   0x00000060: not    src=['a1']   dst=['a1']
+   0x00000064: add    src=['a1', 't2']   dst=['a1']
+   0x00000068: addi    src=['t0']   dst=['t0']
+   0x0000006c: addi    src=['t1']   dst=['t1']
+   0x00000070: beq    src=['t0', 'a4']   dst=[]
+
+ Block 0x74 (loop)
+   Address: 0x74 - 0x78
+   Instructions: 2
+   Source lines: [16]
+   0x00000074: lbu    src=['t0']   dst=['t2']
+   0x00000078: beqz    src=[]   dst=['t2']
+
+ Block 0x7c (loop)
+   Address: 0x7c - 0x88
+   Instructions: 4
+   Source lines: [17, 18, 19]
+   0x0000007c: slli    src=['a1']   dst=['a1']
+   0x00000080: addi    src=['a1']   dst=['a1']
+   0x00000084: sw    src=['a1', 't1']   dst=[]
+   0x00000088: j    src=[]   dst=[]
+
+ Block 0x8c (loop)
+   Address: 0x8c - 0xa4
+   Instructions: 7
+   Source lines: [24]
+   0x0000008c: slli    src=['a0']   dst=['a0']
+   0x00000090: lui    src=[]   dst=['a2']
+   0x00000094: mv    src=['a2']   dst=['a2']
+   0x00000098: add    src=['a2', 'a0']   dst=['a0']
+   0x0000009c: lw    src=['a0']   dst=['a0']
+   0x000000a0: addw    src=['a0', 'a1']   dst=['a0']
+   0x000000a4: ret    src=[]   dst=[]
+
+ Block 0xa8 (main)
+   Address: 0xa8 - 0xcc
+   Instructions: 10
+   Source lines: [27, 28, 30]
+   0x000000a8: addi    src=['sp']   dst=['sp']
+   0x000000ac: sd    src=['ra', 'sp']   dst=[]
+   0x000000b0: sd    src=['s0', 'sp']   dst=[]
+   0x000000b4: sd    src=['s1', 'sp']   dst=[]
+   0x000000b8: addi    src=['sp']   dst=['s0']
+   0x000000bc: lui    src=[]   dst=['a1']
+   0x000000c0: addiw    src=['a1']   dst=['a1']
+   0x000000c4: and    src=['a0', 'a1']   dst=['a0']
+   0x000000c8: auipc    src=[]   dst=['ra']
+   0x000000cc: jalr    src=[]   dst=['ra']
+
+ Block 0xd0 (main)
+   Address: 0xd0 - 0xe0
+   Instructions: 5
+   Source lines: [30, 31]
+   0x000000d0: mv    src=['a0']   dst=['s1']
+   0x000000d4: lui    src=[]   dst=['a0']
+   0x000000d8: mv    src=['a0']   dst=['a0']
+   0x000000dc: auipc    src=[]   dst=['ra']
+   0x000000e0: jalr    src=[]   dst=['ra']
+
+ Block 0xe4 (main)
+   Address: 0xe4 - 0xfc
+   Instructions: 7
+   Source lines: [32, 33]
+   0x000000e4: sw    src=['s1', 's0']   dst=[]
+   0x000000e8: li    src=[]   dst=['a0']
+   0x000000ec: ld    src=['sp']   dst=['ra']
+   0x000000f0: ld    src=['sp']   dst=['s0']
+   0x000000f4: ld    src=['sp']   dst=['s1']
+   0x000000f8: addi    src=['sp']   dst=['sp']
+   0x000000fc: ret    src=[]   dst=[]

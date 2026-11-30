@@ -1,0 +1,864 @@
+================================================================================
+RISCV 基本块分析（IR元数据路径）
+================================================================================
+
+
+ Block 0x0 (randlc)
+   Address: 0x0 - 0x8
+   Instructions: 3
+   Source lines: [223]
+   0x00000000: lui    src=[]   dst=['a2']
+   0x00000004: lbu    src=['a2']   dst=['a2']
+   0x00000008: beqz    src=[]   dst=['a2']
+
+ Block 0xc (randlc)
+   Address: 0xc - 0x2c
+   Instructions: 9
+   Source lines: [223, 245, 248, 264, 266]
+   0x0000000c: lui    src=[]   dst=['a2']
+   0x00000010: fld    src=[]   dst=['a2']
+   0x00000014: lui    src=[]   dst=['a2']
+   0x00000018: fld    src=[]   dst=['a2']
+   0x0000001c: lui    src=[]   dst=['a2']
+   0x00000020: fld    src=[]   dst=['a2']
+   0x00000024: lui    src=[]   dst=['a2']
+   0x00000028: fld    src=[]   dst=['a2']
+   0x0000002c: j    src=[]   dst=[]
+
+ Block 0x30 (randlc)
+   Address: 0x30 - 0x54
+   Instructions: 10
+   Source lines: [223, 230, 232, 233]
+   0x00000030: lui    src=[]   dst=['a2']
+   0x00000034: fld    src=[]   dst=['a2']
+   0x00000038: lui    src=[]   dst=['a2']
+   0x0000003c: fld    src=[]   dst=['a2']
+   0x00000040: li    src=[]   dst=['a2']
+   0x00000044: fmv.d    src=[]   dst=[]
+   0x00000048: fmul.d    src=[]   dst=[]
+   0x0000004c: addiw    src=['a2']   dst=['a2']
+   0x00000050: fadd.d    src=[]   dst=[]
+   0x00000054: bnez    src=[]   dst=['a2']
+
+ Block 0x58 (randlc)
+   Address: 0x58 - 0x8c
+   Instructions: 14
+   Source lines: [232, 233, 235, 237, 238]
+   0x00000058: lui    src=[]   dst=['a2']
+   0x0000005c: fsd    src=[]   dst=['a2']
+   0x00000060: lui    src=[]   dst=['a2']
+   0x00000064: fld    src=[]   dst=['a2']
+   0x00000068: lui    src=[]   dst=['a2']
+   0x0000006c: fld    src=[]   dst=['a2']
+   0x00000070: lui    src=[]   dst=['a2']
+   0x00000074: fsd    src=[]   dst=['a2']
+   0x00000078: li    src=[]   dst=['a2']
+   0x0000007c: fmv.d    src=[]   dst=[]
+   0x00000080: fmul.d    src=[]   dst=[]
+   0x00000084: addiw    src=['a2']   dst=['a2']
+   0x00000088: fadd.d    src=[]   dst=[]
+   0x0000008c: bnez    src=[]   dst=['a2']
+
+ Block 0x90 (randlc)
+   Address: 0x90 - 0x10c
+   Instructions: 32
+   Source lines: [237, 238, 240, 245, 246, 247, 248, 254, 255, 256, 257, 258, 260, 261, 262, 263, 264, 265, 266, 267]
+   0x00000090: lui    src=[]   dst=['a2']
+   0x00000094: fsd    src=[]   dst=['a2']
+   0x00000098: lui    src=[]   dst=['a2']
+   0x0000009c: fsd    src=[]   dst=['a2']
+   0x000000a0: lui    src=[]   dst=['a2']
+   0x000000a4: li    src=[]   dst=['a3']
+   0x000000a8: sb    src=['a3', 'a2']   dst=[]
+   0x000000ac: fld    src=[]   dst=['a1']
+   0x000000b0: fmul.d    src=[]   dst=[]
+   0x000000b4: fld    src=[]   dst=['a0']
+   0x000000b8: fcvt.w.d    src=[]   dst=['a1']
+   0x000000bc: fcvt.d.w    src=[]   dst=['a1']
+   0x000000c0: fnmsub.d    src=[]   dst=[]
+   0x000000c4: fmul.d    src=[]   dst=[]
+   0x000000c8: fcvt.w.d    src=[]   dst=['a1']
+   0x000000cc: fcvt.d.w    src=[]   dst=['a1']
+   0x000000d0: fnmsub.d    src=[]   dst=[]
+   0x000000d4: fmul.d    src=[]   dst=[]
+   0x000000d8: fmadd.d    src=[]   dst=[]
+   0x000000dc: fmul.d    src=[]   dst=[]
+   0x000000e0: fcvt.w.d    src=[]   dst=['a1']
+   0x000000e4: fcvt.d.w    src=[]   dst=['a1']
+   0x000000e8: fnmsub.d    src=[]   dst=[]
+   0x000000ec: fmul.d    src=[]   dst=[]
+   0x000000f0: fmadd.d    src=[]   dst=[]
+   0x000000f4: fmul.d    src=[]   dst=[]
+   0x000000f8: fcvt.w.d    src=[]   dst=['a1']
+   0x000000fc: fcvt.d.w    src=[]   dst=['a1']
+   0x00000100: fnmsub.d    src=[]   dst=[]
+   0x00000104: fmul.d    src=[]   dst=[]
+   0x00000108: fsd    src=[]   dst=['a0']
+   0x0000010c: ret    src=[]   dst=[]
+
+ Block 0x110 (create_seq)
+   Address: 0x110 - 0x15c
+   Instructions: 20
+   Source lines: [278, 286]
+   0x00000110: addi    src=['sp']   dst=['sp']
+   0x00000114: sd    src=['ra', 'sp']   dst=[]
+   0x00000118: sd    src=['s0', 'sp']   dst=[]
+   0x0000011c: sd    src=['s1', 'sp']   dst=[]
+   0x00000120: sd    src=['s2', 'sp']   dst=[]
+   0x00000124: fsd    src=[]   dst=['sp']
+   0x00000128: fsd    src=[]   dst=['sp']
+   0x0000012c: addi    src=['sp']   dst=['s0']
+   0x00000130: fsd    src=[]   dst=['s0']
+   0x00000134: fsd    src=[]   dst=['s0']
+   0x00000138: lui    src=[]   dst=['a0']
+   0x0000013c: fld    src=[]   dst=['a0']
+   0x00000140: lui    src=[]   dst=['s1']
+   0x00000144: mv    src=['s1']   dst=['s1']
+   0x00000148: lui    src=[]   dst=['s2']
+   0x0000014c: add    src=['s1', 's2']   dst=['s2']
+   0x00000150: addi    src=['s0']   dst=['a0']
+   0x00000154: addi    src=['s0']   dst=['a1']
+   0x00000158: auipc    src=[]   dst=['ra']
+   0x0000015c: jalr    src=[]   dst=['ra']
+
+ Block 0x160 (create_seq)
+   Address: 0x160 - 0x170
+   Instructions: 5
+   Source lines: [286, 287]
+   0x00000160: fmv.d    src=[]   dst=[]
+   0x00000164: addi    src=['s0']   dst=['a0']
+   0x00000168: addi    src=['s0']   dst=['a1']
+   0x0000016c: auipc    src=[]   dst=['ra']
+   0x00000170: jalr    src=[]   dst=['ra']
+
+ Block 0x174 (create_seq)
+   Address: 0x174 - 0x184
+   Instructions: 5
+   Source lines: [287, 288]
+   0x00000174: fadd.d    src=[]   dst=[]
+   0x00000178: addi    src=['s0']   dst=['a0']
+   0x0000017c: addi    src=['s0']   dst=['a1']
+   0x00000180: auipc    src=[]   dst=['ra']
+   0x00000184: jalr    src=[]   dst=['ra']
+
+ Block 0x188 (create_seq)
+   Address: 0x188 - 0x198
+   Instructions: 5
+   Source lines: [288, 289]
+   0x00000188: fadd.d    src=[]   dst=[]
+   0x0000018c: addi    src=['s0']   dst=['a0']
+   0x00000190: addi    src=['s0']   dst=['a1']
+   0x00000194: auipc    src=[]   dst=['ra']
+   0x00000198: jalr    src=[]   dst=['ra']
+
+ Block 0x19c (create_seq)
+   Address: 0x19c - 0x1b0
+   Instructions: 6
+   Source lines: [284, 289, 291]
+   0x0000019c: fadd.d    src=[]   dst=[]
+   0x000001a0: fmul.d    src=[]   dst=[]
+   0x000001a4: fcvt.w.d    src=[]   dst=['a0']
+   0x000001a8: sw    src=['a0', 's1']   dst=[]
+   0x000001ac: addi    src=['s1']   dst=['s1']
+   0x000001b0: bne    src=['s1', 's2']   dst=[]
+
+ Block 0x1b4 (create_seq)
+   Address: 0x1b4 - 0x1d0
+   Instructions: 8
+   Source lines: [284, 293]
+   0x000001b4: ld    src=['sp']   dst=['ra']
+   0x000001b8: ld    src=['sp']   dst=['s0']
+   0x000001bc: ld    src=['sp']   dst=['s1']
+   0x000001c0: ld    src=['sp']   dst=['s2']
+   0x000001c4: fld    src=[]   dst=['sp']
+   0x000001c8: fld    src=[]   dst=['sp']
+   0x000001cc: addi    src=['sp']   dst=['sp']
+   0x000001d0: ret    src=[]   dst=[]
+
+ Block 0x1d4 (full_verify)
+   Address: 0x1d4 - 0x21c
+   Instructions: 19
+   Source lines: [304, 315, 316]
+   0x000001d4: lui    src=[]   dst=['a0']
+   0x000001d8: ld    src=['a0']   dst=['a1']
+   0x000001dc: lui    src=[]   dst=['a2']
+   0x000001e0: mv    src=['a2']   dst=['a2']
+   0x000001e4: lui    src=[]   dst=['a0']
+   0x000001e8: mv    src=['a0']   dst=['a0']
+   0x000001ec: lui    src=[]   dst=['a3']
+   0x000001f0: add    src=['a2', 'a3']   dst=['a3']
+   0x000001f4: lw    src=['a2']   dst=['a4']
+   0x000001f8: slli    src=['a4']   dst=['a5']
+   0x000001fc: add    src=['a1', 'a5']   dst=['a5']
+   0x00000200: lw    src=['a5']   dst=['a6']
+   0x00000204: addiw    src=['a6']   dst=['a6']
+   0x00000208: sw    src=['a6', 'a5']   dst=[]
+   0x0000020c: slli    src=['a6']   dst=['a6']
+   0x00000210: add    src=['a0', 'a6']   dst=['a6']
+   0x00000214: addi    src=['a2']   dst=['a2']
+   0x00000218: sw    src=['a4', 'a6']   dst=[]
+   0x0000021c: bne    src=['a2', 'a3']   dst=[]
+
+ Block 0x220 (full_verify)
+   Address: 0x220 - 0x250
+   Instructions: 13
+   Source lines: [315, 324, 325]
+   0x00000220: li    src=[]   dst=['a1']
+   0x00000224: lui    src=[]   dst=['a2']
+   0x00000228: lw    src=['a2']   dst=['a3']
+   0x0000022c: mv    src=['a2']   dst=['a2']
+   0x00000230: addi    src=['a2']   dst=['a2']
+   0x00000234: lui    src=[]   dst=['a4']
+   0x00000238: add    src=['a0', 'a4']   dst=['a0']
+   0x0000023c: lw    src=['a2']   dst=['a4']
+   0x00000240: slt    src=['a4', 'a3']   dst=['a3']
+   0x00000244: addi    src=['a2']   dst=['a2']
+   0x00000248: addw    src=['a1', 'a3']   dst=['a1']
+   0x0000024c: mv    src=['a4']   dst=['a3']
+   0x00000250: bne    src=['a2', 'a0']   dst=[]
+
+ Block 0x254 (full_verify)
+   Address: 0x254 - 0x254
+   Instructions: 1
+   Source lines: [329]
+   0x00000254: beqz    src=[]   dst=['a1']
+
+ Block 0x258 (full_verify)
+   Address: 0x258 - 0x264
+   Instructions: 4
+   Source lines: [331]
+   0x00000258: lui    src=[]   dst=['a0']
+   0x0000025c: mv    src=['a0']   dst=['a0']
+   0x00000260: auipc    src=[]   dst=['t1']
+   0x00000264: jr    src=[]   dst=['t1']
+
+ Block 0x268 (full_verify)
+   Address: 0x268 - 0x278
+   Instructions: 5
+   Source lines: [335, 338]
+   0x00000268: lui    src=[]   dst=['a0']
+   0x0000026c: lw    src=['a0']   dst=['a1']
+   0x00000270: addi    src=['a1']   dst=['a1']
+   0x00000274: sw    src=['a1', 'a0']   dst=[]
+   0x00000278: ret    src=[]   dst=[]
+
+ Block 0x27c (rank)
+   Address: 0x27c - 0x310
+   Instructions: 38
+   Source lines: [348, 356, 357, 362, 363]
+   0x0000027c: addi    src=['sp']   dst=['sp']
+   0x00000280: sd    src=['ra', 'sp']   dst=[]
+   0x00000284: sd    src=['s0', 'sp']   dst=[]
+   0x00000288: sd    src=['s1', 'sp']   dst=[]
+   0x0000028c: sd    src=['s2', 'sp']   dst=[]
+   0x00000290: sd    src=['s3', 'sp']   dst=[]
+   0x00000294: sd    src=['s4', 'sp']   dst=[]
+   0x00000298: sd    src=['s5', 'sp']   dst=[]
+   0x0000029c: sd    src=['s6', 'sp']   dst=[]
+   0x000002a0: sd    src=['s7', 'sp']   dst=[]
+   0x000002a4: sd    src=['s8', 'sp']   dst=[]
+   0x000002a8: sd    src=['s9', 'sp']   dst=[]
+   0x000002ac: sd    src=['s10', 'sp']   dst=[]
+   0x000002b0: sd    src=['s11', 'sp']   dst=[]
+   0x000002b4: addi    src=['sp']   dst=['s0']
+   0x000002b8: mv    src=['a0']   dst=['s1']
+   0x000002bc: sext.w    src=['a0']   dst=['s4']
+   0x000002c0: slli    src=['s4']   dst=['a1']
+   0x000002c4: lui    src=[]   dst=['a0']
+   0x000002c8: mv    src=['a0']   dst=['a0']
+   0x000002cc: add    src=['a0', 'a1']   dst=['a1']
+   0x000002d0: sw    src=['s1', 'a1']   dst=[]
+   0x000002d4: lui    src=[]   dst=['a2']
+   0x000002d8: subw    src=['a2', 's1']   dst=['a2']
+   0x000002dc: sw    src=['a2', 'a1']   dst=[]
+   0x000002e0: lui    src=[]   dst=['a1']
+   0x000002e4: mv    src=['a1']   dst=['a1']
+   0x000002e8: lui    src=[]   dst=['a2']
+   0x000002ec: mv    src=['a2']   dst=['a2']
+   0x000002f0: addi    src=['a1']   dst=['a3']
+   0x000002f4: lw    src=['a2']   dst=['a4']
+   0x000002f8: slli    src=['a4']   dst=['a4']
+   0x000002fc: add    src=['a0', 'a4']   dst=['a4']
+   0x00000300: lw    src=['a4']   dst=['a4']
+   0x00000304: sw    src=['a4', 'a1']   dst=[]
+   0x00000308: addi    src=['a1']   dst=['a1']
+   0x0000030c: addi    src=['a2']   dst=['a2']
+   0x00000310: bne    src=['a1', 'a3']   dst=[]
+
+ Block 0x314 (rank)
+   Address: 0x314 - 0x334
+   Instructions: 9
+   Source lines: [362, 372, 374]
+   0x00000314: lui    src=[]   dst=['a1']
+   0x00000318: mv    src=['a1']   dst=['a1']
+   0x0000031c: lui    src=[]   dst=['a2']
+   0x00000320: add    src=['a1', 'a2']   dst=['a2']
+   0x00000324: lw    src=['a0']   dst=['a3']
+   0x00000328: sw    src=['a3', 'a1']   dst=[]
+   0x0000032c: addi    src=['a1']   dst=['a1']
+   0x00000330: addi    src=['a0']   dst=['a0']
+   0x00000334: bne    src=['a1', 'a2']   dst=[]
+
+ Block 0x338 (rank)
+   Address: 0x338 - 0x350
+   Instructions: 7
+   Source lines: [372, 379, 381]
+   0x00000338: lui    src=[]   dst=['a0']
+   0x0000033c: mv    src=['a0']   dst=['a0']
+   0x00000340: lui    src=[]   dst=['a1']
+   0x00000344: add    src=['a0', 'a1']   dst=['a1']
+   0x00000348: sw    src=['zero', 'a0']   dst=[]
+   0x0000034c: addi    src=['a0']   dst=['a0']
+   0x00000350: bne    src=['a0', 'a1']   dst=[]
+
+ Block 0x354 (rank)
+   Address: 0x354 - 0x388
+   Instructions: 14
+   Source lines: [379, 402, 403]
+   0x00000354: lui    src=[]   dst=['a0']
+   0x00000358: mv    src=['a0']   dst=['a0']
+   0x0000035c: lui    src=[]   dst=['s5']
+   0x00000360: mv    src=['s5']   dst=['s5']
+   0x00000364: lui    src=[]   dst=['a1']
+   0x00000368: add    src=['a0', 'a1']   dst=['a1']
+   0x0000036c: lw    src=['a0']   dst=['a2']
+   0x00000370: slli    src=['a2']   dst=['a2']
+   0x00000374: add    src=['s5', 'a2']   dst=['a2']
+   0x00000378: lw    src=['a2']   dst=['a3']
+   0x0000037c: addi    src=['a3']   dst=['a3']
+   0x00000380: addi    src=['a0']   dst=['a0']
+   0x00000384: sw    src=['a3', 'a2']   dst=[]
+   0x00000388: bne    src=['a0', 'a1']   dst=[]
+
+ Block 0x38c (rank)
+   Address: 0x38c - 0x3b4
+   Instructions: 11
+   Source lines: [417, 419]
+   0x0000038c: lui    src=[]   dst=['a1']
+   0x00000390: lw    src=['a1']   dst=['a0']
+   0x00000394: mv    src=['a1']   dst=['a1']
+   0x00000398: addi    src=['a1']   dst=['a1']
+   0x0000039c: lui    src=[]   dst=['a2']
+   0x000003a0: add    src=['s5', 'a2']   dst=['a2']
+   0x000003a4: lw    src=['a1']   dst=['a3']
+   0x000003a8: add    src=['a3', 'a0']   dst=['a0']
+   0x000003ac: sw    src=['a0', 'a1']   dst=[]
+   0x000003b0: addi    src=['a1']   dst=['a1']
+   0x000003b4: bne    src=['a1', 'a2']   dst=[]
+
+ Block 0x3b8 (rank)
+   Address: 0x3b8 - 0x3e4
+   Instructions: 12
+   Source lines: [417]
+   0x000003b8: li    src=[]   dst=['s2']
+   0x000003bc: lui    src=[]   dst=['s6']
+   0x000003c0: mv    src=['s6']   dst=['s6']
+   0x000003c4: lui    src=[]   dst=['s7']
+   0x000003c8: mv    src=['s7']   dst=['s7']
+   0x000003cc: li    src=[]   dst=['s8']
+   0x000003d0: lui    src=[]   dst=['s9']
+   0x000003d4: lui    src=[]   dst=['s3']
+   0x000003d8: mv    src=['s3']   dst=['s3']
+   0x000003dc: li    src=[]   dst=['s10']
+   0x000003e0: addi    src=['s7']   dst=['s11']
+   0x000003e4: j    src=[]   dst=[]
+
+ Block 0x3e8 (rank)
+   Address: 0x3e8 - 0x400
+   Instructions: 7
+   Source lines: [417, 426]
+   0x000003e8: lw    src=['s9']   dst=['a0']
+   0x000003ec: addi    src=['a0']   dst=['a0']
+   0x000003f0: sw    src=['a0', 's9']   dst=[]
+   0x000003f4: addi    src=['s6']   dst=['s6']
+   0x000003f8: addi    src=['s7']   dst=['s7']
+   0x000003fc: addiw    src=['s2']   dst=['s2']
+   0x00000400: beq    src=['s7', 's11']   dst=[]
+
+ Block 0x404 (rank)
+   Address: 0x404 - 0x40c
+   Instructions: 3
+   Source lines: [428, 429]
+   0x00000404: lwu    src=['s7']   dst=['a0']
+   0x00000408: srli    src=['a0']   dst=['a1']
+   0x0000040c: bnez    src=[]   dst=['a1']
+
+ Block 0x410 (rank)
+   Address: 0x410 - 0x414
+   Instructions: 2
+   Source lines: [429, 508]
+   0x00000410: sext.w    src=['a0']   dst=['a0']
+   0x00000414: bltu    src=['s8', 's2']   dst=[]
+
+ Block 0x418 (rank)
+   Address: 0x418 - 0x420
+   Instructions: 3
+   Source lines: [508]
+   0x00000418: srl    src=['s10', 's2']   dst=['a1']
+   0x0000041c: andi    src=['a1']   dst=['a1']
+   0x00000420: beqz    src=[]   dst=['a1']
+
+ Block 0x424 (rank)
+   Address: 0x424 - 0x438
+   Instructions: 6
+   Source lines: [510]
+   0x00000424: slli    src=['a0']   dst=['a0']
+   0x00000428: add    src=['a0', 's5']   dst=['a0']
+   0x0000042c: lw    src=['s6']   dst=['a1']
+   0x00000430: lw    src=['a0']   dst=['a0']
+   0x00000434: addw    src=['a1', 's1']   dst=['a1']
+   0x00000438: beq    src=['a0', 'a1']   dst=[]
+
+ Block 0x43c (rank)
+   Address: 0x43c - 0x43c
+   Instructions: 1
+   Source lines: [510]
+   0x0000043c: j    src=[]   dst=[]
+
+ Block 0x440 (rank)
+   Address: 0x440 - 0x454
+   Instructions: 6
+   Source lines: [521]
+   0x00000440: slli    src=['a0']   dst=['a0']
+   0x00000444: add    src=['a0', 's5']   dst=['a0']
+   0x00000448: lw    src=['s6']   dst=['a1']
+   0x0000044c: lw    src=['a0']   dst=['a0']
+   0x00000450: subw    src=['a1', 's1']   dst=['a1']
+   0x00000454: beq    src=['a0', 'a1']   dst=[]
+
+ Block 0x458 (rank)
+   Address: 0x458 - 0x468
+   Instructions: 5
+   Source lines: [521]
+   0x00000458: mv    src=['s3']   dst=['a0']
+   0x0000045c: mv    src=['s1']   dst=['a1']
+   0x00000460: mv    src=['s2']   dst=['a2']
+   0x00000464: auipc    src=[]   dst=['ra']
+   0x00000468: jalr    src=[]   dst=['ra']
+
+ Block 0x46c (rank)
+   Address: 0x46c - 0x46c
+   Instructions: 1
+   Source lines: [515]
+   0x0000046c: j    src=[]   dst=[]
+
+ Block 0x470 (rank)
+   Address: 0x470 - 0x474
+   Instructions: 2
+   Source lines: [515, 570]
+   0x00000470: li    src=[]   dst=['a0']
+   0x00000474: bne    src=['s4', 'a0']   dst=[]
+
+ Block 0x478 (rank)
+   Address: 0x478 - 0x4b8
+   Instructions: 17
+   Source lines: [571, 573]
+   0x00000478: lui    src=[]   dst=['a0']
+   0x0000047c: sd    src=['s5', 'a0']   dst=[]
+   0x00000480: ld    src=['sp']   dst=['ra']
+   0x00000484: ld    src=['sp']   dst=['s0']
+   0x00000488: ld    src=['sp']   dst=['s1']
+   0x0000048c: ld    src=['sp']   dst=['s2']
+   0x00000490: ld    src=['sp']   dst=['s3']
+   0x00000494: ld    src=['sp']   dst=['s4']
+   0x00000498: ld    src=['sp']   dst=['s5']
+   0x0000049c: ld    src=['sp']   dst=['s6']
+   0x000004a0: ld    src=['sp']   dst=['s7']
+   0x000004a4: ld    src=['sp']   dst=['s8']
+   0x000004a8: ld    src=['sp']   dst=['s9']
+   0x000004ac: ld    src=['sp']   dst=['s10']
+   0x000004b0: ld    src=['sp']   dst=['s11']
+   0x000004b4: addi    src=['sp']   dst=['sp']
+   0x000004b8: ret    src=[]   dst=[]
+
+ Block 0x4bc (main)
+   Address: 0x4bc - 0x514
+   Instructions: 23
+   Source lines: [581, 589, 605, 606]
+   0x000004bc: addi    src=['sp']   dst=['sp']
+   0x000004c0: sd    src=['ra', 'sp']   dst=[]
+   0x000004c4: sd    src=['s0', 'sp']   dst=[]
+   0x000004c8: sd    src=['s1', 'sp']   dst=[]
+   0x000004cc: addi    src=['sp']   dst=['s0']
+   0x000004d0: lui    src=[]   dst=['a0']
+   0x000004d4: mv    src=['a0']   dst=['a0']
+   0x000004d8: lui    src=[]   dst=['a1']
+   0x000004dc: mv    src=['a1']   dst=['a1']
+   0x000004e0: lui    src=[]   dst=['a2']
+   0x000004e4: mv    src=['a2']   dst=['a2']
+   0x000004e8: lui    src=[]   dst=['a3']
+   0x000004ec: mv    src=['a3']   dst=['a3']
+   0x000004f0: addi    src=['a0']   dst=['a4']
+   0x000004f4: lw    src=['a3']   dst=['a5']
+   0x000004f8: lw    src=['a1']   dst=['a6']
+   0x000004fc: sw    src=['a5', 'a2']   dst=[]
+   0x00000500: sw    src=['a6', 'a0']   dst=[]
+   0x00000504: addi    src=['a0']   dst=['a0']
+   0x00000508: addi    src=['a1']   dst=['a1']
+   0x0000050c: addi    src=['a2']   dst=['a2']
+   0x00000510: addi    src=['a3']   dst=['a3']
+   0x00000514: bne    src=['a0', 'a4']   dst=[]
+
+ Block 0x518 (main)
+   Address: 0x518 - 0x524
+   Instructions: 4
+   Source lines: [617]
+   0x00000518: lui    src=[]   dst=['a0']
+   0x0000051c: mv    src=['a0']   dst=['a0']
+   0x00000520: auipc    src=[]   dst=['ra']
+   0x00000524: jalr    src=[]   dst=['ra']
+
+ Block 0x528 (main)
+   Address: 0x528 - 0x53c
+   Instructions: 6
+   Source lines: [619]
+   0x00000528: lui    src=[]   dst=['a0']
+   0x0000052c: mv    src=['a0']   dst=['a0']
+   0x00000530: lui    src=[]   dst=['a1']
+   0x00000534: li    src=[]   dst=['a2']
+   0x00000538: auipc    src=[]   dst=['ra']
+   0x0000053c: jalr    src=[]   dst=['ra']
+
+ Block 0x540 (main)
+   Address: 0x540 - 0x550
+   Instructions: 5
+   Source lines: [620]
+   0x00000540: lui    src=[]   dst=['a0']
+   0x00000544: mv    src=['a0']   dst=['a0']
+   0x00000548: li    src=[]   dst=['a1']
+   0x0000054c: auipc    src=[]   dst=['ra']
+   0x00000550: jalr    src=[]   dst=['ra']
+
+ Block 0x554 (main)
+   Address: 0x554 - 0x55c
+   Instructions: 3
+   Source lines: [623]
+   0x00000554: li    src=[]   dst=['a0']
+   0x00000558: auipc    src=[]   dst=['ra']
+   0x0000055c: jalr    src=[]   dst=['ra']
+
+ Block 0x560 (main)
+   Address: 0x560 - 0x574
+   Instructions: 6
+   Source lines: [623, 626]
+   0x00000560: lui    src=[]   dst=['a0']
+   0x00000564: fld    src=[]   dst=['a0']
+   0x00000568: lui    src=[]   dst=['a0']
+   0x0000056c: fld    src=[]   dst=['a0']
+   0x00000570: auipc    src=[]   dst=['ra']
+   0x00000574: jalr    src=[]   dst=['ra']
+
+ Block 0x578 (main)
+   Address: 0x578 - 0x580
+   Instructions: 3
+   Source lines: [633]
+   0x00000578: li    src=[]   dst=['a0']
+   0x0000057c: auipc    src=[]   dst=['ra']
+   0x00000580: jalr    src=[]   dst=['ra']
+
+ Block 0x584 (main)
+   Address: 0x584 - 0x598
+   Instructions: 6
+   Source lines: [636, 638]
+   0x00000584: lui    src=[]   dst=['s1']
+   0x00000588: sw    src=['zero', 's1']   dst=[]
+   0x0000058c: lui    src=[]   dst=['a0']
+   0x00000590: mv    src=['a0']   dst=['a0']
+   0x00000594: auipc    src=[]   dst=['ra']
+   0x00000598: jalr    src=[]   dst=['ra']
+
+ Block 0x59c (main)
+   Address: 0x59c - 0x5a4
+   Instructions: 3
+   Source lines: [641]
+   0x0000059c: li    src=[]   dst=['a0']
+   0x000005a0: auipc    src=[]   dst=['ra']
+   0x000005a4: jalr    src=[]   dst=['ra']
+
+ Block 0x5a8 (main)
+   Address: 0x5a8 - 0x5b8
+   Instructions: 5
+   Source lines: [648]
+   0x000005a8: lui    src=[]   dst=['a0']
+   0x000005ac: mv    src=['a0']   dst=['a0']
+   0x000005b0: li    src=[]   dst=['a1']
+   0x000005b4: auipc    src=[]   dst=['ra']
+   0x000005b8: jalr    src=[]   dst=['ra']
+
+ Block 0x5bc (main)
+   Address: 0x5bc - 0x5c4
+   Instructions: 3
+   Source lines: [650]
+   0x000005bc: li    src=[]   dst=['a0']
+   0x000005c0: auipc    src=[]   dst=['ra']
+   0x000005c4: jalr    src=[]   dst=['ra']
+
+ Block 0x5c8 (main)
+   Address: 0x5c8 - 0x5d0
+   Instructions: 3
+   Source lines: [657]
+   0x000005c8: li    src=[]   dst=['a0']
+   0x000005cc: auipc    src=[]   dst=['ra']
+   0x000005d0: jalr    src=[]   dst=['ra']
+
+ Block 0x5d4 (main)
+   Address: 0x5d4 - 0x5dc
+   Instructions: 3
+   Source lines: [658]
+   0x000005d4: li    src=[]   dst=['a0']
+   0x000005d8: auipc    src=[]   dst=['ra']
+   0x000005dc: jalr    src=[]   dst=['ra']
+
+ Block 0x5e0 (main)
+   Address: 0x5e0 - 0x5e8
+   Instructions: 3
+   Source lines: [668]
+   0x000005e0: lw    src=['s1']   dst=['a0']
+   0x000005e4: li    src=[]   dst=['a7']
+   0x000005e8: beq    src=['a0', 'a7']   dst=[]
+
+ Block 0x5ec (main)
+   Address: 0x5ec - 0x698
+   Instructions: 44
+   Source lines: [668, 669, 670, 678]
+   0x000005ec: li    src=[]   dst=['a7']
+   0x000005f0: sw    src=['zero', 's1']   dst=[]
+   0x000005f4: lui    src=[]   dst=['a0']
+   0x000005f8: fld    src=[]   dst=['a0']
+   0x000005fc: lui    src=[]   dst=['a0']
+   0x00000600: fld    src=[]   dst=['a0']
+   0x00000604: fdiv.d    src=[]   dst=[]
+   0x00000608: fdiv.d    src=[]   dst=[]
+   0x0000060c: lui    src=[]   dst=['a0']
+   0x00000610: mv    src=['a0']   dst=['a0']
+   0x00000614: sd    src=['a0', 'sp']   dst=[]
+   0x00000618: lui    src=[]   dst=['a0']
+   0x0000061c: mv    src=['a0']   dst=['a0']
+   0x00000620: sd    src=['a0', 'sp']   dst=[]
+   0x00000624: lui    src=[]   dst=['a0']
+   0x00000628: mv    src=['a0']   dst=['a0']
+   0x0000062c: sd    src=['a0', 'sp']   dst=[]
+   0x00000630: lui    src=[]   dst=['a0']
+   0x00000634: mv    src=['a0']   dst=['a0']
+   0x00000638: sd    src=['a0', 'sp']   dst=[]
+   0x0000063c: lui    src=[]   dst=['a0']
+   0x00000640: mv    src=['a0']   dst=['a0']
+   0x00000644: sd    src=['a0', 'sp']   dst=[]
+   0x00000648: lui    src=[]   dst=['a0']
+   0x0000064c: mv    src=['a0']   dst=['a0']
+   0x00000650: sd    src=['a0', 'sp']   dst=[]
+   0x00000654: sd    src=['a0', 'sp']   dst=[]
+   0x00000658: lui    src=[]   dst=['a0']
+   0x0000065c: mv    src=['a0']   dst=['a0']
+   0x00000660: sd    src=['a0', 'sp']   dst=[]
+   0x00000664: lui    src=[]   dst=['a3']
+   0x00000668: mv    src=['a3']   dst=['a3']
+   0x0000066c: lui    src=[]   dst=['a0']
+   0x00000670: mv    src=['a0']   dst=['a0']
+   0x00000674: lui    src=[]   dst=['a6']
+   0x00000678: mv    src=['a6']   dst=['a6']
+   0x0000067c: li    src=[]   dst=['a1']
+   0x00000680: lui    src=[]   dst=['a2']
+   0x00000684: li    src=[]   dst=['a5']
+   0x00000688: sd    src=['a3', 'sp']   dst=[]
+   0x0000068c: li    src=[]   dst=['a3']
+   0x00000690: li    src=[]   dst=['a4']
+   0x00000694: auipc    src=[]   dst=['ra']
+   0x00000698: jalr    src=[]   dst=['ra']
+
+ Block 0x69c (main)
+   Address: 0x69c - 0x6b0
+   Instructions: 6
+   Source lines: [692]
+   0x0000069c: li    src=[]   dst=['a0']
+   0x000006a0: ld    src=['sp']   dst=['ra']
+   0x000006a4: ld    src=['sp']   dst=['s0']
+   0x000006a8: ld    src=['sp']   dst=['s1']
+   0x000006ac: addi    src=['sp']   dst=['sp']
+   0x000006b0: ret    src=[]   dst=[]
+
+ Block 0x6b4 (elapsed_time)
+   Address: 0x6b4 - 0x6cc
+   Instructions: 7
+   Source lines: [12, 15]
+   0x000006b4: addi    src=['sp']   dst=['sp']
+   0x000006b8: sd    src=['ra', 'sp']   dst=[]
+   0x000006bc: sd    src=['s0', 'sp']   dst=[]
+   0x000006c0: addi    src=['sp']   dst=['s0']
+   0x000006c4: addi    src=['s0']   dst=['a0']
+   0x000006c8: auipc    src=[]   dst=['ra']
+   0x000006cc: jalr    src=[]   dst=['ra']
+
+ Block 0x6d0 (elapsed_time)
+   Address: 0x6d0 - 0x6e0
+   Instructions: 5
+   Source lines: [16]
+   0x000006d0: fld    src=[]   dst=['s0']
+   0x000006d4: ld    src=['sp']   dst=['ra']
+   0x000006d8: ld    src=['sp']   dst=['s0']
+   0x000006dc: addi    src=['sp']   dst=['sp']
+   0x000006e0: ret    src=[]   dst=[]
+
+ Block 0x6e4 (timer_clear)
+   Address: 0x6e4 - 0x6fc
+   Instructions: 7
+   Source lines: [27, 28]
+   0x000006e4: sext.w    src=['a0']   dst=['a0']
+   0x000006e8: slli    src=['a0']   dst=['a0']
+   0x000006ec: lui    src=[]   dst=['a1']
+   0x000006f0: mv    src=['a1']   dst=['a1']
+   0x000006f4: add    src=['a1', 'a0']   dst=['a0']
+   0x000006f8: sd    src=['zero', 'a0']   dst=[]
+   0x000006fc: ret    src=[]   dst=[]
+
+ Block 0x700 (timer_start)
+   Address: 0x700 - 0x71c
+   Instructions: 8
+   Source lines: [35, 36]
+   0x00000700: addi    src=['sp']   dst=['sp']
+   0x00000704: sd    src=['ra', 'sp']   dst=[]
+   0x00000708: sd    src=['s0', 'sp']   dst=[]
+   0x0000070c: sd    src=['s1', 'sp']   dst=[]
+   0x00000710: addi    src=['sp']   dst=['s0']
+   0x00000714: mv    src=['a0']   dst=['s1']
+   0x00000718: auipc    src=[]   dst=['ra']
+   0x0000071c: jalr    src=[]   dst=['ra']
+
+ Block 0x720 (timer_start)
+   Address: 0x720 - 0x748
+   Instructions: 11
+   Source lines: [36, 37]
+   0x00000720: sext.w    src=['s1']   dst=['s1']
+   0x00000724: slli    src=['s1']   dst=['s1']
+   0x00000728: lui    src=[]   dst=['a0']
+   0x0000072c: mv    src=['a0']   dst=['a0']
+   0x00000730: add    src=['a0', 's1']   dst=['a0']
+   0x00000734: fsd    src=[]   dst=['a0']
+   0x00000738: ld    src=['sp']   dst=['ra']
+   0x0000073c: ld    src=['sp']   dst=['s0']
+   0x00000740: ld    src=['sp']   dst=['s1']
+   0x00000744: addi    src=['sp']   dst=['sp']
+   0x00000748: ret    src=[]   dst=[]
+
+ Block 0x74c (timer_stop)
+   Address: 0x74c - 0x768
+   Instructions: 8
+   Source lines: [44, 47]
+   0x0000074c: addi    src=['sp']   dst=['sp']
+   0x00000750: sd    src=['ra', 'sp']   dst=[]
+   0x00000754: sd    src=['s0', 'sp']   dst=[]
+   0x00000758: sd    src=['s1', 'sp']   dst=[]
+   0x0000075c: addi    src=['sp']   dst=['s0']
+   0x00000760: mv    src=['a0']   dst=['s1']
+   0x00000764: auipc    src=[]   dst=['ra']
+   0x00000768: jalr    src=[]   dst=['ra']
+
+ Block 0x76c (timer_stop)
+   Address: 0x76c - 0x7b0
+   Instructions: 18
+   Source lines: [48, 49, 51]
+   0x0000076c: sext.w    src=['s1']   dst=['s1']
+   0x00000770: slli    src=['s1']   dst=['s1']
+   0x00000774: lui    src=[]   dst=['a0']
+   0x00000778: mv    src=['a0']   dst=['a0']
+   0x0000077c: add    src=['a0', 's1']   dst=['a0']
+   0x00000780: fld    src=[]   dst=['a0']
+   0x00000784: lui    src=[]   dst=['a0']
+   0x00000788: mv    src=['a0']   dst=['a0']
+   0x0000078c: add    src=['a0', 's1']   dst=['a0']
+   0x00000790: fld    src=[]   dst=['a0']
+   0x00000794: fsub.d    src=[]   dst=[]
+   0x00000798: fadd.d    src=[]   dst=[]
+   0x0000079c: fsd    src=[]   dst=['a0']
+   0x000007a0: ld    src=['sp']   dst=['ra']
+   0x000007a4: ld    src=['sp']   dst=['s0']
+   0x000007a8: ld    src=['sp']   dst=['s1']
+   0x000007ac: addi    src=['sp']   dst=['sp']
+   0x000007b0: ret    src=[]   dst=[]
+
+ Block 0x7b4 (timer_read)
+   Address: 0x7b4 - 0x7cc
+   Instructions: 7
+   Source lines: [59]
+   0x000007b4: sext.w    src=['a0']   dst=['a0']
+   0x000007b8: slli    src=['a0']   dst=['a0']
+   0x000007bc: lui    src=[]   dst=['a1']
+   0x000007c0: mv    src=['a1']   dst=['a1']
+   0x000007c4: add    src=['a1', 'a0']   dst=['a0']
+   0x000007c8: fld    src=[]   dst=['a0']
+   0x000007cc: ret    src=[]   dst=[]
+
+ Block 0x7d0 (wtime_)
+   Address: 0x7d0 - 0x7f4
+   Instructions: 10
+   Source lines: [5, 8]
+   0x000007d0: addi    src=['sp']   dst=['sp']
+   0x000007d4: sd    src=['ra', 'sp']   dst=[]
+   0x000007d8: sd    src=['s0', 'sp']   dst=[]
+   0x000007dc: sd    src=['s1', 'sp']   dst=[]
+   0x000007e0: addi    src=['sp']   dst=['s0']
+   0x000007e4: mv    src=['a0']   dst=['s1']
+   0x000007e8: addi    src=['s0']   dst=['a0']
+   0x000007ec: li    src=[]   dst=['a1']
+   0x000007f0: auipc    src=[]   dst=['ra']
+   0x000007f4: jalr    src=[]   dst=['ra']
+
+ Block 0x7f8 (wtime_)
+   Address: 0x7f8 - 0x804
+   Instructions: 4
+   Source lines: [9, 10]
+   0x000007f8: lui    src=[]   dst=['a1']
+   0x000007fc: lw    src=['a1']   dst=['a2']
+   0x00000800: ld    src=['s0']   dst=['a0']
+   0x00000804: bgez    src=[]   dst=['a2']
+
+ Block 0x808 (wtime_)
+   Address: 0x808 - 0x844
+   Instructions: 16
+   Source lines: [9, 10, 11]
+   0x00000808: sw    src=['a0', 'a1']   dst=[]
+   0x0000080c: mv    src=['a0']   dst=['a2']
+   0x00000810: sext.w    src=['a2']   dst=['a2']
+   0x00000814: ld    src=['s0']   dst=['a1']
+   0x00000818: lui    src=[]   dst=['a3']
+   0x0000081c: fld    src=[]   dst=['a3']
+   0x00000820: sub    src=['a0', 'a2']   dst=['a0']
+   0x00000824: fcvt.d.l    src=[]   dst=['a0']
+   0x00000828: fcvt.d.l    src=[]   dst=['a1']
+   0x0000082c: fmadd.d    src=[]   dst=[]
+   0x00000830: fsd    src=[]   dst=['s1']
+   0x00000834: ld    src=['sp']   dst=['ra']
+   0x00000838: ld    src=['sp']   dst=['s0']
+   0x0000083c: ld    src=['sp']   dst=['s1']
+   0x00000840: addi    src=['sp']   dst=['sp']
+   0x00000844: ret    src=[]   dst=[]
+
+ Block 0x848 (c_print_results)
+   Address: 0x848 - 0x870
+   Instructions: 11
+   Source lines: [26, 29]
+   0x00000848: addi    src=['sp']   dst=['sp']
+   0x0000084c: sd    src=['ra', 'sp']   dst=[]
+   0x00000850: sd    src=['s0', 'sp']   dst=[]
+   0x00000854: fsd    src=[]   dst=['sp']
+   0x00000858: addi    src=['sp']   dst=['s0']
+   0x0000085c: fmv.d    src=[]   dst=[]
+   0x00000860: mv    src=['a0']   dst=['a1']
+   0x00000864: lui    src=[]   dst=['a0']
+   0x00000868: mv    src=['a0']   dst=['a0']
+   0x0000086c: auipc    src=[]   dst=['ra']
+   0x00000870: jalr    src=[]   dst=['ra']
+
+ Block 0x874 (c_print_results)
+   Address: 0x874 - 0x894
+   Instructions: 9
+   Source lines: [31]
+   0x00000874: fmv.x.d    src=[]   dst=['a1']
+   0x00000878: lui    src=[]   dst=['a0']
+   0x0000087c: mv    src=['a0']   dst=['a0']
+   0x00000880: ld    src=['sp']   dst=['ra']
+   0x00000884: ld    src=['sp']   dst=['s0']
+   0x00000888: fld    src=[]   dst=['sp']
+   0x0000088c: addi    src=['sp']   dst=['sp']
+   0x00000890: auipc    src=[]   dst=['t1']
+   0x00000894: jr    src=[]   dst=['t1']
