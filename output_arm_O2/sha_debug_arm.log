@@ -1,0 +1,2327 @@
+--- |
+  ; ModuleID = '/tmp/hetero_compile_bdz1s07u/unified_unified.bc'
+  source_filename = "llvm-link"
+  target datalayout = "e-m:e-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128-Fn32"
+  target triple = "aarch64-unknown-linux-gnu"
+  
+  %struct.SHA_INFO = type { [5 x i64], i64, i64, [16 x i64] }
+  
+  @stdin = external local_unnamed_addr global ptr, align 8
+  @.str = private unnamed_addr constant [3 x i8] c"rb\00", align 1, !dbg !0
+  @.str.1 = private unnamed_addr constant [30 x i8] c"error opening %s for reading\0A\00", align 1, !dbg !7
+  @.str.5 = private unnamed_addr constant [31 x i8] c"%08lx %08lx %08lx %08lx %08lx\0A\00", align 1, !dbg !12
+  
+  ; Function Attrs: noinline nounwind uwtable
+  define dso_local noundef i32 @main(i32 noundef %0, ptr nocapture noundef readonly %1) local_unnamed_addr #0 !dbg !41 {
+    %3 = alloca %struct.SHA_INFO, align 8, !DIAssignID !122
+      #dbg_assign(i1 undef, !108, !DIExpression(), !122, ptr %3, !DIExpression(), !123)
+      #dbg_value(i32 %0, !47, !DIExpression(), !123)
+      #dbg_value(ptr %1, !48, !DIExpression(), !123)
+    call void @llvm.lifetime.start.p0(i64 184, ptr nonnull %3) #8, !dbg !124
+    %4 = icmp slt i32 %0, 2, !dbg !125
+    br i1 %4, label %7, label %5, !dbg !127
+  
+  5:                                                ; preds = %2
+      #dbg_value(ptr %1, !48, !DIExpression(), !123)
+      #dbg_value(i32 %0, !47, !DIExpression(), !123)
+    %6 = add nsw i32 %0, -1, !dbg !128
+    %scevgep = getelementptr i8, ptr %1, i64 8, !dbg !130
+    br label %9, !dbg !130
+  
+  7:                                                ; preds = %2
+    %8 = load ptr, ptr @stdin, align 8, !dbg !131, !tbaa !133
+      #dbg_value(ptr %8, !49, !DIExpression(), !123)
+    call void @sha_stream(ptr noundef nonnull %3, ptr noundef %8) #9, !dbg !137
+    call void @sha_print(ptr noundef nonnull %3) #9, !dbg !138
+    br label %22, !dbg !139
+  
+  9:                                                ; preds = %5, %19
+    %lsr.iv = phi ptr [ %scevgep, %5 ], [ %scevgep1, %19 ]
+    %10 = phi i32 [ %20, %19 ], [ %6, %5 ]
+      #dbg_value(ptr %lsr.iv, !48, !DIExpression(DW_OP_constu, 8, DW_OP_minus, DW_OP_stack_value), !123)
+      #dbg_value(ptr %lsr.iv, !48, !DIExpression(), !123)
+    %11 = load ptr, ptr %lsr.iv, align 8, !dbg !140, !tbaa !133
+    %12 = call ptr @fopen(ptr noundef %11, ptr noundef nonnull @.str) #9, !dbg !142
+      #dbg_value(ptr %12, !49, !DIExpression(), !123)
+    %13 = icmp eq ptr %12, null, !dbg !143
+    br i1 %13, label %14, label %17, !dbg !145
+  
+  14:                                               ; preds = %9
+    %15 = load ptr, ptr %lsr.iv, align 8, !dbg !146, !tbaa !133
+    %16 = call i32 (ptr, ...) @printf(ptr noundef nonnull @.str.1, ptr noundef %15) #9, !dbg !148
+    br label %19, !dbg !149
+  
+  17:                                               ; preds = %9
+    call void @sha_stream(ptr noundef nonnull %3, ptr noundef nonnull %12) #9, !dbg !150
+    call void @sha_print(ptr noundef nonnull %3) #9, !dbg !152
+    %18 = call i32 @fclose(ptr noundef nonnull %12) #9, !dbg !153
+    br label %19
+  
+  19:                                               ; preds = %17, %14
+      #dbg_value(ptr %lsr.iv, !48, !DIExpression(), !123)
+      #dbg_value(i32 %10, !47, !DIExpression(), !123)
+    %20 = add i32 %10, -1, !dbg !128
+      #dbg_value(i32 %20, !47, !DIExpression(), !123)
+    %scevgep1 = getelementptr i8, ptr %lsr.iv, i64 8, !dbg !130
+    %21 = icmp eq i32 %20, 0, !dbg !130
+    br i1 %21, label %22, label %9, !dbg !130, !llvm.loop !154
+  
+  22:                                               ; preds = %19, %7
+    call void @llvm.lifetime.end.p0(i64 184, ptr nonnull %3) #8, !dbg !158
+    ret i32 0, !dbg !159
+  }
+  
+  ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+  declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #1
+  
+  declare !dbg !160 ptr @fopen(ptr noundef, ptr noundef) local_unnamed_addr #2
+  
+  declare !dbg !167 i32 @printf(ptr noundef, ...) local_unnamed_addr #2
+  
+  declare !dbg !170 i32 @fclose(ptr noundef) local_unnamed_addr #2
+  
+  ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+  declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #1
+  
+  ; Function Attrs: mustprogress nofree noinline norecurse nosync nounwind willreturn memory(argmem: write) uwtable
+  define dso_local void @sha_init(ptr nocapture noundef writeonly %0) local_unnamed_addr #3 !dbg !173 {
+      #dbg_value(ptr %0, !185, !DIExpression(), !186)
+    store <2 x i64> <i64 1732584193, i64 4023233417>, ptr %0, align 8, !dbg !187, !tbaa !188
+    %2 = getelementptr inbounds i8, ptr %0, i64 16, !dbg !190
+    store <2 x i64> <i64 2562383102, i64 271733878>, ptr %2, align 8, !dbg !191, !tbaa !188
+    %3 = getelementptr inbounds i8, ptr %0, i64 32, !dbg !192
+    store <2 x i64> <i64 3285377520, i64 0>, ptr %3, align 8, !dbg !193, !tbaa !188
+    %4 = getelementptr inbounds i8, ptr %0, i64 48, !dbg !194
+    store i64 0, ptr %4, align 8, !dbg !195, !tbaa !196
+    ret void, !dbg !198
+  }
+  
+  ; Function Attrs: noinline nounwind uwtable
+  define dso_local void @sha_update(ptr noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #0 !dbg !199 {
+      #dbg_value(ptr %0, !203, !DIExpression(), !206)
+      #dbg_value(ptr %1, !204, !DIExpression(), !206)
+      #dbg_value(i32 %2, !205, !DIExpression(), !206)
+    %4 = getelementptr inbounds i8, ptr %0, i64 40, !dbg !207
+    %5 = load i64, ptr %4, align 8, !dbg !207, !tbaa !209
+    %6 = sext i32 %2 to i64, !dbg !210
+    %7 = shl nsw i64 %6, 3, !dbg !211
+    %8 = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %5, i64 %7), !dbg !212
+    %ov = extractvalue { i64, i1 } %8, 1, !dbg !212
+    %9 = getelementptr inbounds i8, ptr %0, i64 48
+    %10 = load i64, ptr %9, align 8, !dbg !206, !tbaa !196
+    %11 = zext i1 %ov to i64, !dbg !213
+    %12 = add i64 %10, %11, !dbg !213
+    %13 = add i64 %5, %7, !dbg !214
+    store i64 %13, ptr %4, align 8, !dbg !214, !tbaa !209
+    %14 = lshr i64 %6, 29, !dbg !215
+    %15 = getelementptr inbounds i8, ptr %0, i64 48, !dbg !216
+    %16 = add i64 %12, %14, !dbg !217
+    store i64 %16, ptr %15, align 8, !dbg !217, !tbaa !196
+      #dbg_value(i32 %2, !205, !DIExpression(), !206)
+      #dbg_value(ptr %1, !204, !DIExpression(), !206)
+    %17 = icmp sgt i32 %2, 63, !dbg !218
+    br i1 %17, label %18, label %29, !dbg !219
+  
+  18:                                               ; preds = %3
+    %19 = getelementptr inbounds i8, ptr %0, i64 56
+    %20 = add i32 %2, -64, !dbg !219
+    %21 = zext i32 %20 to i64, !dbg !219
+    %22 = add nuw nsw i64 %21, 64, !dbg !219
+    br label %23, !dbg !219
+  
+  23:                                               ; preds = %18, %23
+    %lsr.iv = phi i64 [ %22, %18 ], [ %lsr.iv.next, %23 ]
+    %24 = phi ptr [ %1, %18 ], [ %26, %23 ]
+      #dbg_value(!DIArgList(i64 %lsr.iv, i32 %2), !205, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 64, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_plus, DW_OP_minus, DW_OP_consts, 18446744073709551552, DW_OP_div, DW_OP_consts, 18446744073709551552, DW_OP_mul, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !206)
+      #dbg_value(ptr %24, !204, !DIExpression(), !206)
+    %25 = tail call ptr @memcpy(ptr noundef nonnull %19, ptr noundef %24, i64 noundef 64) #9, !dbg !220
+    tail call fastcc void @byte_reverse(ptr noundef nonnull %19) #10, !dbg !222
+    tail call fastcc void @sha_transform(ptr noundef %0) #10, !dbg !223
+    %26 = getelementptr inbounds i8, ptr %24, i64 64, !dbg !224
+      #dbg_value(ptr %26, !204, !DIExpression(), !206)
+      #dbg_value(!DIArgList(i64 %lsr.iv, i32 %2), !205, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 64, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_plus, DW_OP_minus, DW_OP_consts, 18446744073709551552, DW_OP_div, DW_OP_consts, 18446744073709551552, DW_OP_mul, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_plus, DW_OP_stack_value), !206)
+    %lsr.iv.next = add nsw i64 %lsr.iv, -64, !dbg !218
+    %27 = add i64 %lsr.iv.next, 64, !dbg !218
+    %tmp = trunc i64 %27 to i32
+    %28 = icmp ugt i32 %tmp, 127, !dbg !218
+    br i1 %28, label %23, label %29, !dbg !219, !llvm.loop !225
+  
+  29:                                               ; preds = %23, %3
+    %30 = phi i64 [ %6, %3 ], [ %lsr.iv.next, %23 ], !dbg !227
+    %31 = phi ptr [ %1, %3 ], [ %26, %23 ]
+    %32 = getelementptr inbounds i8, ptr %0, i64 56, !dbg !228
+    %33 = tail call ptr @memcpy(ptr noundef nonnull %32, ptr noundef %31, i64 noundef %30) #9, !dbg !229
+    ret void, !dbg !230
+  }
+  
+  ; Function Attrs: nounwind
+  declare !dbg !231 ptr @memcpy(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #4
+  
+  ; Function Attrs: nofree noinline norecurse nosync nounwind memory(readwrite, inaccessiblemem: none) uwtable
+  define internal fastcc void @byte_reverse(ptr nocapture noundef %0) unnamed_addr #5 !dbg !239 {
+      #dbg_value(ptr %0, !244, !DIExpression(), !252)
+      #dbg_value(i32 64, !245, !DIExpression(), !252)
+      #dbg_value(i32 8, !245, !DIExpression(), !252)
+      #dbg_value(ptr %0, !251, !DIExpression(), !252)
+      #dbg_value(i32 0, !246, !DIExpression(), !252)
+    br label %2, !dbg !253
+  
+  2:                                                ; preds = %1, %2
+    %lsr.iv = phi i64 [ 0, %1 ], [ %lsr.iv.next, %2 ]
+      #dbg_value(!DIArgList(i64 %lsr.iv, ptr %0), !251, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 8, DW_OP_mul, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !252)
+      #dbg_value(i64 %lsr.iv, !246, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), !252)
+      #dbg_value(i8 poison, !247, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !252)
+      #dbg_value(i8 poison, !247, !DIExpression(DW_OP_LLVM_fragment, 8, 8), !252)
+      #dbg_value(i8 poison, !247, !DIExpression(DW_OP_LLVM_fragment, 16, 8), !252)
+    %scevgep = getelementptr i8, ptr %0, i64 %lsr.iv, !dbg !255
+    %3 = load <4 x i8>, ptr %scevgep, align 1, !dbg !255, !tbaa !258
+      #dbg_value(i8 poison, !247, !DIExpression(DW_OP_LLVM_fragment, 24, 8), !252)
+    %4 = shufflevector <4 x i8> %3, <4 x i8> poison, <4 x i32> <i32 3, i32 2, i32 1, i32 0>, !dbg !259
+    store <4 x i8> %4, ptr %scevgep, align 1, !dbg !259, !tbaa !258
+      #dbg_value(!DIArgList(i64 %lsr.iv, ptr %0), !251, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 8, DW_OP_mul, DW_OP_consts, 8, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_plus, DW_OP_stack_value), !252)
+      #dbg_value(i64 %lsr.iv, !246, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), !252)
+    %lsr.iv.next = add nuw nsw i64 %lsr.iv, 8, !dbg !260
+    %tmp = trunc i64 %lsr.iv.next to i32
+    %5 = icmp eq i32 %tmp, 64, !dbg !260
+    br i1 %5, label %6, label %2, !dbg !253, !llvm.loop !261
+  
+  6:                                                ; preds = %2
+    ret void, !dbg !263
+  }
+  
+  ; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: readwrite) uwtable
+  define internal fastcc void @sha_transform(ptr nocapture noundef %0) unnamed_addr #6 !dbg !264 {
+    %2 = alloca [80 x i64], align 8, !DIAssignID !278
+      #dbg_assign(i1 undef, !274, !DIExpression(), !278, ptr %2, !DIExpression(), !279)
+      #dbg_value(ptr %0, !266, !DIExpression(), !279)
+    call void @llvm.lifetime.start.p0(i64 640, ptr nonnull %2) #8, !dbg !280
+      #dbg_value(i32 0, !267, !DIExpression(), !279)
+      #dbg_value(i32 0, !267, !DIExpression(), !279)
+    br label %3, !dbg !281
+  
+  3:                                                ; preds = %1, %3
+    %lsr.iv22 = phi i64 [ 0, %1 ], [ %lsr.iv.next23, %3 ]
+      #dbg_value(i64 %lsr.iv22, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), !279)
+    %scevgep25 = getelementptr i8, ptr %0, i64 %lsr.iv22, !dbg !283
+    %scevgep26 = getelementptr i8, ptr %scevgep25, i64 56, !dbg !283
+    %4 = load i64, ptr %scevgep26, align 8, !dbg !283, !tbaa !188
+    %scevgep24 = getelementptr i8, ptr %2, i64 %lsr.iv22, !dbg !286
+    store i64 %4, ptr %scevgep24, align 8, !dbg !286, !tbaa !188
+      #dbg_value(i64 %lsr.iv22, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next23 = add nuw nsw i64 %lsr.iv22, 8, !dbg !287
+    %5 = icmp eq i64 %lsr.iv.next23, 128, !dbg !287
+    br i1 %5, label %.preheader3, label %3, !dbg !281, !llvm.loop !288
+  
+  .preheader3:                                      ; preds = %3
+    br label %6, !dbg !290
+  
+  6:                                                ; preds = %.preheader3, %6
+    %lsr.iv13 = phi i64 [ 0, %.preheader3 ], [ %lsr.iv.next14, %6 ]
+      #dbg_value(i64 %lsr.iv13, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 16, DW_OP_plus, DW_OP_stack_value), !279)
+    %scevgep16 = getelementptr i8, ptr %2, i64 %lsr.iv13, !dbg !292
+    %scevgep17 = getelementptr i8, ptr %scevgep16, i64 104, !dbg !292
+    %7 = load i64, ptr %scevgep17, align 8, !dbg !292, !tbaa !188
+    %scevgep18 = getelementptr i8, ptr %scevgep16, i64 64, !dbg !295
+    %8 = load i64, ptr %scevgep18, align 8, !dbg !295, !tbaa !188
+    %9 = xor i64 %8, %7, !dbg !296
+    %scevgep19 = getelementptr i8, ptr %2, i64 %lsr.iv13, !dbg !297
+    %scevgep20 = getelementptr i8, ptr %scevgep19, i64 16, !dbg !297
+    %10 = load i64, ptr %scevgep20, align 8, !dbg !297, !tbaa !188
+    %11 = xor i64 %9, %10, !dbg !298
+    %scevgep15 = getelementptr i8, ptr %2, i64 %lsr.iv13, !dbg !299
+    %12 = load i64, ptr %scevgep15, align 8, !dbg !299, !tbaa !188
+    %13 = xor i64 %11, %12, !dbg !300
+    %scevgep21 = getelementptr i8, ptr %scevgep15, i64 128, !dbg !301
+    store i64 %13, ptr %scevgep21, align 8, !dbg !301, !tbaa !188
+      #dbg_value(i64 %lsr.iv13, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 17, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next14 = add nuw nsw i64 %lsr.iv13, 8, !dbg !302
+    %14 = icmp eq i64 %lsr.iv.next14, 512, !dbg !302
+    br i1 %14, label %15, label %6, !dbg !290, !llvm.loop !303
+  
+  15:                                               ; preds = %6
+    %16 = load i64, ptr %0, align 8, !dbg !305, !tbaa !188
+      #dbg_value(i64 %16, !269, !DIExpression(), !279)
+    %17 = getelementptr inbounds i8, ptr %0, i64 8, !dbg !306
+    %18 = load i64, ptr %17, align 8, !dbg !306, !tbaa !188
+      #dbg_value(i64 %18, !270, !DIExpression(), !279)
+    %19 = getelementptr inbounds i8, ptr %0, i64 16, !dbg !307
+    %20 = load i64, ptr %19, align 8, !dbg !307, !tbaa !188
+      #dbg_value(i64 %20, !271, !DIExpression(), !279)
+    %21 = getelementptr inbounds i8, ptr %0, i64 24, !dbg !308
+    %22 = load i64, ptr %21, align 8, !dbg !308, !tbaa !188
+      #dbg_value(i64 %22, !272, !DIExpression(), !279)
+    %23 = getelementptr inbounds i8, ptr %0, i64 32, !dbg !309
+    %24 = load i64, ptr %23, align 8, !dbg !309, !tbaa !188
+      #dbg_value(i64 %24, !273, !DIExpression(), !279)
+      #dbg_value(i32 0, !267, !DIExpression(), !279)
+      #dbg_value(i64 %22, !272, !DIExpression(), !279)
+      #dbg_value(i64 %20, !271, !DIExpression(), !279)
+      #dbg_value(i64 %18, !270, !DIExpression(), !279)
+      #dbg_value(i64 %16, !269, !DIExpression(), !279)
+    br label %25, !dbg !310
+  
+  25:                                               ; preds = %15, %25
+    %lsr.iv10 = phi i64 [ 0, %15 ], [ %lsr.iv.next11, %25 ]
+    %26 = phi i64 [ %24, %15 ], [ %27, %25 ]
+    %27 = phi i64 [ %22, %15 ], [ %28, %25 ]
+    %28 = phi i64 [ %20, %15 ], [ %45, %25 ]
+    %29 = phi i64 [ %18, %15 ], [ %30, %25 ]
+    %30 = phi i64 [ %16, %15 ], [ %42, %25 ]
+      #dbg_value(i64 %26, !273, !DIExpression(), !279)
+      #dbg_value(i64 %27, !272, !DIExpression(), !279)
+      #dbg_value(i64 %28, !271, !DIExpression(), !279)
+      #dbg_value(i64 %29, !270, !DIExpression(), !279)
+      #dbg_value(i64 %30, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv10, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), !279)
+    %31 = shl i64 %30, 5, !dbg !312
+    %32 = lshr i64 %30, 27, !dbg !312
+    %33 = or i64 %31, %32, !dbg !312
+    %34 = and i64 %28, %29, !dbg !312
+    %35 = xor i64 %29, -1, !dbg !312
+    %36 = and i64 %27, %35, !dbg !312
+    %37 = or i64 %36, %34, !dbg !312
+    %scevgep12 = getelementptr i8, ptr %2, i64 %lsr.iv10, !dbg !312
+    %38 = load i64, ptr %scevgep12, align 8, !dbg !312, !tbaa !188
+    %39 = add i64 %33, 1518500249, !dbg !312
+    %40 = add i64 %39, %26, !dbg !312
+    %41 = add i64 %40, %37, !dbg !312
+    %42 = add i64 %41, %38, !dbg !312
+      #dbg_value(i64 %42, !268, !DIExpression(), !279)
+      #dbg_value(i64 %27, !273, !DIExpression(), !279)
+      #dbg_value(i64 %28, !272, !DIExpression(), !279)
+    %43 = shl i64 %29, 30, !dbg !312
+    %44 = lshr i64 %29, 2, !dbg !312
+    %45 = or i64 %43, %44, !dbg !312
+      #dbg_value(i64 %45, !271, !DIExpression(), !279)
+      #dbg_value(i64 %30, !270, !DIExpression(), !279)
+      #dbg_value(i64 %42, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv10, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next11 = add nuw nsw i64 %lsr.iv10, 8, !dbg !315
+    %46 = icmp eq i64 %lsr.iv.next11, 160, !dbg !315
+    br i1 %46, label %.preheader2, label %25, !dbg !310, !llvm.loop !316
+  
+  .preheader2:                                      ; preds = %25
+    br label %47, !dbg !318
+  
+  47:                                               ; preds = %.preheader2, %47
+    %lsr.iv7 = phi i64 [ 160, %.preheader2 ], [ %lsr.iv.next8, %47 ]
+    %48 = phi i64 [ %49, %47 ], [ %27, %.preheader2 ]
+    %49 = phi i64 [ %50, %47 ], [ %28, %.preheader2 ]
+    %50 = phi i64 [ %65, %47 ], [ %45, %.preheader2 ]
+    %51 = phi i64 [ %52, %47 ], [ %30, %.preheader2 ]
+    %52 = phi i64 [ %62, %47 ], [ %42, %.preheader2 ]
+      #dbg_value(i64 %48, !273, !DIExpression(), !279)
+      #dbg_value(i64 %49, !272, !DIExpression(), !279)
+      #dbg_value(i64 %50, !271, !DIExpression(), !279)
+      #dbg_value(i64 %51, !270, !DIExpression(), !279)
+      #dbg_value(i64 %52, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv7, !267, !DIExpression(DW_OP_consts, 160, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 20, DW_OP_plus, DW_OP_stack_value), !279)
+    %53 = shl i64 %52, 5, !dbg !320
+    %54 = lshr i64 %52, 27, !dbg !320
+    %55 = or i64 %53, %54, !dbg !320
+    %56 = xor i64 %50, %51, !dbg !320
+    %57 = xor i64 %56, %49, !dbg !320
+    %scevgep9 = getelementptr i8, ptr %2, i64 %lsr.iv7, !dbg !320
+    %58 = load i64, ptr %scevgep9, align 8, !dbg !320, !tbaa !188
+    %59 = add i64 %55, 1859775393, !dbg !320
+    %60 = add i64 %59, %57, !dbg !320
+    %61 = add i64 %60, %48, !dbg !320
+    %62 = add i64 %61, %58, !dbg !320
+      #dbg_value(i64 %62, !268, !DIExpression(), !279)
+      #dbg_value(i64 %49, !273, !DIExpression(), !279)
+      #dbg_value(i64 %50, !272, !DIExpression(), !279)
+    %63 = shl i64 %51, 30, !dbg !320
+    %64 = lshr i64 %51, 2, !dbg !320
+    %65 = or i64 %63, %64, !dbg !320
+      #dbg_value(i64 %65, !271, !DIExpression(), !279)
+      #dbg_value(i64 %52, !270, !DIExpression(), !279)
+      #dbg_value(i64 %62, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv7, !267, !DIExpression(DW_OP_consts, 160, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 21, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next8 = add nuw nsw i64 %lsr.iv7, 8, !dbg !323
+    %66 = icmp eq i64 %lsr.iv.next8, 320, !dbg !323
+    br i1 %66, label %.preheader1, label %47, !dbg !318, !llvm.loop !324
+  
+  .preheader1:                                      ; preds = %47
+    br label %67, !dbg !326
+  
+  67:                                               ; preds = %.preheader1, %67
+    %lsr.iv4 = phi i64 [ 320, %.preheader1 ], [ %lsr.iv.next5, %67 ]
+    %68 = phi i64 [ %69, %67 ], [ %49, %.preheader1 ]
+    %69 = phi i64 [ %70, %67 ], [ %50, %.preheader1 ]
+    %70 = phi i64 [ %87, %67 ], [ %65, %.preheader1 ]
+    %71 = phi i64 [ %72, %67 ], [ %52, %.preheader1 ]
+    %72 = phi i64 [ %84, %67 ], [ %62, %.preheader1 ]
+      #dbg_value(i64 %68, !273, !DIExpression(), !279)
+      #dbg_value(i64 %69, !272, !DIExpression(), !279)
+      #dbg_value(i64 %70, !271, !DIExpression(), !279)
+      #dbg_value(i64 %71, !270, !DIExpression(), !279)
+      #dbg_value(i64 %72, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv4, !267, !DIExpression(DW_OP_consts, 320, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 40, DW_OP_plus, DW_OP_stack_value), !279)
+    %73 = shl i64 %72, 5, !dbg !328
+    %74 = lshr i64 %72, 27, !dbg !328
+    %75 = or i64 %73, %74, !dbg !328
+    %76 = or i64 %69, %70, !dbg !328
+    %77 = and i64 %76, %71, !dbg !328
+    %78 = and i64 %69, %70, !dbg !328
+    %79 = or i64 %77, %78, !dbg !328
+    %scevgep6 = getelementptr i8, ptr %2, i64 %lsr.iv4, !dbg !328
+    %80 = load i64, ptr %scevgep6, align 8, !dbg !328, !tbaa !188
+    %81 = add i64 %75, 2400959708, !dbg !328
+    %82 = add i64 %81, %68, !dbg !328
+    %83 = add i64 %82, %79, !dbg !328
+    %84 = add i64 %83, %80, !dbg !328
+      #dbg_value(i64 %84, !268, !DIExpression(), !279)
+      #dbg_value(i64 %69, !273, !DIExpression(), !279)
+      #dbg_value(i64 %70, !272, !DIExpression(), !279)
+    %85 = shl i64 %71, 30, !dbg !328
+    %86 = lshr i64 %71, 2, !dbg !328
+    %87 = or i64 %85, %86, !dbg !328
+      #dbg_value(i64 %87, !271, !DIExpression(), !279)
+      #dbg_value(i64 %72, !270, !DIExpression(), !279)
+      #dbg_value(i64 %84, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv4, !267, !DIExpression(DW_OP_consts, 320, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 41, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next5 = add nuw nsw i64 %lsr.iv4, 8, !dbg !331
+    %88 = icmp eq i64 %lsr.iv.next5, 480, !dbg !331
+    br i1 %88, label %.preheader, label %67, !dbg !326, !llvm.loop !332
+  
+  .preheader:                                       ; preds = %67
+    br label %89, !dbg !334
+  
+  89:                                               ; preds = %.preheader, %89
+    %lsr.iv = phi i64 [ 480, %.preheader ], [ %lsr.iv.next, %89 ]
+    %90 = phi i64 [ %91, %89 ], [ %69, %.preheader ]
+    %91 = phi i64 [ %92, %89 ], [ %70, %.preheader ]
+    %92 = phi i64 [ %107, %89 ], [ %87, %.preheader ]
+    %93 = phi i64 [ %94, %89 ], [ %72, %.preheader ]
+    %94 = phi i64 [ %104, %89 ], [ %84, %.preheader ]
+      #dbg_value(i64 %90, !273, !DIExpression(), !279)
+      #dbg_value(i64 %91, !272, !DIExpression(), !279)
+      #dbg_value(i64 %92, !271, !DIExpression(), !279)
+      #dbg_value(i64 %93, !270, !DIExpression(), !279)
+      #dbg_value(i64 %94, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv, !267, !DIExpression(DW_OP_consts, 480, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 60, DW_OP_plus, DW_OP_stack_value), !279)
+    %95 = shl i64 %94, 5, !dbg !336
+    %96 = lshr i64 %94, 27, !dbg !336
+    %97 = or i64 %95, %96, !dbg !336
+    %98 = xor i64 %92, %93, !dbg !336
+    %99 = xor i64 %98, %91, !dbg !336
+    %scevgep = getelementptr i8, ptr %2, i64 %lsr.iv, !dbg !336
+    %100 = load i64, ptr %scevgep, align 8, !dbg !336, !tbaa !188
+    %101 = add i64 %97, 3395469782, !dbg !336
+    %102 = add i64 %101, %99, !dbg !336
+    %103 = add i64 %102, %90, !dbg !336
+    %104 = add i64 %103, %100, !dbg !336
+      #dbg_value(i64 %104, !268, !DIExpression(), !279)
+      #dbg_value(i64 %91, !273, !DIExpression(), !279)
+      #dbg_value(i64 %92, !272, !DIExpression(), !279)
+    %105 = shl i64 %93, 30, !dbg !336
+    %106 = lshr i64 %93, 2, !dbg !336
+    %107 = or i64 %105, %106, !dbg !336
+      #dbg_value(i64 %107, !271, !DIExpression(), !279)
+      #dbg_value(i64 %94, !270, !DIExpression(), !279)
+      #dbg_value(i64 %104, !269, !DIExpression(), !279)
+      #dbg_value(i64 %lsr.iv, !267, !DIExpression(DW_OP_consts, 480, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 61, DW_OP_plus, DW_OP_stack_value), !279)
+    %lsr.iv.next = add nuw nsw i64 %lsr.iv, 8, !dbg !339
+    %108 = icmp eq i64 %lsr.iv.next, 640, !dbg !339
+    br i1 %108, label %109, label %89, !dbg !334, !llvm.loop !340
+  
+  109:                                              ; preds = %89
+    %110 = add i64 %104, %16, !dbg !342
+    store i64 %110, ptr %0, align 8, !dbg !342, !tbaa !188
+    %111 = add i64 %94, %18, !dbg !343
+    %sunkaddr = getelementptr inbounds i8, ptr %0, i64 8, !dbg !343
+    store i64 %111, ptr %sunkaddr, align 8, !dbg !343, !tbaa !188
+    %112 = add i64 %107, %20, !dbg !344
+    %sunkaddr27 = getelementptr inbounds i8, ptr %0, i64 16, !dbg !344
+    store i64 %112, ptr %sunkaddr27, align 8, !dbg !344, !tbaa !188
+    %113 = add i64 %92, %22, !dbg !345
+    %sunkaddr28 = getelementptr inbounds i8, ptr %0, i64 24, !dbg !345
+    store i64 %113, ptr %sunkaddr28, align 8, !dbg !345, !tbaa !188
+    %114 = add i64 %91, %24, !dbg !346
+    %sunkaddr29 = getelementptr inbounds i8, ptr %0, i64 32, !dbg !346
+    store i64 %114, ptr %sunkaddr29, align 8, !dbg !346, !tbaa !188
+    call void @llvm.lifetime.end.p0(i64 640, ptr nonnull %2) #8, !dbg !347
+    ret void, !dbg !347
+  }
+  
+  ; Function Attrs: noinline nounwind uwtable
+  define dso_local void @sha_final(ptr noundef %0) local_unnamed_addr #0 !dbg !348 {
+      #dbg_value(ptr %0, !350, !DIExpression(), !354)
+    %2 = getelementptr inbounds i8, ptr %0, i64 40, !dbg !355
+    %3 = load i64, ptr %2, align 8, !dbg !355, !tbaa !209
+      #dbg_value(i64 %3, !352, !DIExpression(), !354)
+    %4 = getelementptr inbounds i8, ptr %0, i64 48, !dbg !356
+    %5 = load i64, ptr %4, align 8, !dbg !356, !tbaa !196
+      #dbg_value(i64 %5, !353, !DIExpression(), !354)
+    %6 = trunc i64 %3 to i32, !dbg !357
+    %7 = lshr i32 %6, 3, !dbg !357
+    %promoted4 = zext i32 %7 to i64
+    %8 = and i64 %promoted4, 63, !dbg !357
+    %promoted = trunc i64 %8 to i32
+      #dbg_value(i32 %promoted, !351, !DIExpression(), !354)
+    %9 = getelementptr inbounds i8, ptr %0, i64 56, !dbg !358
+      #dbg_value(i32 %promoted, !351, !DIExpression(DW_OP_plus_uconst, 1, DW_OP_stack_value), !354)
+    %10 = getelementptr inbounds i8, ptr %9, i64 %8, !dbg !359
+    store i8 -128, ptr %10, align 1, !dbg !360, !tbaa !258
+    %11 = icmp ugt i32 %promoted, 55, !dbg !361
+    %12 = zext nneg i32 %promoted to i64, !dbg !363
+    %13 = getelementptr inbounds i8, ptr %9, i64 %12, !dbg !363
+    %14 = getelementptr inbounds i8, ptr %13, i64 1, !dbg !363
+    br i1 %11, label %15, label %20, !dbg !364
+  
+  15:                                               ; preds = %1
+    %16 = xor i32 %promoted, 63, !dbg !365
+    %17 = zext nneg i32 %16 to i64, !dbg !367
+    %18 = tail call ptr @memset(ptr noundef nonnull %14, i32 noundef 0, i64 noundef %17) #9, !dbg !368
+    tail call fastcc void @byte_reverse(ptr noundef nonnull %9) #10, !dbg !369
+    tail call fastcc void @sha_transform(ptr noundef nonnull %0) #10, !dbg !370
+    %19 = tail call ptr @memset(ptr noundef nonnull %9, i32 noundef 0, i64 noundef 56) #9, !dbg !371
+    br label %24, !dbg !372
+  
+  20:                                               ; preds = %1
+    %21 = sub nuw nsw i32 55, %promoted, !dbg !373
+    %22 = zext nneg i32 %21 to i64, !dbg !375
+    %23 = tail call ptr @memset(ptr noundef nonnull %14, i32 noundef 0, i64 noundef %22) #9, !dbg !376
+    br label %24
+  
+  24:                                               ; preds = %20, %15
+    tail call fastcc void @byte_reverse(ptr noundef nonnull %9) #10, !dbg !377
+    %25 = getelementptr inbounds i8, ptr %0, i64 168, !dbg !378
+    store i64 %5, ptr %25, align 8, !dbg !379, !tbaa !188
+    %26 = getelementptr inbounds i8, ptr %0, i64 176, !dbg !380
+    store i64 %3, ptr %26, align 8, !dbg !381, !tbaa !188
+    tail call fastcc void @sha_transform(ptr noundef nonnull %0) #10, !dbg !382
+    ret void, !dbg !383
+  }
+  
+  ; Function Attrs: nounwind
+  declare !dbg !384 ptr @memset(ptr noundef, i32 noundef, i64 noundef) local_unnamed_addr #4
+  
+  ; Function Attrs: noinline nounwind uwtable
+  define dso_local void @sha_stream(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !dbg !387 {
+    %3 = alloca [8192 x i8], align 1, !DIAssignID !432
+      #dbg_assign(i1 undef, !428, !DIExpression(), !432, ptr %3, !DIExpression(), !433)
+      #dbg_value(ptr %0, !425, !DIExpression(), !433)
+      #dbg_value(ptr %1, !426, !DIExpression(), !433)
+    call void @llvm.lifetime.start.p0(i64 8192, ptr nonnull %3) #8, !dbg !434
+    tail call void @sha_init(ptr noundef %0) #10, !dbg !435
+    %4 = call i64 @fread(ptr noundef nonnull %3, i64 noundef 1, i64 noundef 8192, ptr noundef %1) #9, !dbg !436
+    %5 = trunc i64 %4 to i32, !dbg !436
+    %6 = icmp sgt i32 %5, 0, !dbg !437
+    br i1 %6, label %.preheader, label %12, !dbg !438
+  
+  .preheader:                                       ; preds = %2
+    br label %7, !dbg !438
+  
+  7:                                                ; preds = %.preheader, %7
+    %8 = phi i32 [ %10, %7 ], [ %5, %.preheader ]
+    call void @sha_update(ptr noundef %0, ptr noundef nonnull %3, i32 noundef %8) #10, !dbg !439
+    %9 = call i64 @fread(ptr noundef nonnull %3, i64 noundef 1, i64 noundef 8192, ptr noundef %1) #9, !dbg !436
+    %10 = trunc i64 %9 to i32, !dbg !436
+      #dbg_value(i32 %10, !427, !DIExpression(), !433)
+    %11 = icmp sgt i32 %10, 0, !dbg !437
+    br i1 %11, label %7, label %12, !dbg !438, !llvm.loop !441
+  
+  12:                                               ; preds = %7, %2
+    call void @sha_final(ptr noundef %0) #10, !dbg !443
+    call void @llvm.lifetime.end.p0(i64 8192, ptr nonnull %3) #8, !dbg !444
+    ret void, !dbg !444
+  }
+  
+  declare !dbg !445 i64 @fread(ptr noundef, i64 noundef, i64 noundef, ptr noundef) local_unnamed_addr #2
+  
+  ; Function Attrs: noinline nounwind uwtable
+  define dso_local void @sha_print(ptr nocapture noundef readonly %0) local_unnamed_addr #0 !dbg !449 {
+      #dbg_value(ptr %0, !451, !DIExpression(), !452)
+    %2 = load i64, ptr %0, align 8, !dbg !453, !tbaa !188
+    %3 = getelementptr inbounds i8, ptr %0, i64 8, !dbg !454
+    %4 = load i64, ptr %3, align 8, !dbg !454, !tbaa !188
+    %5 = getelementptr inbounds i8, ptr %0, i64 16, !dbg !455
+    %6 = load i64, ptr %5, align 8, !dbg !455, !tbaa !188
+    %7 = getelementptr inbounds i8, ptr %0, i64 24, !dbg !456
+    %8 = load i64, ptr %7, align 8, !dbg !456, !tbaa !188
+    %9 = getelementptr inbounds i8, ptr %0, i64 32, !dbg !457
+    %10 = load i64, ptr %9, align 8, !dbg !457, !tbaa !188
+    %11 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull @.str.5, i64 noundef %2, i64 noundef %4, i64 noundef %6, i64 noundef %8, i64 noundef %10) #9, !dbg !458
+    ret void, !dbg !459
+  }
+  
+  ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+  declare { i64, i1 } @llvm.uadd.with.overflow.i64(i64, i64) #7
+  
+  attributes #0 = { noinline nounwind uwtable "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+  attributes #2 = { "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #3 = { mustprogress nofree noinline norecurse nosync nounwind willreturn memory(argmem: write) uwtable "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #4 = { nounwind "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #5 = { nofree noinline norecurse nosync nounwind memory(readwrite, inaccessiblemem: none) uwtable "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #6 = { nofree noinline norecurse nosync nounwind memory(argmem: readwrite) uwtable "frame-pointer"="non-leaf" "no-builtins" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="generic" "target-features"="+fp-armv8,+neon,+v8a,-fmv" }
+  attributes #7 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+  attributes #8 = { nounwind }
+  attributes #9 = { nobuiltin nounwind "no-builtins" }
+  attributes #10 = { nobuiltin "no-builtins" }
+  
+  !llvm.dbg.cu = !{!18, !22}
+  !llvm.ident = !{!32, !32}
+  !llvm.module.flags = !{!33, !34, !35, !36, !37, !38, !39, !40}
+  
+  !0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
+  !1 = distinct !DIGlobalVariable(scope: null, file: !2, line: 20, type: !3, isLocal: true, isDefinition: true)
+  !2 = !DIFile(filename: "./sha_driver.c", directory: "/home/wxx/gem5")
+  !3 = !DICompositeType(tag: DW_TAG_array_type, baseType: !4, size: 24, elements: !5)
+  !4 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_unsigned_char)
+  !5 = !{!6}
+  !6 = !DISubrange(count: 3)
+  !7 = !DIGlobalVariableExpression(var: !8, expr: !DIExpression())
+  !8 = distinct !DIGlobalVariable(scope: null, file: !2, line: 22, type: !9, isLocal: true, isDefinition: true)
+  !9 = !DICompositeType(tag: DW_TAG_array_type, baseType: !4, size: 240, elements: !10)
+  !10 = !{!11}
+  !11 = !DISubrange(count: 30)
+  !12 = !DIGlobalVariableExpression(var: !13, expr: !DIExpression())
+  !13 = distinct !DIGlobalVariable(scope: null, file: !14, line: 207, type: !15, isLocal: true, isDefinition: true)
+  !14 = !DIFile(filename: "./sha.c", directory: "/home/wxx/gem5")
+  !15 = !DICompositeType(tag: DW_TAG_array_type, baseType: !4, size: 248, elements: !16)
+  !16 = !{!17}
+  !17 = !DISubrange(count: 31)
+  !18 = distinct !DICompileUnit(language: DW_LANG_C11, file: !2, producer: "Ubuntu clang version 19.1.7 (++20250114103238+cd708029e0b2-1~exp1~20250114103342.77)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !19, globals: !21, splitDebugInlining: false, nameTableKind: None)
+  !19 = !{!20}
+  !20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)
+  !21 = !{!0, !7}
+  !22 = distinct !DICompileUnit(language: DW_LANG_C11, file: !14, producer: "Ubuntu clang version 19.1.7 (++20250114103238+cd708029e0b2-1~exp1~20250114103342.77)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !23, globals: !31, splitDebugInlining: false, nameTableKind: None)
+  !23 = !{!24, !27, !28}
+  !24 = !DIDerivedType(tag: DW_TAG_typedef, name: "LONG", file: !25, line: 10, baseType: !26)
+  !25 = !DIFile(filename: "./sha.h", directory: "/home/wxx/gem5")
+  !26 = !DIBasicType(name: "unsigned long", size: 64, encoding: DW_ATE_unsigned)
+  !27 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+  !28 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !29, size: 64)
+  !29 = !DIDerivedType(tag: DW_TAG_typedef, name: "BYTE", file: !25, line: 9, baseType: !30)
+  !30 = !DIBasicType(name: "unsigned char", size: 8, encoding: DW_ATE_unsigned_char)
+  !31 = !{!12}
+  !32 = !{!"Ubuntu clang version 19.1.7 (++20250114103238+cd708029e0b2-1~exp1~20250114103342.77)"}
+  !33 = !{i32 7, !"Dwarf Version", i32 4}
+  !34 = !{i32 2, !"Debug Info Version", i32 3}
+  !35 = !{i32 1, !"wchar_size", i32 4}
+  !36 = !{i32 8, !"PIC Level", i32 2}
+  !37 = !{i32 7, !"PIE Level", i32 2}
+  !38 = !{i32 7, !"uwtable", i32 2}
+  !39 = !{i32 7, !"frame-pointer", i32 1}
+  !40 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
+  !41 = distinct !DISubprogram(name: "main", scope: !2, file: !2, line: 9, type: !42, scopeLine: 10, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !18, retainedNodes: !46)
+  !42 = !DISubroutineType(types: !43)
+  !43 = !{!27, !27, !44}
+  !44 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !45, size: 64)
+  !45 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !4, size: 64)
+  !46 = !{!47, !48, !49, !108}
+  !47 = !DILocalVariable(name: "argc", arg: 1, scope: !41, file: !2, line: 9, type: !27)
+  !48 = !DILocalVariable(name: "argv", arg: 2, scope: !41, file: !2, line: 9, type: !44)
+  !49 = !DILocalVariable(name: "fin", scope: !41, file: !2, line: 11, type: !50)
+  !50 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !51, size: 64)
+  !51 = !DIDerivedType(tag: DW_TAG_typedef, name: "FILE", file: !52, line: 7, baseType: !53)
+  !52 = !DIFile(filename: "/usr/aarch64-linux-gnu/include/bits/types/FILE.h", directory: "")
+  !53 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "_IO_FILE", file: !54, line: 49, size: 1728, elements: !55)
+  !54 = !DIFile(filename: "/usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h", directory: "")
+  !55 = !{!56, !57, !58, !59, !60, !61, !62, !63, !64, !65, !66, !67, !68, !71, !73, !74, !75, !79, !81, !83, !87, !90, !92, !95, !98, !99, !100, !103, !104}
+  !56 = !DIDerivedType(tag: DW_TAG_member, name: "_flags", scope: !53, file: !54, line: 51, baseType: !27, size: 32)
+  !57 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_ptr", scope: !53, file: !54, line: 54, baseType: !45, size: 64, offset: 64)
+  !58 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_end", scope: !53, file: !54, line: 55, baseType: !45, size: 64, offset: 128)
+  !59 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_base", scope: !53, file: !54, line: 56, baseType: !45, size: 64, offset: 192)
+  !60 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_base", scope: !53, file: !54, line: 57, baseType: !45, size: 64, offset: 256)
+  !61 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_ptr", scope: !53, file: !54, line: 58, baseType: !45, size: 64, offset: 320)
+  !62 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_end", scope: !53, file: !54, line: 59, baseType: !45, size: 64, offset: 384)
+  !63 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_buf_base", scope: !53, file: !54, line: 60, baseType: !45, size: 64, offset: 448)
+  !64 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_buf_end", scope: !53, file: !54, line: 61, baseType: !45, size: 64, offset: 512)
+  !65 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_save_base", scope: !53, file: !54, line: 64, baseType: !45, size: 64, offset: 576)
+  !66 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_backup_base", scope: !53, file: !54, line: 65, baseType: !45, size: 64, offset: 640)
+  !67 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_save_end", scope: !53, file: !54, line: 66, baseType: !45, size: 64, offset: 704)
+  !68 = !DIDerivedType(tag: DW_TAG_member, name: "_markers", scope: !53, file: !54, line: 68, baseType: !69, size: 64, offset: 768)
+  !69 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !70, size: 64)
+  !70 = !DICompositeType(tag: DW_TAG_structure_type, name: "_IO_marker", file: !54, line: 36, flags: DIFlagFwdDecl)
+  !71 = !DIDerivedType(tag: DW_TAG_member, name: "_chain", scope: !53, file: !54, line: 70, baseType: !72, size: 64, offset: 832)
+  !72 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !53, size: 64)
+  !73 = !DIDerivedType(tag: DW_TAG_member, name: "_fileno", scope: !53, file: !54, line: 72, baseType: !27, size: 32, offset: 896)
+  !74 = !DIDerivedType(tag: DW_TAG_member, name: "_flags2", scope: !53, file: !54, line: 73, baseType: !27, size: 32, offset: 928)
+  !75 = !DIDerivedType(tag: DW_TAG_member, name: "_old_offset", scope: !53, file: !54, line: 74, baseType: !76, size: 64, offset: 960)
+  !76 = !DIDerivedType(tag: DW_TAG_typedef, name: "__off_t", file: !77, line: 152, baseType: !78)
+  !77 = !DIFile(filename: "/usr/aarch64-linux-gnu/include/bits/types.h", directory: "")
+  !78 = !DIBasicType(name: "long", size: 64, encoding: DW_ATE_signed)
+  !79 = !DIDerivedType(tag: DW_TAG_member, name: "_cur_column", scope: !53, file: !54, line: 77, baseType: !80, size: 16, offset: 1024)
+  !80 = !DIBasicType(name: "unsigned short", size: 16, encoding: DW_ATE_unsigned)
+  !81 = !DIDerivedType(tag: DW_TAG_member, name: "_vtable_offset", scope: !53, file: !54, line: 78, baseType: !82, size: 8, offset: 1040)
+  !82 = !DIBasicType(name: "signed char", size: 8, encoding: DW_ATE_signed_char)
+  !83 = !DIDerivedType(tag: DW_TAG_member, name: "_shortbuf", scope: !53, file: !54, line: 79, baseType: !84, size: 8, offset: 1048)
+  !84 = !DICompositeType(tag: DW_TAG_array_type, baseType: !4, size: 8, elements: !85)
+  !85 = !{!86}
+  !86 = !DISubrange(count: 1)
+  !87 = !DIDerivedType(tag: DW_TAG_member, name: "_lock", scope: !53, file: !54, line: 81, baseType: !88, size: 64, offset: 1088)
+  !88 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !89, size: 64)
+  !89 = !DIDerivedType(tag: DW_TAG_typedef, name: "_IO_lock_t", file: !54, line: 43, baseType: null)
+  !90 = !DIDerivedType(tag: DW_TAG_member, name: "_offset", scope: !53, file: !54, line: 89, baseType: !91, size: 64, offset: 1152)
+  !91 = !DIDerivedType(tag: DW_TAG_typedef, name: "__off64_t", file: !77, line: 153, baseType: !78)
+  !92 = !DIDerivedType(tag: DW_TAG_member, name: "_codecvt", scope: !53, file: !54, line: 91, baseType: !93, size: 64, offset: 1216)
+  !93 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !94, size: 64)
+  !94 = !DICompositeType(tag: DW_TAG_structure_type, name: "_IO_codecvt", file: !54, line: 37, flags: DIFlagFwdDecl)
+  !95 = !DIDerivedType(tag: DW_TAG_member, name: "_wide_data", scope: !53, file: !54, line: 92, baseType: !96, size: 64, offset: 1280)
+  !96 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !97, size: 64)
+  !97 = !DICompositeType(tag: DW_TAG_structure_type, name: "_IO_wide_data", file: !54, line: 38, flags: DIFlagFwdDecl)
+  !98 = !DIDerivedType(tag: DW_TAG_member, name: "_freeres_list", scope: !53, file: !54, line: 93, baseType: !72, size: 64, offset: 1344)
+  !99 = !DIDerivedType(tag: DW_TAG_member, name: "_freeres_buf", scope: !53, file: !54, line: 94, baseType: !20, size: 64, offset: 1408)
+  !100 = !DIDerivedType(tag: DW_TAG_member, name: "__pad5", scope: !53, file: !54, line: 95, baseType: !101, size: 64, offset: 1472)
+  !101 = !DIDerivedType(tag: DW_TAG_typedef, name: "size_t", file: !102, line: 18, baseType: !26)
+  !102 = !DIFile(filename: "/usr/lib/llvm-19/lib/clang/19/include/__stddef_size_t.h", directory: "")
+  !103 = !DIDerivedType(tag: DW_TAG_member, name: "_mode", scope: !53, file: !54, line: 96, baseType: !27, size: 32, offset: 1536)
+  !104 = !DIDerivedType(tag: DW_TAG_member, name: "_unused2", scope: !53, file: !54, line: 98, baseType: !105, size: 160, offset: 1568)
+  !105 = !DICompositeType(tag: DW_TAG_array_type, baseType: !4, size: 160, elements: !106)
+  !106 = !{!107}
+  !107 = !DISubrange(count: 20)
+  !108 = !DILocalVariable(name: "sha_info", scope: !41, file: !2, line: 12, type: !109)
+  !109 = !DIDerivedType(tag: DW_TAG_typedef, name: "SHA_INFO", file: !25, line: 19, baseType: !110)
+  !110 = distinct !DICompositeType(tag: DW_TAG_structure_type, file: !25, line: 15, size: 1472, elements: !111)
+  !111 = !{!112, !116, !117, !118}
+  !112 = !DIDerivedType(tag: DW_TAG_member, name: "digest", scope: !110, file: !25, line: 16, baseType: !113, size: 320)
+  !113 = !DICompositeType(tag: DW_TAG_array_type, baseType: !24, size: 320, elements: !114)
+  !114 = !{!115}
+  !115 = !DISubrange(count: 5)
+  !116 = !DIDerivedType(tag: DW_TAG_member, name: "count_lo", scope: !110, file: !25, line: 17, baseType: !24, size: 64, offset: 320)
+  !117 = !DIDerivedType(tag: DW_TAG_member, name: "count_hi", scope: !110, file: !25, line: 17, baseType: !24, size: 64, offset: 384)
+  !118 = !DIDerivedType(tag: DW_TAG_member, name: "data", scope: !110, file: !25, line: 18, baseType: !119, size: 1024, offset: 448)
+  !119 = !DICompositeType(tag: DW_TAG_array_type, baseType: !24, size: 1024, elements: !120)
+  !120 = !{!121}
+  !121 = !DISubrange(count: 16)
+  !122 = distinct !DIAssignID()
+  !123 = !DILocation(line: 0, scope: !41)
+  !124 = !DILocation(line: 12, column: 5, scope: !41)
+  !125 = !DILocation(line: 14, column: 14, scope: !126)
+  !126 = distinct !DILexicalBlock(scope: !41, file: !2, line: 14, column: 9)
+  !127 = !DILocation(line: 14, column: 9, scope: !41)
+  !128 = !DILocation(line: 19, column: 9, scope: !129)
+  !129 = distinct !DILexicalBlock(scope: !126, file: !2, line: 18, column: 12)
+  !130 = !DILocation(line: 19, column: 2, scope: !129)
+  !131 = !DILocation(line: 15, column: 8, scope: !132)
+  !132 = distinct !DILexicalBlock(scope: !126, file: !2, line: 14, column: 19)
+  !133 = !{!134, !134, i64 0}
+  !134 = !{!"any pointer", !135, i64 0}
+  !135 = !{!"omnipotent char", !136, i64 0}
+  !136 = !{!"Simple C/C++ TBAA"}
+  !137 = !DILocation(line: 16, column: 2, scope: !132)
+  !138 = !DILocation(line: 17, column: 2, scope: !132)
+  !139 = !DILocation(line: 18, column: 5, scope: !132)
+  !140 = !DILocation(line: 20, column: 18, scope: !141)
+  !141 = distinct !DILexicalBlock(scope: !129, file: !2, line: 19, column: 17)
+  !142 = !DILocation(line: 20, column: 12, scope: !141)
+  !143 = !DILocation(line: 21, column: 14, scope: !144)
+  !144 = distinct !DILexicalBlock(scope: !141, file: !2, line: 21, column: 10)
+  !145 = !DILocation(line: 21, column: 10, scope: !141)
+  !146 = !DILocation(line: 22, column: 44, scope: !147)
+  !147 = distinct !DILexicalBlock(scope: !144, file: !2, line: 21, column: 23)
+  !148 = !DILocation(line: 22, column: 3, scope: !147)
+  !149 = !DILocation(line: 23, column: 6, scope: !147)
+  !150 = !DILocation(line: 24, column: 3, scope: !151)
+  !151 = distinct !DILexicalBlock(scope: !144, file: !2, line: 23, column: 13)
+  !152 = !DILocation(line: 25, column: 3, scope: !151)
+  !153 = !DILocation(line: 26, column: 3, scope: !151)
+  !154 = distinct !{!154, !130, !155, !156, !157}
+  !155 = !DILocation(line: 28, column: 2, scope: !129)
+  !156 = !{!"llvm.loop.mustprogress"}
+  !157 = !{!"llvm.loop.unroll.disable"}
+  !158 = !DILocation(line: 31, column: 1, scope: !41)
+  !159 = !DILocation(line: 30, column: 5, scope: !41)
+  !160 = !DISubprogram(name: "fopen", scope: !161, file: !161, line: 246, type: !162, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !161 = !DIFile(filename: "/usr/aarch64-linux-gnu/include/stdio.h", directory: "")
+  !162 = !DISubroutineType(types: !163)
+  !163 = !{!50, !164, !164}
+  !164 = !DIDerivedType(tag: DW_TAG_restrict_type, baseType: !165)
+  !165 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !166, size: 64)
+  !166 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !4)
+  !167 = !DISubprogram(name: "printf", scope: !161, file: !161, line: 332, type: !168, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !168 = !DISubroutineType(types: !169)
+  !169 = !{!27, !164, null}
+  !170 = !DISubprogram(name: "fclose", scope: !161, file: !161, line: 213, type: !171, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !171 = !DISubroutineType(types: !172)
+  !172 = !{!27, !50}
+  !173 = distinct !DISubprogram(name: "sha_init", scope: !14, file: !14, line: 126, type: !174, scopeLine: 127, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !184)
+  !174 = !DISubroutineType(types: !175)
+  !175 = !{null, !176}
+  !176 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !177, size: 64)
+  !177 = !DIDerivedType(tag: DW_TAG_typedef, name: "SHA_INFO", file: !25, line: 19, baseType: !178)
+  !178 = distinct !DICompositeType(tag: DW_TAG_structure_type, file: !25, line: 15, size: 1472, elements: !179)
+  !179 = !{!180, !181, !182, !183}
+  !180 = !DIDerivedType(tag: DW_TAG_member, name: "digest", scope: !178, file: !25, line: 16, baseType: !113, size: 320)
+  !181 = !DIDerivedType(tag: DW_TAG_member, name: "count_lo", scope: !178, file: !25, line: 17, baseType: !24, size: 64, offset: 320)
+  !182 = !DIDerivedType(tag: DW_TAG_member, name: "count_hi", scope: !178, file: !25, line: 17, baseType: !24, size: 64, offset: 384)
+  !183 = !DIDerivedType(tag: DW_TAG_member, name: "data", scope: !178, file: !25, line: 18, baseType: !119, size: 1024, offset: 448)
+  !184 = !{!185}
+  !185 = !DILocalVariable(name: "sha_info", arg: 1, scope: !173, file: !14, line: 126, type: !176)
+  !186 = !DILocation(line: 0, scope: !173)
+  !187 = !DILocation(line: 128, column: 25, scope: !173)
+  !188 = !{!189, !189, i64 0}
+  !189 = !{!"long", !135, i64 0}
+  !190 = !DILocation(line: 130, column: 5, scope: !173)
+  !191 = !DILocation(line: 130, column: 25, scope: !173)
+  !192 = !DILocation(line: 132, column: 5, scope: !173)
+  !193 = !DILocation(line: 132, column: 25, scope: !173)
+  !194 = !DILocation(line: 134, column: 15, scope: !173)
+  !195 = !DILocation(line: 134, column: 24, scope: !173)
+  !196 = !{!197, !189, i64 48}
+  !197 = !{!"", !135, i64 0, !189, i64 40, !189, i64 48, !135, i64 56}
+  !198 = !DILocation(line: 135, column: 1, scope: !173)
+  !199 = distinct !DISubprogram(name: "sha_update", scope: !14, file: !14, line: 139, type: !200, scopeLine: 140, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !202)
+  !200 = !DISubroutineType(types: !201)
+  !201 = !{null, !176, !28, !27}
+  !202 = !{!203, !204, !205}
+  !203 = !DILocalVariable(name: "sha_info", arg: 1, scope: !199, file: !14, line: 139, type: !176)
+  !204 = !DILocalVariable(name: "buffer", arg: 2, scope: !199, file: !14, line: 139, type: !28)
+  !205 = !DILocalVariable(name: "count", arg: 3, scope: !199, file: !14, line: 139, type: !27)
+  !206 = !DILocation(line: 0, scope: !199)
+  !207 = !DILocation(line: 141, column: 20, scope: !208)
+  !208 = distinct !DILexicalBlock(scope: !199, file: !14, line: 141, column: 9)
+  !209 = !{!197, !189, i64 40}
+  !210 = !DILocation(line: 141, column: 32, scope: !208)
+  !211 = !DILocation(line: 141, column: 45, scope: !208)
+  !212 = !DILocation(line: 141, column: 52, scope: !208)
+  !213 = !DILocation(line: 141, column: 9, scope: !199)
+  !214 = !DILocation(line: 144, column: 24, scope: !199)
+  !215 = !DILocation(line: 145, column: 40, scope: !199)
+  !216 = !DILocation(line: 145, column: 15, scope: !199)
+  !217 = !DILocation(line: 145, column: 24, scope: !199)
+  !218 = !DILocation(line: 146, column: 18, scope: !199)
+  !219 = !DILocation(line: 146, column: 5, scope: !199)
+  !220 = !DILocation(line: 147, column: 2, scope: !221)
+  !221 = distinct !DILexicalBlock(scope: !199, file: !14, line: 146, column: 36)
+  !222 = !DILocation(line: 149, column: 2, scope: !221)
+  !223 = !DILocation(line: 151, column: 2, scope: !221)
+  !224 = !DILocation(line: 152, column: 9, scope: !221)
+  !225 = distinct !{!225, !219, !226, !156, !157}
+  !226 = !DILocation(line: 154, column: 5, scope: !199)
+  !227 = !DILocation(line: 155, column: 36, scope: !199)
+  !228 = !DILocation(line: 155, column: 22, scope: !199)
+  !229 = !DILocation(line: 155, column: 5, scope: !199)
+  !230 = !DILocation(line: 156, column: 1, scope: !199)
+  !231 = !DISubprogram(name: "memcpy", scope: !232, file: !232, line: 43, type: !233, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !232 = !DIFile(filename: "/usr/aarch64-linux-gnu/include/string.h", directory: "")
+  !233 = !DISubroutineType(types: !234)
+  !234 = !{!20, !235, !236, !101}
+  !235 = !DIDerivedType(tag: DW_TAG_restrict_type, baseType: !20)
+  !236 = !DIDerivedType(tag: DW_TAG_restrict_type, baseType: !237)
+  !237 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !238, size: 64)
+  !238 = !DIDerivedType(tag: DW_TAG_const_type, baseType: null)
+  !239 = distinct !DISubprogram(name: "byte_reverse", scope: !14, file: !14, line: 102, type: !240, scopeLine: 103, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !243)
+  !240 = !DISubroutineType(cc: DW_CC_nocall, types: !241)
+  !241 = !{null, !242, !27}
+  !242 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !24, size: 64)
+  !243 = !{!244, !245, !246, !247, !251}
+  !244 = !DILocalVariable(name: "buffer", arg: 1, scope: !239, file: !14, line: 102, type: !242)
+  !245 = !DILocalVariable(name: "count", arg: 2, scope: !239, file: !14, line: 102, type: !27)
+  !246 = !DILocalVariable(name: "i", scope: !239, file: !14, line: 104, type: !27)
+  !247 = !DILocalVariable(name: "ct", scope: !239, file: !14, line: 105, type: !248)
+  !248 = !DICompositeType(tag: DW_TAG_array_type, baseType: !29, size: 32, elements: !249)
+  !249 = !{!250}
+  !250 = !DISubrange(count: 4)
+  !251 = !DILocalVariable(name: "cp", scope: !239, file: !14, line: 105, type: !28)
+  !252 = !DILocation(line: 0, scope: !239)
+  !253 = !DILocation(line: 109, column: 5, scope: !254)
+  !254 = distinct !DILexicalBlock(scope: !239, file: !14, line: 109, column: 5)
+  !255 = !DILocation(line: 110, column: 10, scope: !256)
+  !256 = distinct !DILexicalBlock(scope: !257, file: !14, line: 109, column: 33)
+  !257 = distinct !DILexicalBlock(scope: !254, file: !14, line: 109, column: 5)
+  !258 = !{!135, !135, i64 0}
+  !259 = !DILocation(line: 114, column: 8, scope: !256)
+  !260 = !DILocation(line: 109, column: 19, scope: !257)
+  !261 = distinct !{!261, !253, !262, !156, !157}
+  !262 = !DILocation(line: 119, column: 5, scope: !254)
+  !263 = !DILocation(line: 120, column: 1, scope: !239)
+  !264 = distinct !DISubprogram(name: "sha_transform", scope: !14, file: !14, line: 38, type: !174, scopeLine: 39, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !265)
+  !265 = !{!266, !267, !268, !269, !270, !271, !272, !273, !274}
+  !266 = !DILocalVariable(name: "sha_info", arg: 1, scope: !264, file: !14, line: 38, type: !176)
+  !267 = !DILocalVariable(name: "i", scope: !264, file: !14, line: 40, type: !27)
+  !268 = !DILocalVariable(name: "temp", scope: !264, file: !14, line: 41, type: !24)
+  !269 = !DILocalVariable(name: "A", scope: !264, file: !14, line: 41, type: !24)
+  !270 = !DILocalVariable(name: "B", scope: !264, file: !14, line: 41, type: !24)
+  !271 = !DILocalVariable(name: "C", scope: !264, file: !14, line: 41, type: !24)
+  !272 = !DILocalVariable(name: "D", scope: !264, file: !14, line: 41, type: !24)
+  !273 = !DILocalVariable(name: "E", scope: !264, file: !14, line: 41, type: !24)
+  !274 = !DILocalVariable(name: "W", scope: !264, file: !14, line: 41, type: !275)
+  !275 = !DICompositeType(tag: DW_TAG_array_type, baseType: !24, size: 5120, elements: !276)
+  !276 = !{!277}
+  !277 = !DISubrange(count: 80)
+  !278 = distinct !DIAssignID()
+  !279 = !DILocation(line: 0, scope: !264)
+  !280 = !DILocation(line: 41, column: 5, scope: !264)
+  !281 = !DILocation(line: 43, column: 5, scope: !282)
+  !282 = distinct !DILexicalBlock(scope: !264, file: !14, line: 43, column: 5)
+  !283 = !DILocation(line: 44, column: 9, scope: !284)
+  !284 = distinct !DILexicalBlock(scope: !285, file: !14, line: 43, column: 30)
+  !285 = distinct !DILexicalBlock(scope: !282, file: !14, line: 43, column: 5)
+  !286 = !DILocation(line: 44, column: 7, scope: !284)
+  !287 = !DILocation(line: 43, column: 19, scope: !285)
+  !288 = distinct !{!288, !281, !289, !156, !157}
+  !289 = !DILocation(line: 45, column: 5, scope: !282)
+  !290 = !DILocation(line: 46, column: 5, scope: !291)
+  !291 = distinct !DILexicalBlock(scope: !264, file: !14, line: 46, column: 5)
+  !292 = !DILocation(line: 47, column: 9, scope: !293)
+  !293 = distinct !DILexicalBlock(scope: !294, file: !14, line: 46, column: 31)
+  !294 = distinct !DILexicalBlock(scope: !291, file: !14, line: 46, column: 5)
+  !295 = !DILocation(line: 47, column: 18, scope: !293)
+  !296 = !DILocation(line: 47, column: 16, scope: !293)
+  !297 = !DILocation(line: 47, column: 27, scope: !293)
+  !298 = !DILocation(line: 47, column: 25, scope: !293)
+  !299 = !DILocation(line: 47, column: 37, scope: !293)
+  !300 = !DILocation(line: 47, column: 35, scope: !293)
+  !301 = !DILocation(line: 47, column: 7, scope: !293)
+  !302 = !DILocation(line: 46, column: 20, scope: !294)
+  !303 = distinct !{!303, !290, !304, !156, !157}
+  !304 = !DILocation(line: 51, column: 5, scope: !291)
+  !305 = !DILocation(line: 52, column: 9, scope: !264)
+  !306 = !DILocation(line: 53, column: 9, scope: !264)
+  !307 = !DILocation(line: 54, column: 9, scope: !264)
+  !308 = !DILocation(line: 55, column: 9, scope: !264)
+  !309 = !DILocation(line: 56, column: 9, scope: !264)
+  !310 = !DILocation(line: 78, column: 5, scope: !311)
+  !311 = distinct !DILexicalBlock(scope: !264, file: !14, line: 78, column: 5)
+  !312 = !DILocation(line: 79, column: 2, scope: !313)
+  !313 = distinct !DILexicalBlock(scope: !314, file: !14, line: 78, column: 30)
+  !314 = distinct !DILexicalBlock(scope: !311, file: !14, line: 78, column: 5)
+  !315 = !DILocation(line: 78, column: 19, scope: !314)
+  !316 = distinct !{!316, !310, !317, !156, !157}
+  !317 = !DILocation(line: 80, column: 5, scope: !311)
+  !318 = !DILocation(line: 81, column: 5, scope: !319)
+  !319 = distinct !DILexicalBlock(scope: !264, file: !14, line: 81, column: 5)
+  !320 = !DILocation(line: 82, column: 2, scope: !321)
+  !321 = distinct !DILexicalBlock(scope: !322, file: !14, line: 81, column: 31)
+  !322 = distinct !DILexicalBlock(scope: !319, file: !14, line: 81, column: 5)
+  !323 = !DILocation(line: 81, column: 20, scope: !322)
+  !324 = distinct !{!324, !318, !325, !156, !157}
+  !325 = !DILocation(line: 83, column: 5, scope: !319)
+  !326 = !DILocation(line: 84, column: 5, scope: !327)
+  !327 = distinct !DILexicalBlock(scope: !264, file: !14, line: 84, column: 5)
+  !328 = !DILocation(line: 85, column: 2, scope: !329)
+  !329 = distinct !DILexicalBlock(scope: !330, file: !14, line: 84, column: 31)
+  !330 = distinct !DILexicalBlock(scope: !327, file: !14, line: 84, column: 5)
+  !331 = !DILocation(line: 84, column: 20, scope: !330)
+  !332 = distinct !{!332, !326, !333, !156, !157}
+  !333 = !DILocation(line: 86, column: 5, scope: !327)
+  !334 = !DILocation(line: 87, column: 5, scope: !335)
+  !335 = distinct !DILexicalBlock(scope: !264, file: !14, line: 87, column: 5)
+  !336 = !DILocation(line: 88, column: 2, scope: !337)
+  !337 = distinct !DILexicalBlock(scope: !338, file: !14, line: 87, column: 31)
+  !338 = distinct !DILexicalBlock(scope: !335, file: !14, line: 87, column: 5)
+  !339 = !DILocation(line: 87, column: 20, scope: !338)
+  !340 = distinct !{!340, !334, !341, !156, !157}
+  !341 = !DILocation(line: 89, column: 5, scope: !335)
+  !342 = !DILocation(line: 91, column: 25, scope: !264)
+  !343 = !DILocation(line: 92, column: 25, scope: !264)
+  !344 = !DILocation(line: 93, column: 25, scope: !264)
+  !345 = !DILocation(line: 94, column: 25, scope: !264)
+  !346 = !DILocation(line: 95, column: 25, scope: !264)
+  !347 = !DILocation(line: 96, column: 1, scope: !264)
+  !348 = distinct !DISubprogram(name: "sha_final", scope: !14, file: !14, line: 160, type: !174, scopeLine: 161, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !349)
+  !349 = !{!350, !351, !352, !353}
+  !350 = !DILocalVariable(name: "sha_info", arg: 1, scope: !348, file: !14, line: 160, type: !176)
+  !351 = !DILocalVariable(name: "count", scope: !348, file: !14, line: 162, type: !27)
+  !352 = !DILocalVariable(name: "lo_bit_count", scope: !348, file: !14, line: 163, type: !24)
+  !353 = !DILocalVariable(name: "hi_bit_count", scope: !348, file: !14, line: 163, type: !24)
+  !354 = !DILocation(line: 0, scope: !348)
+  !355 = !DILocation(line: 165, column: 30, scope: !348)
+  !356 = !DILocation(line: 166, column: 30, scope: !348)
+  !357 = !DILocation(line: 167, column: 13, scope: !348)
+  !358 = !DILocation(line: 168, column: 25, scope: !348)
+  !359 = !DILocation(line: 168, column: 5, scope: !348)
+  !360 = !DILocation(line: 168, column: 40, scope: !348)
+  !361 = !DILocation(line: 169, column: 15, scope: !362)
+  !362 = distinct !DILexicalBlock(scope: !348, file: !14, line: 169, column: 9)
+  !363 = !DILocation(line: 0, scope: !362)
+  !364 = !DILocation(line: 169, column: 9, scope: !348)
+  !365 = !DILocation(line: 170, column: 49, scope: !366)
+  !366 = distinct !DILexicalBlock(scope: !362, file: !14, line: 169, column: 21)
+  !367 = !DILocation(line: 170, column: 46, scope: !366)
+  !368 = !DILocation(line: 170, column: 2, scope: !366)
+  !369 = !DILocation(line: 172, column: 2, scope: !366)
+  !370 = !DILocation(line: 174, column: 2, scope: !366)
+  !371 = !DILocation(line: 175, column: 2, scope: !366)
+  !372 = !DILocation(line: 176, column: 5, scope: !366)
+  !373 = !DILocation(line: 177, column: 49, scope: !374)
+  !374 = distinct !DILexicalBlock(scope: !362, file: !14, line: 176, column: 12)
+  !375 = !DILocation(line: 177, column: 46, scope: !374)
+  !376 = !DILocation(line: 177, column: 2, scope: !374)
+  !377 = !DILocation(line: 180, column: 5, scope: !348)
+  !378 = !DILocation(line: 182, column: 5, scope: !348)
+  !379 = !DILocation(line: 182, column: 24, scope: !348)
+  !380 = !DILocation(line: 183, column: 5, scope: !348)
+  !381 = !DILocation(line: 183, column: 24, scope: !348)
+  !382 = !DILocation(line: 184, column: 5, scope: !348)
+  !383 = !DILocation(line: 185, column: 1, scope: !348)
+  !384 = !DISubprogram(name: "memset", scope: !232, file: !232, line: 61, type: !385, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !385 = !DISubroutineType(types: !386)
+  !386 = !{!20, !20, !27, !101}
+  !387 = distinct !DISubprogram(name: "sha_stream", scope: !14, file: !14, line: 191, type: !388, scopeLine: 192, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !424)
+  !388 = !DISubroutineType(types: !389)
+  !389 = !{null, !176, !390}
+  !390 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !391, size: 64)
+  !391 = !DIDerivedType(tag: DW_TAG_typedef, name: "FILE", file: !52, line: 7, baseType: !392)
+  !392 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "_IO_FILE", file: !54, line: 49, size: 1728, elements: !393)
+  !393 = !{!394, !395, !396, !397, !398, !399, !400, !401, !402, !403, !404, !405, !406, !407, !409, !410, !411, !412, !413, !414, !415, !416, !417, !418, !419, !420, !421, !422, !423}
+  !394 = !DIDerivedType(tag: DW_TAG_member, name: "_flags", scope: !392, file: !54, line: 51, baseType: !27, size: 32)
+  !395 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_ptr", scope: !392, file: !54, line: 54, baseType: !45, size: 64, offset: 64)
+  !396 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_end", scope: !392, file: !54, line: 55, baseType: !45, size: 64, offset: 128)
+  !397 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_read_base", scope: !392, file: !54, line: 56, baseType: !45, size: 64, offset: 192)
+  !398 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_base", scope: !392, file: !54, line: 57, baseType: !45, size: 64, offset: 256)
+  !399 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_ptr", scope: !392, file: !54, line: 58, baseType: !45, size: 64, offset: 320)
+  !400 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_write_end", scope: !392, file: !54, line: 59, baseType: !45, size: 64, offset: 384)
+  !401 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_buf_base", scope: !392, file: !54, line: 60, baseType: !45, size: 64, offset: 448)
+  !402 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_buf_end", scope: !392, file: !54, line: 61, baseType: !45, size: 64, offset: 512)
+  !403 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_save_base", scope: !392, file: !54, line: 64, baseType: !45, size: 64, offset: 576)
+  !404 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_backup_base", scope: !392, file: !54, line: 65, baseType: !45, size: 64, offset: 640)
+  !405 = !DIDerivedType(tag: DW_TAG_member, name: "_IO_save_end", scope: !392, file: !54, line: 66, baseType: !45, size: 64, offset: 704)
+  !406 = !DIDerivedType(tag: DW_TAG_member, name: "_markers", scope: !392, file: !54, line: 68, baseType: !69, size: 64, offset: 768)
+  !407 = !DIDerivedType(tag: DW_TAG_member, name: "_chain", scope: !392, file: !54, line: 70, baseType: !408, size: 64, offset: 832)
+  !408 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !392, size: 64)
+  !409 = !DIDerivedType(tag: DW_TAG_member, name: "_fileno", scope: !392, file: !54, line: 72, baseType: !27, size: 32, offset: 896)
+  !410 = !DIDerivedType(tag: DW_TAG_member, name: "_flags2", scope: !392, file: !54, line: 73, baseType: !27, size: 32, offset: 928)
+  !411 = !DIDerivedType(tag: DW_TAG_member, name: "_old_offset", scope: !392, file: !54, line: 74, baseType: !76, size: 64, offset: 960)
+  !412 = !DIDerivedType(tag: DW_TAG_member, name: "_cur_column", scope: !392, file: !54, line: 77, baseType: !80, size: 16, offset: 1024)
+  !413 = !DIDerivedType(tag: DW_TAG_member, name: "_vtable_offset", scope: !392, file: !54, line: 78, baseType: !82, size: 8, offset: 1040)
+  !414 = !DIDerivedType(tag: DW_TAG_member, name: "_shortbuf", scope: !392, file: !54, line: 79, baseType: !84, size: 8, offset: 1048)
+  !415 = !DIDerivedType(tag: DW_TAG_member, name: "_lock", scope: !392, file: !54, line: 81, baseType: !88, size: 64, offset: 1088)
+  !416 = !DIDerivedType(tag: DW_TAG_member, name: "_offset", scope: !392, file: !54, line: 89, baseType: !91, size: 64, offset: 1152)
+  !417 = !DIDerivedType(tag: DW_TAG_member, name: "_codecvt", scope: !392, file: !54, line: 91, baseType: !93, size: 64, offset: 1216)
+  !418 = !DIDerivedType(tag: DW_TAG_member, name: "_wide_data", scope: !392, file: !54, line: 92, baseType: !96, size: 64, offset: 1280)
+  !419 = !DIDerivedType(tag: DW_TAG_member, name: "_freeres_list", scope: !392, file: !54, line: 93, baseType: !408, size: 64, offset: 1344)
+  !420 = !DIDerivedType(tag: DW_TAG_member, name: "_freeres_buf", scope: !392, file: !54, line: 94, baseType: !20, size: 64, offset: 1408)
+  !421 = !DIDerivedType(tag: DW_TAG_member, name: "__pad5", scope: !392, file: !54, line: 95, baseType: !101, size: 64, offset: 1472)
+  !422 = !DIDerivedType(tag: DW_TAG_member, name: "_mode", scope: !392, file: !54, line: 96, baseType: !27, size: 32, offset: 1536)
+  !423 = !DIDerivedType(tag: DW_TAG_member, name: "_unused2", scope: !392, file: !54, line: 98, baseType: !105, size: 160, offset: 1568)
+  !424 = !{!425, !426, !427, !428}
+  !425 = !DILocalVariable(name: "sha_info", arg: 1, scope: !387, file: !14, line: 191, type: !176)
+  !426 = !DILocalVariable(name: "fin", arg: 2, scope: !387, file: !14, line: 191, type: !390)
+  !427 = !DILocalVariable(name: "i", scope: !387, file: !14, line: 193, type: !27)
+  !428 = !DILocalVariable(name: "data", scope: !387, file: !14, line: 194, type: !429)
+  !429 = !DICompositeType(tag: DW_TAG_array_type, baseType: !29, size: 65536, elements: !430)
+  !430 = !{!431}
+  !431 = !DISubrange(count: 8192)
+  !432 = distinct !DIAssignID()
+  !433 = !DILocation(line: 0, scope: !387)
+  !434 = !DILocation(line: 194, column: 5, scope: !387)
+  !435 = !DILocation(line: 196, column: 5, scope: !387)
+  !436 = !DILocation(line: 197, column: 17, scope: !387)
+  !437 = !DILocation(line: 197, column: 50, scope: !387)
+  !438 = !DILocation(line: 197, column: 5, scope: !387)
+  !439 = !DILocation(line: 198, column: 2, scope: !440)
+  !440 = distinct !DILexicalBlock(scope: !387, file: !14, line: 197, column: 55)
+  !441 = distinct !{!441, !438, !442, !156, !157}
+  !442 = !DILocation(line: 199, column: 5, scope: !387)
+  !443 = !DILocation(line: 200, column: 5, scope: !387)
+  !444 = !DILocation(line: 201, column: 1, scope: !387)
+  !445 = !DISubprogram(name: "fread", scope: !161, file: !161, line: 646, type: !446, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)
+  !446 = !DISubroutineType(types: !447)
+  !447 = !{!101, !235, !101, !101, !448}
+  !448 = !DIDerivedType(tag: DW_TAG_restrict_type, baseType: !390)
+  !449 = distinct !DISubprogram(name: "sha_print", scope: !14, file: !14, line: 205, type: !174, scopeLine: 206, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !22, retainedNodes: !450)
+  !450 = !{!451}
+  !451 = !DILocalVariable(name: "sha_info", arg: 1, scope: !449, file: !14, line: 205, type: !176)
+  !452 = !DILocation(line: 0, scope: !449)
+  !453 = !DILocation(line: 208, column: 2, scope: !449)
+  !454 = !DILocation(line: 208, column: 23, scope: !449)
+  !455 = !DILocation(line: 208, column: 44, scope: !449)
+  !456 = !DILocation(line: 209, column: 2, scope: !449)
+  !457 = !DILocation(line: 209, column: 23, scope: !449)
+  !458 = !DILocation(line: 207, column: 5, scope: !449)
+  !459 = !DILocation(line: 210, column: 1, scope: !449)
+
+...
+---
+name:            main
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$w0', virtual-reg: '' }
+  - { reg: '$x1', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       256
+  offsetAdjustment: 0
+  maxAlignment:    16
+  adjustsStack:    true
+  hasCalls:        true
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  184
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: default, offset: -248, size: 184, alignment: 8, 
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true, 
+      local-offset: -184, debug-info-variable: '!108', debug-info-expression: '!DIExpression()', 
+      debug-info-location: '!123' }
+  - { id: 1, name: '', type: spill-slot, offset: -8, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x19', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 2, name: '', type: spill-slot, offset: -16, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x20', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 3, name: '', type: spill-slot, offset: -24, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x21', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 4, name: '', type: spill-slot, offset: -32, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x22', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 5, name: '', type: spill-slot, offset: -48, size: 8, alignment: 16, 
+      stack-id: default, callee-saved-register: '$x23', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 6, name: '', type: spill-slot, offset: -56, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$lr', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 7, name: '', type: spill-slot, offset: -64, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$fp', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.2):
+    successors: %bb.1(0x40000000), %bb.3(0x40000000)
+    liveins: $w0, $x1, $lr, $x23, $x21, $x22, $x19, $x20
+  
+    DBG_VALUE $w0, $noreg, !47, !DIExpression(), debug-location !123
+    DBG_VALUE $x1, $noreg, !48, !DIExpression(), debug-location !123
+    $sp = frame-setup SUBXri $sp, 256, 0
+    frame-setup CFI_INSTRUCTION def_cfa_offset 256
+    frame-setup STPXi $fp, killed $lr, $sp, 24 :: (store (s64) into %stack.7), (store (s64) into %stack.6)
+    frame-setup STRXui killed $x23, $sp, 26 :: (store (s64) into %stack.5)
+    frame-setup STPXi killed $x22, killed $x21, $sp, 28 :: (store (s64) into %stack.4), (store (s64) into %stack.3)
+    frame-setup STPXi killed $x20, killed $x19, $sp, 30 :: (store (s64) into %stack.2), (store (s64) into %stack.1)
+    $fp = frame-setup ADDXri $sp, 192, 0
+    frame-setup CFI_INSTRUCTION def_cfa $w29, 64
+    frame-setup CFI_INSTRUCTION offset $w19, -8, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w20, -16, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w21, -24, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w22, -32, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w23, -48, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w30, -56, debug-location !127
+    frame-setup CFI_INSTRUCTION offset $w29, -64, debug-location !127
+    CFI_INSTRUCTION remember_state 
+    dead $wzr = SUBSWri renamable $w0, 2, 0, implicit-def $nzcv, debug-location !127
+    Bcc 10, %bb.3, implicit $nzcv, debug-location !127
+  
+  bb.1 (%ir-block.7):
+    successors: %bb.2(0x80000000)
+  
+    DBG_VALUE $x1, $noreg, !48, !DIExpression(), debug-location !123
+    DBG_VALUE $w0, $noreg, !47, !DIExpression(), debug-location !123
+    $x8 = ADRP target-flags(aarch64-page, aarch64-got) @stdin, debug-location !131
+    $x0 = ADDXri $sp, 8, 0, debug-location !137
+    DBG_VALUE $w0, $noreg, !47, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !123
+    renamable $x8 = LDRXui killed $x8, target-flags(aarch64-pageoff, aarch64-got, aarch64-nc) @stdin, debug-location !131
+    renamable $x1 = LDRXui killed renamable $x8, 0, debug-location !131 :: (dereferenceable load (s64) from @stdin, !tbaa !133)
+    DBG_VALUE $x1, $noreg, !48, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !123
+    DBG_VALUE $x1, $noreg, !49, !DIExpression(), debug-location !123
+    BL @sha_stream, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit-def $sp, debug-location !137
+    $x0 = ADDXri $sp, 8, 0, debug-location !138
+    BL @sha_print, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !138
+  
+  bb.2 (%ir-block.22):
+    $w0 = ORRWrs $wzr, $wzr, 0, debug-location !159
+    frame-destroy CFI_INSTRUCTION def_cfa $wsp, 256, debug-location !159
+    $x20, $x19 = frame-destroy LDPXi $sp, 30, debug-location !159 :: (load (s64) from %stack.2), (load (s64) from %stack.1)
+    $x23 = frame-destroy LDRXui $sp, 26, debug-location !159 :: (load (s64) from %stack.5)
+    $x22, $x21 = frame-destroy LDPXi $sp, 28, debug-location !159 :: (load (s64) from %stack.4), (load (s64) from %stack.3)
+    $fp, $lr = frame-destroy LDPXi $sp, 24, debug-location !159 :: (load (s64) from %stack.7), (load (s64) from %stack.6)
+    $sp = frame-destroy ADDXri $sp, 256, 0, debug-location !159
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 0, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w19, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w20, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w21, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w22, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w23, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w30, debug-location !159
+    frame-destroy CFI_INSTRUCTION restore $w29, debug-location !159
+    RET undef $lr, implicit killed $w0, debug-location !159
+  
+  bb.3 (%ir-block.5):
+    successors: %bb.6(0x80000000)
+    liveins: $w0, $x1
+  
+    CFI_INSTRUCTION restore_state 
+    DBG_VALUE $x1, $noreg, !48, !DIExpression(), debug-location !123
+    DBG_VALUE $w0, $noreg, !47, !DIExpression(), debug-location !123
+    DBG_VALUE $w0, $noreg, !47, !DIExpression(), debug-location !123
+    renamable $w22 = nsw SUBWri killed renamable $w0, 1, 0, debug-location !128
+    DBG_VALUE $x1, $noreg, !48, !DIExpression(), debug-location !123
+    $x19 = ADRP target-flags(aarch64-page) @.str
+    renamable $x19 = ADDXri killed $x19, target-flags(aarch64-pageoff, aarch64-nc) @.str, 0
+    renamable $x23 = ADDXri killed renamable $x1, 8, 0, debug-location !130
+    $x20 = ADRP target-flags(aarch64-page) @.str.1
+    renamable $x20 = ADDXri killed $x20, target-flags(aarch64-pageoff, aarch64-nc) @.str.1, 0
+    B %bb.6
+  
+  bb.4 (%ir-block.17):
+    successors: %bb.5(0x80000000)
+    liveins: $w22, $x0, $x19, $x20, $x23
+  
+    DBG_VALUE $x0, $noreg, !49, !DIExpression(), debug-location !123
+    DBG_VALUE $x23, $noreg, !48, !DIExpression(), debug-location !123
+    $x21 = ORRXrs $xzr, killed $x0, 0, debug-location !DILocation(line: 0, scope: !141)
+    DBG_VALUE $x21, $noreg, !49, !DIExpression(), debug-location !123
+    DBG_VALUE $x21, $noreg, !49, !DIExpression(), debug-location !123
+    $x0 = ADDXri $sp, 8, 0, debug-location !150
+    $x1 = ORRXrs $xzr, $x21, 0, debug-location !150
+    BL @sha_stream, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit-def $sp, debug-location !150
+    $x0 = ADDXri $sp, 8, 0, debug-location !152
+    BL @sha_print, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !152
+    $x0 = ORRXrs $xzr, killed $x21, 0, debug-location !153
+    BL @fclose, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, implicit-def dead $w0, debug-location !153
+  
+  bb.5 (%ir-block.19):
+    successors: %bb.2(0x04000000), %bb.6(0x7c000000)
+    liveins: $w22, $x19, $x20, $x23
+  
+    DBG_VALUE $x23, $noreg, !48, !DIExpression(), debug-location !123
+    DBG_VALUE $w22, $noreg, !47, !DIExpression(), debug-location !123
+    DBG_VALUE $x23, $noreg, !48, !DIExpression(), debug-location !123
+    renamable $w22 = SUBSWri killed renamable $w22, 1, 0, implicit-def $nzcv, debug-location !128
+    DBG_VALUE $w22, $noreg, !47, !DIExpression(), debug-location !123
+    renamable $x23 = ADDXri killed renamable $x23, 8, 0, debug-location !130
+    Bcc 0, %bb.2, implicit $nzcv, debug-location !130
+  
+  bb.6 (%ir-block.9):
+    successors: %bb.7(0x30000000), %bb.4(0x50000000)
+    liveins: $w22, $x19, $x20, $x23
+  
+    DBG_VALUE $x23, $noreg, !48, !DIExpression(), debug-location !123
+    renamable $x0 = LDRXui renamable $x23, 0, debug-location !140 :: (load (s64) from %ir.lsr.iv, !tbaa !133)
+    $x1 = ORRXrs $xzr, $x19, 0, debug-location !142
+    BL @fopen, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit-def $sp, implicit-def $x0, debug-location !142
+    DBG_VALUE $x0, $noreg, !49, !DIExpression(), debug-location !123
+    CBNZX $x0, %bb.4, debug-location !145
+  
+  bb.7 (%ir-block.14):
+    successors: %bb.5(0x80000000)
+    liveins: $w22, $x19, $x20, $x23
+  
+    DBG_VALUE $x0, $noreg, !49, !DIExpression(), debug-location !123
+    DBG_VALUE $x23, $noreg, !48, !DIExpression(), debug-location !123
+    renamable $x1 = LDRXui renamable $x23, 0, debug-location !146 :: (load (s64) from %ir.lsr.iv, !tbaa !133)
+    $x0 = ORRXrs $xzr, $x20, 0, debug-location !148
+    BL @printf, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit-def $sp, implicit-def dead $w0, debug-location !148
+    B %bb.5, debug-location !149
+
+...
+---
+name:            sha_init
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    1
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:
+  - id:              0
+    value:           '<2 x i64> <i64 1732584193, i64 4023233417>'
+    alignment:       16
+    isTargetSpecific: false
+  - id:              1
+    value:           '<2 x i64> <i64 2562383102, i64 271733878>'
+    alignment:       16
+    isTargetSpecific: false
+  - id:              2
+    value:           '<2 x i64> <i64 3285377520, i64 0>'
+    alignment:       16
+    isTargetSpecific: false
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.1):
+    liveins: $x0
+  
+    DBG_VALUE $x0, $noreg, !185, !DIExpression(), debug-location !186
+    renamable $x8 = ADRP target-flags(aarch64-page) %const.0
+    renamable $x9 = ADRP target-flags(aarch64-page) %const.1
+    STRXui $xzr, renamable $x0, 6, debug-location !195 :: (store (s64) into %ir.4, !tbaa !196)
+    renamable $q0 = LDRQui killed renamable $x8, target-flags(aarch64-pageoff, aarch64-nc) %const.0, debug-location !187 :: (load (s128) from constant-pool)
+    renamable $x8 = ADRP target-flags(aarch64-page) %const.2
+    renamable $q1 = LDRQui killed renamable $x9, target-flags(aarch64-pageoff, aarch64-nc) %const.1, debug-location !191 :: (load (s128) from constant-pool)
+    renamable $q2 = LDRQui killed renamable $x8, target-flags(aarch64-pageoff, aarch64-nc) %const.2, debug-location !193 :: (load (s128) from constant-pool)
+    STPQi killed renamable $q0, killed renamable $q1, renamable $x0, 0, debug-location !187 :: (store (s128) into %ir.0, align 8, !tbaa !188), (store (s128) into %ir.2, align 8, !tbaa !188)
+    STRQui killed renamable $q2, killed renamable $x0, 2, debug-location !193 :: (store (s128) into %ir.3, align 8, !tbaa !188)
+    RET undef $lr, debug-location !198
+
+...
+---
+name:            sha_update
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+  - { reg: '$x1', virtual-reg: '' }
+  - { reg: '$w2', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       48
+  offsetAdjustment: 0
+  maxAlignment:    16
+  adjustsStack:    true
+  hasCalls:        true
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     true
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: spill-slot, offset: -8, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x19', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 1, name: '', type: spill-slot, offset: -16, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x20', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 2, name: '', type: spill-slot, offset: -32, size: 8, alignment: 16, 
+      stack-id: default, callee-saved-register: '$x21', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 3, name: '', type: spill-slot, offset: -40, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$lr', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 4, name: '', type: spill-slot, offset: -48, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$fp', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.3):
+    successors: %bb.1(0x40000000), %bb.3(0x40000000)
+    liveins: $w2, $x0, $x1, $lr, $x21, $x19, $x20
+  
+    DBG_VALUE $x0, $noreg, !203, !DIExpression(), debug-location !206
+    DBG_VALUE $x1, $noreg, !204, !DIExpression(), debug-location !206
+    DBG_VALUE $w2, $noreg, !205, !DIExpression(), debug-location !206
+    early-clobber $sp = frame-setup STPXpre $fp, killed $lr, $sp, -6 :: (store (s64) into %stack.4), (store (s64) into %stack.3)
+    frame-setup CFI_INSTRUCTION def_cfa_offset 48
+    frame-setup STRXui killed $x21, $sp, 2 :: (store (s64) into %stack.2)
+    frame-setup STPXi killed $x20, killed $x19, $sp, 4 :: (store (s64) into %stack.1), (store (s64) into %stack.0)
+    $fp = frame-setup ADDXri $sp, 0, 0
+    frame-setup CFI_INSTRUCTION def_cfa $w29, 48
+    frame-setup CFI_INSTRUCTION offset $w19, -8
+    frame-setup CFI_INSTRUCTION offset $w20, -16
+    frame-setup CFI_INSTRUCTION offset $w21, -32
+    frame-setup CFI_INSTRUCTION offset $w30, -40
+    frame-setup CFI_INSTRUCTION offset $w29, -48
+    renamable $w2 = KILL killed $w2, implicit-def $x2
+    renamable $x21 = SBFMXri renamable $x2, 0, 31, debug-location !210
+    renamable $x9, renamable $x10 = LDPXi $x0, 5, debug-location !207 :: (load (s64) from %ir.4, !tbaa !209), (load (s64) from %ir.9, !tbaa !196)
+    renamable $x8 = nsw SBFMXri renamable $x2, 61, 31, debug-location !211
+    $x19 = ORRXrs $xzr, killed $x1, 0
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    $x20 = ORRXrs $xzr, $x0, 0
+    DBG_VALUE $x20, $noreg, !203, !DIExpression(), debug-location !206
+    renamable $x11 = UBFMXri renamable $x21, 29, 63, debug-location !215
+    $xzr = ADDSXrs renamable $x9, renamable $x8, 0, implicit-def $nzcv, debug-location !212
+    $x9 = ADDXrs killed renamable $x9, killed renamable $x8, 0, debug-location !214
+    renamable $x10 = ADCXr killed renamable $x11, killed renamable $x10, implicit killed $nzcv, debug-location !217
+    renamable $w8 = SUBSWri killed renamable $w2, 64, 0, implicit-def $nzcv, implicit $x2, implicit-def $x8, debug-location !219
+    STPXi killed renamable $x9, killed renamable $x10, killed $x0, 5, debug-location !214 :: (store (s64) into %ir.4, !tbaa !209), (store (s64) into %ir.15, !tbaa !196)
+    Bcc 11, %bb.3, implicit $nzcv, debug-location !219
+  
+  bb.1 (%ir-block.18):
+    successors: %bb.2(0x80000000)
+    liveins: $x8, $x19, $x20
+  
+    DBG_VALUE $x20, $noreg, !203, !DIExpression(), debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    DBG_VALUE $w2, $noreg, !205, !DIExpression(), debug-location !206
+    renamable $x21 = nuw nsw ADDXri killed renamable $x8, 64, 0, debug-location !219
+  
+  bb.2 (%ir-block.23):
+    successors: %bb.2(0x7c000000), %bb.3(0x04000000)
+    liveins: $x19, $x20, $x21
+  
+    DBG_VALUE $x20, $noreg, !203, !DIExpression(), debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    DBG_VALUE_LIST !205, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 64, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 0, DW_OP_plus, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_plus, DW_OP_minus, DW_OP_consts, 18446744073709551552, DW_OP_div, DW_OP_consts, 18446744073709551552, DW_OP_mul, DW_OP_LLVM_arg, 0, DW_OP_plus, DW_OP_stack_value), $noreg, debug-location !206
+    $x0 = nuw ADDXri renamable $x20, 56, 0, debug-location !220
+    $x1 = ORRXrs $xzr, $x19, 0, debug-location !220
+    dead $w2 = MOVZWi 64, 0, implicit-def $x2, debug-location !220
+    BL @memcpy, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $x2, implicit-def $sp, implicit-def dead $x0, debug-location !220
+    $x0 = nuw ADDXri renamable $x20, 56, 0, debug-location !222
+    BL @byte_reverse, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !222
+    $x0 = ORRXrs $xzr, $x20, 0, debug-location !223
+    BL @sha_transform, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !223
+    renamable $x21 = nsw SUBXri killed renamable $x21, 64, 0, debug-location !218
+    renamable $x19 = nuw ADDXri killed renamable $x19, 64, 0, debug-location !224
+    DBG_VALUE_LIST !205, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 64, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 0, DW_OP_plus, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_plus, DW_OP_minus, DW_OP_consts, 18446744073709551552, DW_OP_div, DW_OP_consts, 18446744073709551552, DW_OP_mul, DW_OP_consts, 18446744073709551552, DW_OP_LLVM_arg, 0, DW_OP_plus, DW_OP_plus, DW_OP_stack_value), $noreg, debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    renamable $w8 = ADDWri renamable $w21, 64, 0, debug-location !218
+    dead $wzr = SUBSWri killed renamable $w8, 127, 0, implicit-def $nzcv, debug-location !219
+    Bcc 8, %bb.2, implicit killed $nzcv, debug-location !219
+  
+  bb.3 (%ir-block.29):
+    liveins: $x19, $x20, $x21
+  
+    DBG_VALUE $x20, $noreg, !203, !DIExpression(), debug-location !206
+    DBG_VALUE $x19, $noreg, !204, !DIExpression(), debug-location !206
+    $x0 = nuw ADDXri killed renamable $x20, 56, 0, debug-location !228
+    $x1 = ORRXrs $xzr, killed $x19, 0, debug-location !229
+    $x2 = ORRXrs $xzr, killed $x21, 0, debug-location !229
+    frame-destroy CFI_INSTRUCTION def_cfa $wsp, 48, debug-location !229
+    $x20, $x19 = frame-destroy LDPXi $sp, 4, debug-location !229 :: (load (s64) from %stack.1), (load (s64) from %stack.0)
+    DBG_VALUE $x0, $noreg, !203, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !206
+    $x21 = frame-destroy LDRXui $sp, 2, debug-location !229 :: (load (s64) from %stack.2)
+    early-clobber $sp, $fp, $lr = frame-destroy LDPXpost $sp, 6, debug-location !229 :: (load (s64) from %stack.4), (load (s64) from %stack.3)
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 0, debug-location !229
+    frame-destroy CFI_INSTRUCTION restore $w19, debug-location !229
+    frame-destroy CFI_INSTRUCTION restore $w20, debug-location !229
+    frame-destroy CFI_INSTRUCTION restore $w21, debug-location !229
+    frame-destroy CFI_INSTRUCTION restore $w30, debug-location !229
+    frame-destroy CFI_INSTRUCTION restore $w29, debug-location !229
+    TCRETURNdi @memcpy, 0, csr_aarch64_aapcs, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $x2, debug-location !229
+
+...
+---
+name:            byte_reverse
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    1
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.1):
+    successors: %bb.1(0x80000000)
+    liveins: $x0
+  
+    DBG_VALUE $x0, $noreg, !244, !DIExpression(), debug-location !252
+    DBG_VALUE 8, $noreg, !245, !DIExpression(), debug-location !252
+    DBG_VALUE $x0, $noreg, !251, !DIExpression(), debug-location !252
+    DBG_VALUE 0, $noreg, !246, !DIExpression(), debug-location !252
+    $x8 = ORRXrs $xzr, $xzr, 0
+  
+  bb.1 (%ir-block.2):
+    successors: %bb.2(0x04000000), %bb.1(0x7c000000)
+    liveins: $x0, $x8
+  
+    DBG_VALUE 8, $noreg, !245, !DIExpression(), debug-location !252
+    DBG_VALUE $x0, $noreg, !244, !DIExpression(), debug-location !252
+    DBG_VALUE_LIST !251, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 8, DW_OP_mul, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), $x8, $x0, debug-location !252
+    DBG_VALUE $x8, $noreg, !246, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), debug-location !252
+    DBG_VALUE $noreg, $noreg, !247, !DIExpression(DW_OP_LLVM_fragment, 0, 8), debug-location !252
+    DBG_VALUE $noreg, $noreg, !247, !DIExpression(DW_OP_LLVM_fragment, 8, 8), debug-location !252
+    DBG_VALUE $noreg, $noreg, !247, !DIExpression(DW_OP_LLVM_fragment, 16, 8), debug-location !252
+    renamable $s0 = LDRSroX renamable $x0, renamable $x8, 0, 0, implicit-def $d0, debug-location !255 :: (load (s32))
+    renamable $q0 = USHLLv8i8_shift killed renamable $d0, 0, debug-location !255
+    DBG_VALUE $noreg, $noreg, !247, !DIExpression(DW_OP_LLVM_fragment, 24, 8), debug-location !252
+    renamable $d0 = REV64v4i16 killed renamable $d0, implicit $q0, debug-location !259
+    renamable $d0 = UZP1v8i8 killed renamable $d0, undef renamable $d0, implicit-def $q0, debug-location !259
+    STRSroX killed renamable $s0, renamable $x0, renamable $x8, 0, 0, implicit $q0, debug-location !259 :: (store (s32) into %ir.scevgep, align 1, !tbaa !258)
+    DBG_VALUE $x8, $noreg, !246, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), debug-location !252
+    DBG_VALUE_LIST !251, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 8, DW_OP_mul, DW_OP_consts, 8, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_plus, DW_OP_stack_value), $x8, $x0, debug-location !252
+    renamable $x8 = nuw nsw ADDXri killed renamable $x8, 8, 0, debug-location !260
+    dead $wzr = SUBSWri renamable $w8, 64, 0, implicit-def $nzcv, debug-location !253
+    Bcc 1, %bb.1, implicit killed $nzcv, debug-location !253
+  
+  bb.2 (%ir-block.6):
+    DBG_VALUE 8, $noreg, !245, !DIExpression(), debug-location !252
+    DBG_VALUE $x0, $noreg, !244, !DIExpression(), debug-location !252
+    RET undef $lr, debug-location !263
+
+...
+---
+name:            sha_transform
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       656
+  offsetAdjustment: 0
+  maxAlignment:    16
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  640
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: default, offset: -656, size: 640, alignment: 8, 
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true, 
+      local-offset: -640, debug-info-variable: '!274', debug-info-expression: '!DIExpression()', 
+      debug-info-location: '!279' }
+  - { id: 1, name: '', type: spill-slot, offset: -16, size: 8, alignment: 16, 
+      stack-id: default, callee-saved-register: '$fp', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.1):
+    successors: %bb.1(0x80000000)
+    liveins: $x0, $fp
+  
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    early-clobber $sp = frame-setup STRXpre killed $fp, $sp, -16 :: (store (s64) into %stack.1)
+    frame-setup CFI_INSTRUCTION def_cfa_offset 16
+    frame-setup CFI_INSTRUCTION offset $w29, -16
+    $sp = frame-setup SUBXri $sp, 640, 0
+    frame-setup CFI_INSTRUCTION def_cfa_offset 656
+    DBG_VALUE 0, $noreg, !267, !DIExpression(), debug-location !279
+    $x8 = ORRXrs $xzr, $xzr, 0
+    $x9 = ADDXri $sp, 0, 0
+  
+  bb.1 (%ir-block.3):
+    successors: %bb.2(0x04000000), %bb.1(0x7c000000)
+    liveins: $x0, $x8, $x9
+  
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    DBG_VALUE $x8, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), debug-location !279
+    $x10 = ADDXrs renamable $x0, renamable $x8, 0, debug-location !283
+    renamable $x10 = LDRXui killed renamable $x10, 7, debug-location !283 :: (load (s64) from %ir.scevgep26, !tbaa !188)
+    STRXroX killed renamable $x10, renamable $x9, renamable $x8, 0, 0, debug-location !286 :: (store (s64) into %ir.scevgep24, !tbaa !188)
+    DBG_VALUE $x8, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    renamable $x8 = nuw nsw ADDXri killed renamable $x8, 8, 0, debug-location !287
+    dead $xzr = SUBSXri renamable $x8, 128, 0, implicit-def $nzcv, debug-location !281
+    Bcc 1, %bb.1, implicit killed $nzcv, debug-location !281
+  
+  bb.2..preheader3:
+    successors: %bb.3(0x80000000)
+    liveins: $x0
+  
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x8 = ORRXrs $xzr, $xzr, 0
+    $x9 = ADDXri $sp, 0, 0
+  
+  bb.3 (%ir-block.6):
+    successors: %bb.4(0x04000000), %bb.3(0x7c000000)
+    liveins: $x0, $x8, $x9
+  
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    DBG_VALUE $x8, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 16, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x10 = ADDXrs renamable $x9, renamable $x8, 0, debug-location !292
+    renamable $x8 = nuw nsw ADDXri killed renamable $x8, 8, 0, debug-location !302
+    renamable $x11 = LDRXui renamable $x10, 13, debug-location !292 :: (load (s64) from %ir.scevgep17, !tbaa !188)
+    renamable $x12 = LDRXui renamable $x10, 8, debug-location !295 :: (load (s64) from %ir.scevgep18, !tbaa !188)
+    renamable $x13 = LDRXui renamable $x10, 2, debug-location !297 :: (load (s64) from %ir.scevgep20, !tbaa !188)
+    renamable $x14 = LDRXui renamable $x10, 0, debug-location !299 :: (load (s64) from %ir.scevgep15, !tbaa !188)
+    dead $xzr = SUBSXri renamable $x8, 512, 0, implicit-def $nzcv, debug-location !290
+    $x11 = EORXrs killed renamable $x12, killed renamable $x11, 0, debug-location !296
+    $x12 = EORXrs killed renamable $x13, killed renamable $x14, 0, debug-location !298
+    $x11 = EORXrs killed renamable $x11, killed renamable $x12, 0, debug-location !300
+    STRXui killed renamable $x11, killed renamable $x10, 16, debug-location !301 :: (store (s64) into %ir.scevgep21, !tbaa !188)
+    DBG_VALUE $x8, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 17, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    Bcc 1, %bb.3, implicit killed $nzcv, debug-location !290
+  
+  bb.4 (%ir-block.15):
+    successors: %bb.5(0x80000000)
+    liveins: $x0
+  
+    DBG_VALUE $x8, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 17, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    renamable $x10, renamable $x9 = LDPXi renamable $x0, 2, debug-location !307 :: (load (s64) from %ir.19, !tbaa !188), (load (s64) from %ir.21, !tbaa !188)
+    DBG_VALUE $x10, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x9, $noreg, !272, !DIExpression(), debug-location !279
+    renamable $w2 = MOVZWi 31129, 0
+    renamable $x12, renamable $x11 = LDPXi renamable $x0, 0, debug-location !305 :: (load (s64) from %ir.0, !tbaa !188), (load (s64) from %ir.17, !tbaa !188)
+    DBG_VALUE $x12, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x11, $noreg, !270, !DIExpression(), debug-location !279
+    $x14 = ORRXrs $xzr, $xzr, 0
+    renamable $x8 = LDRXui renamable $x0, 4, debug-location !309 :: (load (s64) from %ir.23, !tbaa !188)
+    DBG_VALUE $x8, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE 0, $noreg, !267, !DIExpression(), debug-location !279
+    $x17 = ADDXri $sp, 0, 0
+    renamable $w2 = MOVKWi killed $w2, 23170, 16, implicit-def $x2
+    $x5 = ORRXrs $xzr, $x9, 0
+    $x13 = ORRXrs $xzr, $x10, 0
+    $x4 = ORRXrs $xzr, $x8, 0
+    $x3 = ORRXrs $xzr, $x11, 0
+    $x16 = ORRXrs $xzr, $x12, 0
+  
+  bb.5 (%ir-block.25):
+    successors: %bb.6(0x04000000), %bb.5(0x7c000000)
+    liveins: $x0, $x2, $x3, $x4, $x5, $x8, $x9, $x10, $x11, $x12, $x13, $x14, $x16, $x17
+  
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x1 = ORRXrs $xzr, killed $x13, 0
+    $x15 = ORRXrs $xzr, $x16, 0
+    $x18 = ORRXrs $xzr, $x5, 0
+    DBG_VALUE $x3, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x15, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x4, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x1, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_stack_value), debug-location !279
+    renamable $x13 = UBFMXri killed $x16, 59, 58, debug-location !312
+    $x16 = ANDXrs renamable $x1, renamable $x3, 0, debug-location !312
+    $x5 = BICXrs killed $x5, renamable $x3, 0, debug-location !312
+    $x16 = ORRXrs killed renamable $x5, killed renamable $x16, 0, debug-location !312
+    renamable $x5 = LDRXroX renamable $x17, renamable $x14, 0, 0, debug-location !312 :: (load (s64) from %ir.scevgep12, !tbaa !188)
+    renamable $x14 = nuw nsw ADDXri killed renamable $x14, 8, 0, debug-location !315
+    renamable $x13 = ORRXrs killed renamable $x13, renamable $x15, 91, debug-location !312
+    $x16 = ADDXrs killed renamable $x4, killed renamable $x16, 0, debug-location !312
+    renamable $x4 = UBFMXri renamable $x3, 34, 33, debug-location !312
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x5, 0, debug-location !312
+    dead $xzr = SUBSXri renamable $x14, 160, 0, implicit-def $nzcv, debug-location !310
+    $x5 = ORRXrs $xzr, $x1, 0
+    $x16 = ADDXrs killed renamable $x13, killed renamable $x16, 0, debug-location !312
+    renamable $x13 = ORRXrs killed renamable $x4, killed renamable $x3, 66, debug-location !312
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $noreg, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x4 = ORRXrs $xzr, $x18, 0
+    $x16 = ADDXrs killed renamable $x16, renamable $x2, 0, debug-location !312
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x1, $noreg, !272, !DIExpression(), debug-location !279
+    $x3 = ORRXrs $xzr, $x15, 0
+    Bcc 1, %bb.5, implicit killed $nzcv, debug-location !310
+  
+  bb.6..preheader2:
+    successors: %bb.7(0x80000000)
+    liveins: $x0, $x1, $x8, $x9, $x10, $x11, $x12, $x13, $x15, $x16, $x18
+  
+    DBG_VALUE $x1, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 1, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    renamable $w5 = MOVZWi 60321, 0
+    renamable $w3 = MOVZWi 160, 0, implicit-def $x3
+    $x4 = ADDXri $sp, 0, 0
+    renamable $w5 = MOVKWi killed $w5, 28377, 16, implicit-def $x5
+  
+  bb.7 (%ir-block.47):
+    successors: %bb.8(0x04000000), %bb.7(0x7c000000)
+    liveins: $x0, $x1, $x3, $x4, $x5, $x8, $x9, $x10, $x11, $x12, $x13, $x15, $x16, $x18
+  
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x2 = ORRXrs $xzr, killed $x13, 0
+    $x14 = ORRXrs $xzr, $x16, 0
+    $x17 = ORRXrs $xzr, killed $x1, 0
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x17, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x2, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 160, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 20, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    renamable $x13 = UBFMXri killed $x16, 59, 58, debug-location !320
+    $x16 = EORXrs renamable $x2, renamable $x15, 0, debug-location !320
+    renamable $x1 = LDRXroX renamable $x4, renamable $x3, 0, 0, debug-location !320 :: (load (s64) from %ir.scevgep9, !tbaa !188)
+    $x16 = EORXrs killed renamable $x16, renamable $x17, 0, debug-location !320
+    renamable $x3 = nuw nsw ADDXri killed renamable $x3, 8, 0, debug-location !323
+    renamable $x13 = ORRXrs killed renamable $x13, renamable $x14, 91, debug-location !320
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x18, 0, debug-location !320
+    renamable $x18 = UBFMXri renamable $x15, 34, 33, debug-location !320
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x1, 0, debug-location !320
+    dead $xzr = SUBSXri renamable $x3, 320, 0, implicit-def $nzcv, debug-location !318
+    $x1 = ORRXrs $xzr, $x2, 0
+    $x16 = ADDXrs killed renamable $x13, killed renamable $x16, 0, debug-location !320
+    renamable $x13 = ORRXrs killed renamable $x18, killed renamable $x15, 66, debug-location !320
+    DBG_VALUE $x14, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $noreg, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 160, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 21, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x18 = ORRXrs $xzr, $x17, 0
+    $x16 = ADDXrs killed renamable $x16, renamable $x5, 0, debug-location !320
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x17, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x2, $noreg, !272, !DIExpression(), debug-location !279
+    $x15 = ORRXrs $xzr, $x14, 0
+    Bcc 1, %bb.7, implicit killed $nzcv, debug-location !318
+  
+  bb.8..preheader1:
+    successors: %bb.9(0x80000000)
+    liveins: $x0, $x2, $x8, $x9, $x10, $x11, $x12, $x13, $x14, $x16, $x17, $x3
+  
+    DBG_VALUE $x2, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x17, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 160, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 21, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    DBG_VALUE $x14, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    renamable $w5 = MOVZWi 48348, 0
+    $x4 = ADDXri $sp, 0, 0
+    renamable $w5 = MOVKWi killed $w5, 36635, 16, implicit-def $x5
+  
+  bb.9 (%ir-block.67):
+    successors: %bb.10(0x04000000), %bb.9(0x7c000000)
+    liveins: $x0, $x2, $x3, $x4, $x5, $x8, $x9, $x10, $x11, $x12, $x13, $x14, $x16, $x17
+  
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x1 = ORRXrs $xzr, killed $x13, 0
+    $x15 = ORRXrs $xzr, $x16, 0
+    renamable $x13 = UBFMXri killed $x16, 59, 58, debug-location !328
+    $x16 = ORRXrs $x2, renamable $x1, 0, debug-location !328
+    $x18 = ORRXrs $xzr, $x2, 0
+    DBG_VALUE $x14, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x15, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x17, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x1, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 320, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 40, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x2 = ANDXrs killed $x2, renamable $x1, 0, debug-location !328
+    $x16 = ANDXrs killed renamable $x16, renamable $x14, 0, debug-location !328
+    renamable $x13 = ORRXrs killed renamable $x13, renamable $x15, 91, debug-location !328
+    $x16 = ORRXrs killed renamable $x16, killed renamable $x2, 0, debug-location !328
+    renamable $x2 = LDRXroX renamable $x4, renamable $x3, 0, 0, debug-location !328 :: (load (s64) from %ir.scevgep6, !tbaa !188)
+    renamable $x3 = nuw nsw ADDXri killed renamable $x3, 8, 0, debug-location !331
+    $x16 = ADDXrs killed renamable $x17, killed renamable $x16, 0, debug-location !328
+    renamable $x17 = UBFMXri renamable $x14, 34, 33, debug-location !328
+    dead $xzr = SUBSXri renamable $x3, 480, 0, implicit-def $nzcv, debug-location !326
+    $x2 = ADDXrs killed renamable $x2, renamable $x5, 0, debug-location !328
+    $x16 = ADDXrs killed renamable $x13, killed renamable $x16, 0, debug-location !328
+    renamable $x13 = ORRXrs killed renamable $x17, killed renamable $x14, 66, debug-location !328
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $noreg, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 320, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 41, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x2, 0, debug-location !328
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x1, $noreg, !272, !DIExpression(), debug-location !279
+    $x17 = ORRXrs $xzr, $x18, 0
+    $x2 = ORRXrs $xzr, $x1, 0
+    $x14 = ORRXrs $xzr, $x15, 0
+    Bcc 1, %bb.9, implicit killed $nzcv, debug-location !326
+  
+  bb.10..preheader:
+    successors: %bb.11(0x80000000)
+    liveins: $x0, $x1, $x8, $x9, $x10, $x11, $x12, $x13, $x15, $x16, $x18
+  
+    DBG_VALUE $x3, $noreg, !267, !DIExpression(DW_OP_consts, 320, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 41, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    DBG_VALUE $x1, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    renamable $w3 = MOVZWi 49622, 0
+    renamable $w14 = MOVZWi 480, 0, implicit-def $x14
+    $x17 = ADDXri $sp, 0, 0
+    renamable $w3 = MOVKWi killed $w3, 51810, 16, implicit-def $x3
+  
+  bb.11 (%ir-block.89):
+    successors: %bb.12(0x04000000), %bb.11(0x7c000000)
+    liveins: $x0, $x1, $x3, $x8, $x9, $x10, $x11, $x12, $x13, $x14, $x15, $x16, $x17, $x18
+  
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x4 = ORRXrs $xzr, killed $x13, 0
+    $x5 = ORRXrs $xzr, $x16, 0
+    $x2 = ORRXrs $xzr, killed $x1, 0
+    DBG_VALUE $x15, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x5, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x18, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x2, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x4, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 480, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 60, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    renamable $x13 = UBFMXri killed $x16, 59, 58, debug-location !336
+    $x16 = EORXrs renamable $x4, renamable $x15, 0, debug-location !336
+    renamable $x1 = LDRXroX renamable $x17, renamable $x14, 0, 0, debug-location !336 :: (load (s64) from %ir.scevgep, !tbaa !188)
+    $x16 = EORXrs killed renamable $x16, renamable $x2, 0, debug-location !336
+    renamable $x14 = nuw nsw ADDXri killed renamable $x14, 8, 0, debug-location !339
+    renamable $x13 = ORRXrs killed renamable $x13, renamable $x5, 91, debug-location !336
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x18, 0, debug-location !336
+    renamable $x18 = UBFMXri renamable $x15, 34, 33, debug-location !336
+    $x16 = ADDXrs killed renamable $x16, killed renamable $x1, 0, debug-location !336
+    dead $xzr = SUBSXri renamable $x14, 640, 0, implicit-def $nzcv, debug-location !334
+    $x1 = ORRXrs $xzr, $x4, 0
+    $x16 = ADDXrs killed renamable $x13, killed renamable $x16, 0, debug-location !336
+    renamable $x13 = ORRXrs killed renamable $x18, killed renamable $x15, 66, debug-location !336
+    DBG_VALUE $x5, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $noreg, $noreg, !269, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 480, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 61, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    $x18 = ORRXrs $xzr, $x2, 0
+    $x16 = ADDXrs killed renamable $x16, renamable $x3, 0, debug-location !336
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x2, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x4, $noreg, !272, !DIExpression(), debug-location !279
+    $x15 = ORRXrs $xzr, $x5, 0
+    Bcc 1, %bb.11, implicit killed $nzcv, debug-location !334
+  
+  bb.12 (%ir-block.109):
+    liveins: $x0, $x2, $x4, $x5, $x8, $x9, $x10, $x11, $x12, $x13, $x16
+  
+    DBG_VALUE $x4, $noreg, !272, !DIExpression(), debug-location !279
+    DBG_VALUE $x2, $noreg, !273, !DIExpression(), debug-location !279
+    DBG_VALUE $x14, $noreg, !267, !DIExpression(DW_OP_consts, 480, DW_OP_minus, DW_OP_consts, 8, DW_OP_div, DW_OP_consts, 61, DW_OP_plus, DW_OP_stack_value), debug-location !279
+    DBG_VALUE $x5, $noreg, !270, !DIExpression(), debug-location !279
+    DBG_VALUE $x16, $noreg, !268, !DIExpression(), debug-location !279
+    DBG_VALUE $x13, $noreg, !271, !DIExpression(), debug-location !279
+    DBG_VALUE $x0, $noreg, !266, !DIExpression(), debug-location !279
+    $x12 = ADDXrs killed renamable $x16, killed renamable $x12, 0, debug-location !342
+    $x11 = ADDXrs killed renamable $x5, killed renamable $x11, 0, debug-location !343
+    $x10 = ADDXrs killed renamable $x13, killed renamable $x10, 0, debug-location !344
+    $x9 = ADDXrs killed renamable $x4, killed renamable $x9, 0, debug-location !345
+    $x8 = ADDXrs killed renamable $x2, killed renamable $x8, 0, debug-location !346
+    STPXi killed renamable $x12, killed renamable $x11, renamable $x0, 0, debug-location !342 :: (store (s64) into %ir.0, !tbaa !188), (store (s64) into %ir.sunkaddr, !tbaa !188)
+    STPXi killed renamable $x10, killed renamable $x9, renamable $x0, 2, debug-location !344 :: (store (s64) into %ir.sunkaddr27, !tbaa !188), (store (s64) into %ir.sunkaddr28, !tbaa !188)
+    STRXui killed renamable $x8, killed renamable $x0, 4, debug-location !346 :: (store (s64) into %ir.sunkaddr29, !tbaa !188)
+    $sp = frame-destroy ADDXri $sp, 640, 0, debug-location !347
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 16, debug-location !347
+    early-clobber $sp, $fp = frame-destroy LDRXpost $sp, 16, debug-location !347 :: (load (s64) from %stack.1)
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 0, debug-location !347
+    frame-destroy CFI_INSTRUCTION restore $w29, debug-location !347
+    RET undef $lr, debug-location !347
+
+...
+---
+name:            sha_final
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       48
+  offsetAdjustment: 0
+  maxAlignment:    8
+  adjustsStack:    true
+  hasCalls:        true
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     true
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: spill-slot, offset: -8, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x19', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 1, name: '', type: spill-slot, offset: -16, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x20', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 2, name: '', type: spill-slot, offset: -24, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x21', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 3, name: '', type: spill-slot, offset: -32, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x22', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 4, name: '', type: spill-slot, offset: -40, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$lr', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 5, name: '', type: spill-slot, offset: -48, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$fp', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.1):
+    successors: %bb.1(0x40000000), %bb.2(0x40000000)
+    liveins: $x0, $lr, $x21, $x22, $x19, $x20
+  
+    DBG_VALUE $x0, $noreg, !350, !DIExpression(), debug-location !354
+    early-clobber $sp = frame-setup STPXpre $fp, killed $lr, $sp, -6 :: (store (s64) into %stack.5), (store (s64) into %stack.4)
+    frame-setup CFI_INSTRUCTION def_cfa_offset 48
+    frame-setup STPXi killed $x22, killed $x21, $sp, 2 :: (store (s64) into %stack.3), (store (s64) into %stack.2)
+    frame-setup STPXi killed $x20, killed $x19, $sp, 4 :: (store (s64) into %stack.1), (store (s64) into %stack.0)
+    $fp = frame-setup ADDXri $sp, 0, 0
+    frame-setup CFI_INSTRUCTION def_cfa $w29, 48
+    frame-setup CFI_INSTRUCTION offset $w19, -8
+    frame-setup CFI_INSTRUCTION offset $w20, -16
+    frame-setup CFI_INSTRUCTION offset $w21, -24
+    frame-setup CFI_INSTRUCTION offset $w22, -32
+    frame-setup CFI_INSTRUCTION offset $w30, -40
+    frame-setup CFI_INSTRUCTION offset $w29, -48
+    renamable $x21, renamable $x22 = LDPXi $x0, 5, debug-location !355 :: (load (s64) from %ir.2, !tbaa !209), (load (s64) from %ir.4, !tbaa !196)
+    DBG_VALUE $x21, $noreg, !352, !DIExpression(), debug-location !354
+    DBG_VALUE $x22, $noreg, !353, !DIExpression(), debug-location !354
+    renamable $x20 = nuw ADDXri $x0, 56, 0, debug-location !358
+    DBG_VALUE $x8, $noreg, !351, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned, DW_OP_plus_uconst, 1, DW_OP_stack_value), debug-location !354
+    $x19 = ORRXrs $xzr, killed $x0, 0
+    DBG_VALUE $x19, $noreg, !350, !DIExpression(), debug-location !354
+    DBG_VALUE $x19, $noreg, !350, !DIExpression(), debug-location !354
+    renamable $w9 = MOVZWi 128, 0
+    $w8 = ORRWrs $wzr, $w21, 0, implicit-def $x8, debug-location !357
+    renamable $x8 = UBFMXri killed renamable $x8, 3, 8, debug-location !357
+    DBG_VALUE $x8, $noreg, !351, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned), debug-location !354
+    $x0 = ADDXrs renamable $x20, renamable $x8, 0, debug-location !359
+    dead $wzr = SUBSWri renamable $w8, 56, 0, implicit-def $nzcv, debug-location !364
+    early-clobber renamable $x0 = STRBBpost killed renamable $w9, killed renamable $x0, 1, debug-location !360 :: (store (s8) into %ir.10, !tbaa !258)
+    Bcc 3, %bb.2, implicit killed $nzcv, debug-location !364
+  
+  bb.1 (%ir-block.15):
+    successors: %bb.3(0x80000000)
+    liveins: $x0, $x8, $x19, $x20, $x21, $x22
+  
+    DBG_VALUE $x8, $noreg, !351, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned), debug-location !354
+    DBG_VALUE $x19, $noreg, !350, !DIExpression(), debug-location !354
+    DBG_VALUE $x22, $noreg, !353, !DIExpression(), debug-location !354
+    DBG_VALUE $x21, $noreg, !352, !DIExpression(), debug-location !354
+    renamable $w2 = EORWri killed renamable $w8, 5, implicit $x8, implicit-def $x2, debug-location !365
+    $w1 = ORRWrs $wzr, $wzr, 0, debug-location !368
+    BL @memset, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $w1, implicit killed $x2, implicit-def $sp, implicit-def dead $x0, debug-location !368
+    $x0 = ORRXrs $xzr, $x20, 0, debug-location !369
+    BL @byte_reverse, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !369
+    $x0 = ORRXrs $xzr, $x19, 0, debug-location !370
+    BL @sha_transform, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !370
+    $x0 = ORRXrs $xzr, $x20, 0, debug-location !371
+    $w1 = ORRWrs $wzr, $wzr, 0, debug-location !371
+    dead $w2 = MOVZWi 56, 0, implicit-def $x2, debug-location !371
+    B %bb.3, debug-location !371
+  
+  bb.2 (%ir-block.20):
+    successors: %bb.3(0x80000000)
+    liveins: $x0, $x8, $x19, $x20, $x21, $x22
+  
+    DBG_VALUE $x8, $noreg, !351, !DIExpression(DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 32, DW_ATE_unsigned), debug-location !354
+    DBG_VALUE $x19, $noreg, !350, !DIExpression(), debug-location !354
+    DBG_VALUE $x22, $noreg, !353, !DIExpression(), debug-location !354
+    DBG_VALUE $x21, $noreg, !352, !DIExpression(), debug-location !354
+    renamable $w9 = MOVZWi 55, 0
+    $w1 = ORRWrs $wzr, $wzr, 0, debug-location !376
+    $w2 = SUBWrs killed renamable $w9, killed renamable $w8, 0, implicit $x8, implicit-def $x2, debug-location !373
+  
+  bb.3 (%ir-block.24):
+    liveins: $x19, $x20, $x21, $x22, $x0, $w1, $x2
+  
+    DBG_VALUE $x19, $noreg, !350, !DIExpression(), debug-location !354
+    DBG_VALUE $x22, $noreg, !353, !DIExpression(), debug-location !354
+    DBG_VALUE $x21, $noreg, !352, !DIExpression(), debug-location !354
+    BL @memset, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $w1, implicit killed $x2, implicit-def $sp, implicit-def dead $x0, debug-location !363
+    $x0 = ORRXrs $xzr, killed $x20, 0, debug-location !377
+    BL @byte_reverse, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !377
+    STPXi killed renamable $x22, killed renamable $x21, renamable $x19, 21, debug-location !379 :: (store (s64) into %ir.25, !tbaa !188), (store (s64) into %ir.26, !tbaa !188)
+    $x0 = ORRXrs $xzr, killed $x19, 0, debug-location !382
+    frame-destroy CFI_INSTRUCTION def_cfa $wsp, 48, debug-location !382
+    $x20, $x19 = frame-destroy LDPXi $sp, 4, debug-location !382 :: (load (s64) from %stack.1), (load (s64) from %stack.0)
+    DBG_VALUE $x0, $noreg, !350, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !354
+    $x22, $x21 = frame-destroy LDPXi $sp, 2, debug-location !382 :: (load (s64) from %stack.3), (load (s64) from %stack.2)
+    early-clobber $sp, $fp, $lr = frame-destroy LDPXpost $sp, 6, debug-location !382 :: (load (s64) from %stack.5), (load (s64) from %stack.4)
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 0, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w19, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w20, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w21, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w22, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w30, debug-location !382
+    frame-destroy CFI_INSTRUCTION restore $w29, debug-location !382
+    TCRETURNdi @sha_transform, 0, csr_aarch64_aapcs, implicit $sp, implicit killed $x0, debug-location !382
+
+...
+---
+name:            sha_stream
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+  - { reg: '$x1', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       8240
+  offsetAdjustment: 0
+  maxAlignment:    16
+  adjustsStack:    true
+  hasCalls:        true
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  8192
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: default, offset: -8240, size: 8192, alignment: 1, 
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true, 
+      local-offset: -8192, debug-info-variable: '!428', debug-info-expression: '!DIExpression()', 
+      debug-info-location: '!433' }
+  - { id: 1, name: '', type: spill-slot, offset: -8, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x19', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 2, name: '', type: spill-slot, offset: -16, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$x20', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 3, name: '', type: spill-slot, offset: -32, size: 8, alignment: 16, 
+      stack-id: default, callee-saved-register: '$x28', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 4, name: '', type: spill-slot, offset: -40, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$lr', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 5, name: '', type: spill-slot, offset: -48, size: 8, alignment: 8, 
+      stack-id: default, callee-saved-register: '$fp', callee-saved-restored: true, 
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.2):
+    successors: %bb.1(0x50000000), %bb.2(0x30000000)
+    liveins: $x0, $x1, $lr, $x28, $x19, $x20
+  
+    DBG_VALUE $x0, $noreg, !425, !DIExpression(), debug-location !433
+    DBG_VALUE $x1, $noreg, !426, !DIExpression(), debug-location !433
+    early-clobber $sp = frame-setup STPXpre $fp, killed $lr, $sp, -6 :: (store (s64) into %stack.5), (store (s64) into %stack.4)
+    frame-setup CFI_INSTRUCTION def_cfa_offset 48
+    frame-setup STRXui killed $x28, $sp, 2 :: (store (s64) into %stack.3)
+    frame-setup STPXi killed $x20, killed $x19, $sp, 4 :: (store (s64) into %stack.2), (store (s64) into %stack.1)
+    $fp = frame-setup ADDXri $sp, 0, 0
+    frame-setup CFI_INSTRUCTION def_cfa $w29, 48
+    frame-setup CFI_INSTRUCTION offset $w19, -8
+    frame-setup CFI_INSTRUCTION offset $w20, -16
+    frame-setup CFI_INSTRUCTION offset $w28, -32
+    frame-setup CFI_INSTRUCTION offset $w30, -40
+    frame-setup CFI_INSTRUCTION offset $w29, -48
+    $sp = frame-setup SUBXri $sp, 2, 12
+    $x20 = ORRXrs $xzr, killed $x1, 0
+    DBG_VALUE $x20, $noreg, !426, !DIExpression(), debug-location !433
+    DBG_VALUE $x20, $noreg, !426, !DIExpression(), debug-location !433
+    $x19 = ORRXrs $xzr, $x0, 0
+    DBG_VALUE $x19, $noreg, !425, !DIExpression(), debug-location !433
+    BL @sha_init, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !435
+    $x0 = ADDXri $sp, 0, 0, debug-location !436
+    dead $w1 = MOVZWi 1, 0, implicit-def $x1, debug-location !436
+    dead $w2 = MOVZWi 8192, 0, implicit-def $x2, debug-location !436
+    $x3 = ORRXrs $xzr, $x20, 0, debug-location !436
+    BL @fread, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $x2, implicit killed $x3, implicit-def $sp, implicit-def $x0, debug-location !436
+    $x2 = ORRXrs $xzr, killed $x0, 0, debug-location !436
+    dead $wzr = SUBSWri renamable $w2, 1, 0, implicit-def $nzcv, debug-location !438
+    Bcc 11, %bb.2, implicit killed $nzcv, debug-location !438
+  
+  bb.1 (%ir-block.7):
+    successors: %bb.1(0x7c000000), %bb.2(0x04000000)
+    liveins: $x2, $x19, $x20
+  
+    DBG_VALUE $x19, $noreg, !425, !DIExpression(), debug-location !433
+    DBG_VALUE $x20, $noreg, !426, !DIExpression(), debug-location !433
+    $x1 = ADDXri $sp, 0, 0, debug-location !439
+    $x0 = ORRXrs $xzr, $x19, 0, debug-location !439
+    $w2 = KILL killed renamable $w2, implicit $x2, debug-location !439
+    BL @sha_update, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $w2, implicit-def $sp, debug-location !439
+    $x0 = ADDXri $sp, 0, 0, debug-location !436
+    dead $w1 = MOVZWi 1, 0, implicit-def $x1, debug-location !436
+    dead $w2 = MOVZWi 8192, 0, implicit-def $x2, debug-location !436
+    $x3 = ORRXrs $xzr, $x20, 0, debug-location !436
+    BL @fread, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $x2, implicit killed $x3, implicit-def $sp, implicit-def $x0, debug-location !436
+    $x2 = ORRXrs $xzr, killed $x0, 0, debug-location !436
+    DBG_VALUE $w2, $noreg, !427, !DIExpression(), debug-location !433
+    dead $wzr = SUBSWri renamable $w2, 0, 0, implicit-def $nzcv, debug-location !438
+    Bcc 12, %bb.1, implicit killed $nzcv, debug-location !438
+  
+  bb.2 (%ir-block.12):
+    liveins: $x19
+  
+    DBG_VALUE $x19, $noreg, !425, !DIExpression(), debug-location !433
+    DBG_VALUE $x20, $noreg, !426, !DIExpression(), debug-location !433
+    $x0 = ORRXrs $xzr, killed $x19, 0, debug-location !443
+    BL @sha_final, csr_aarch64_aapcs, implicit-def dead $lr, implicit $sp, implicit killed $x0, implicit-def $sp, debug-location !443
+    $sp = frame-destroy ADDXri $sp, 2, 12, debug-location !444
+    frame-destroy CFI_INSTRUCTION def_cfa $wsp, 48, debug-location !444
+    $x20, $x19 = frame-destroy LDPXi $sp, 4, debug-location !444 :: (load (s64) from %stack.2), (load (s64) from %stack.1)
+    DBG_VALUE $x1, $noreg, !426, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !433
+    DBG_VALUE $x0, $noreg, !425, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !433
+    $x28 = frame-destroy LDRXui $sp, 2, debug-location !444 :: (load (s64) from %stack.3)
+    early-clobber $sp, $fp, $lr = frame-destroy LDPXpost $sp, 6, debug-location !444 :: (load (s64) from %stack.5), (load (s64) from %stack.4)
+    frame-destroy CFI_INSTRUCTION def_cfa_offset 0, debug-location !444
+    frame-destroy CFI_INSTRUCTION restore $w19, debug-location !444
+    frame-destroy CFI_INSTRUCTION restore $w20, debug-location !444
+    frame-destroy CFI_INSTRUCTION restore $w28, debug-location !444
+    frame-destroy CFI_INSTRUCTION restore $w30, debug-location !444
+    frame-destroy CFI_INSTRUCTION restore $w29, debug-location !444
+    RET undef $lr, debug-location !444
+
+...
+---
+name:            sha_print
+alignment:       4
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$x0', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    1
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 0
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     true
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  hasRedZone:      false
+body:             |
+  bb.0 (%ir-block.1):
+    liveins: $x0
+  
+    DBG_VALUE $x0, $noreg, !451, !DIExpression(), debug-location !452
+    renamable $x1, renamable $x2 = LDPXi renamable $x0, 0, debug-location !453 :: (load (s64) from %ir.0, !tbaa !188), (load (s64) from %ir.3, !tbaa !188)
+    $x8 = ADRP target-flags(aarch64-page) @.str.5, debug-location !458
+    renamable $x8 = ADDXri killed $x8, target-flags(aarch64-pageoff, aarch64-nc) @.str.5, 0, debug-location !458
+    renamable $x3, renamable $x4 = LDPXi renamable $x0, 2, debug-location !455 :: (load (s64) from %ir.5, !tbaa !188), (load (s64) from %ir.7, !tbaa !188)
+    renamable $x5 = LDRXui killed renamable $x0, 4, debug-location !457 :: (load (s64) from %ir.9, !tbaa !188)
+    $x0 = ORRXrs $xzr, killed $x8, 0, debug-location !458
+    DBG_VALUE $x0, $noreg, !451, !DIExpression(DW_OP_LLVM_entry_value, 1), debug-location !452
+    TCRETURNdi @printf, 0, csr_aarch64_aapcs, implicit $sp, implicit killed $x0, implicit killed $x1, implicit killed $x2, implicit killed $x3, implicit killed $x4, implicit killed $x5, debug-location !458
+
+...
