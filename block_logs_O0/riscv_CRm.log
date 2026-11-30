@@ -1,0 +1,441 @@
+================================================================================
+RISCV 基本块分析（IR元数据路径）
+================================================================================
+
+
+📌 Block 0x0 (merge)
+   Address: 0x0 - 0x40
+   Instructions: 17
+   Source lines: [10, 13, 14, 15, 17]
+   0x00000000: addi
+   0x00000004: sd
+   0x00000008: sd
+   0x0000000c: sw
+   0x00000010: sw
+   0x00000014: sw
+   0x00000018: lw
+   0x0000001c: addiw
+   0x00000020: sw
+   0x00000024: lw
+   0x00000028: sw
+   0x0000002c: lw
+   0x00000030: lw
+   0x00000034: subw
+   0x00000038: addiw
+   0x0000003c: sw
+   0x00000040: j
+
+📌 Block 0x44 (merge)
+   Address: 0x44 - 0x54
+   Instructions: 5
+   Source lines: [17]
+   0x00000044: lw
+   0x00000048: lw
+   0x0000004c: li
+   0x00000050: sd
+   0x00000054: blt
+
+📌 Block 0x58 (merge)
+   Address: 0x58 - 0x58
+   Instructions: 1
+   Source lines: [17]
+   0x00000058: j
+
+📌 Block 0x5c (merge)
+   Address: 0x5c - 0x70
+   Instructions: 6
+   Source lines: [17]
+   0x0000005c: lw
+   0x00000060: lw
+   0x00000064: slt
+   0x00000068: xori
+   0x0000006c: sd
+   0x00000070: j
+
+📌 Block 0x74 (merge)
+   Address: 0x74 - 0x7c
+   Instructions: 3
+   Source lines: [17]
+   0x00000074: ld
+   0x00000078: andi
+   0x0000007c: beqz
+
+📌 Block 0x80 (merge)
+   Address: 0x80 - 0x80
+   Instructions: 1
+   Source lines: [17]
+   0x00000080: j
+
+📌 Block 0x84 (merge)
+   Address: 0x84 - 0xa8
+   Instructions: 10
+   Source lines: [19]
+   0x00000084: ld
+   0x00000088: lw
+   0x0000008c: slli
+   0x00000090: add
+   0x00000094: lw
+   0x00000098: lw
+   0x0000009c: slli
+   0x000000a0: add
+   0x000000a4: lw
+   0x000000a8: blt
+
+📌 Block 0xac (merge)
+   Address: 0xac - 0xac
+   Instructions: 1
+   Source lines: [19]
+   0x000000ac: j
+
+📌 Block 0xb0 (merge)
+   Address: 0xb0 - 0xf0
+   Instructions: 17
+   Source lines: [21, 22, 23, 24]
+   0x000000b0: ld
+   0x000000b4: lw
+   0x000000b8: slli
+   0x000000bc: add
+   0x000000c0: lw
+   0x000000c4: ld
+   0x000000c8: lw
+   0x000000cc: slli
+   0x000000d0: add
+   0x000000d4: sw
+   0x000000d8: lw
+   0x000000dc: addiw
+   0x000000e0: sw
+   0x000000e4: lw
+   0x000000e8: addiw
+   0x000000ec: sw
+   0x000000f0: j
+
+📌 Block 0xf4 (merge)
+   Address: 0xf4 - 0x134
+   Instructions: 17
+   Source lines: [27, 28, 29]
+   0x000000f4: ld
+   0x000000f8: lw
+   0x000000fc: slli
+   0x00000100: add
+   0x00000104: lw
+   0x00000108: ld
+   0x0000010c: lw
+   0x00000110: slli
+   0x00000114: add
+   0x00000118: sw
+   0x0000011c: lw
+   0x00000120: addiw
+   0x00000124: sw
+   0x00000128: lw
+   0x0000012c: addiw
+   0x00000130: sw
+   0x00000134: j
+
+📌 Block 0x138 (merge)
+   Address: 0x138 - 0x138
+   Instructions: 1
+   Source lines: [17]
+   0x00000138: j
+
+📌 Block 0x13c (merge)
+   Address: 0x13c - 0x13c
+   Instructions: 1
+   Source lines: [33]
+   0x0000013c: j
+
+📌 Block 0x140 (merge)
+   Address: 0x140 - 0x148
+   Instructions: 3
+   Source lines: [33]
+   0x00000140: lw
+   0x00000144: lw
+   0x00000148: blt
+
+📌 Block 0x14c (merge)
+   Address: 0x14c - 0x14c
+   Instructions: 1
+   Source lines: [33]
+   0x0000014c: j
+
+📌 Block 0x150 (merge)
+   Address: 0x150 - 0x190
+   Instructions: 17
+   Source lines: [33, 35, 36, 37]
+   0x00000150: ld
+   0x00000154: lw
+   0x00000158: slli
+   0x0000015c: add
+   0x00000160: lw
+   0x00000164: ld
+   0x00000168: lw
+   0x0000016c: slli
+   0x00000170: add
+   0x00000174: sw
+   0x00000178: lw
+   0x0000017c: addiw
+   0x00000180: sw
+   0x00000184: lw
+   0x00000188: addiw
+   0x0000018c: sw
+   0x00000190: j
+
+📌 Block 0x194 (merge)
+   Address: 0x194 - 0x194
+   Instructions: 1
+   Source lines: [39]
+   0x00000194: j
+
+📌 Block 0x198 (merge)
+   Address: 0x198 - 0x1a0
+   Instructions: 3
+   Source lines: [39]
+   0x00000198: lw
+   0x0000019c: lw
+   0x000001a0: blt
+
+📌 Block 0x1a4 (merge)
+   Address: 0x1a4 - 0x1a4
+   Instructions: 1
+   Source lines: [39]
+   0x000001a4: j
+
+📌 Block 0x1a8 (merge)
+   Address: 0x1a8 - 0x1e8
+   Instructions: 17
+   Source lines: [39, 41, 42, 43]
+   0x000001a8: ld
+   0x000001ac: lw
+   0x000001b0: slli
+   0x000001b4: add
+   0x000001b8: lw
+   0x000001bc: ld
+   0x000001c0: lw
+   0x000001c4: slli
+   0x000001c8: add
+   0x000001cc: sw
+   0x000001d0: lw
+   0x000001d4: addiw
+   0x000001d8: sw
+   0x000001dc: lw
+   0x000001e0: addiw
+   0x000001e4: sw
+   0x000001e8: j
+
+📌 Block 0x1ec (merge)
+   Address: 0x1ec - 0x1f4
+   Instructions: 3
+   Source lines: [39, 46]
+   0x000001ec: li
+   0x000001f0: sw
+   0x000001f4: j
+
+📌 Block 0x1f8 (merge)
+   Address: 0x1f8 - 0x200
+   Instructions: 3
+   Source lines: [46]
+   0x000001f8: lw
+   0x000001fc: lw
+   0x00000200: blt
+
+📌 Block 0x204 (merge)
+   Address: 0x204 - 0x204
+   Instructions: 1
+   Source lines: [46]
+   0x00000204: j
+
+📌 Block 0x208 (merge)
+   Address: 0x208 - 0x234
+   Instructions: 12
+   Source lines: [48, 49, 50]
+   0x00000208: ld
+   0x0000020c: lw
+   0x00000210: slli
+   0x00000214: add
+   0x00000218: lw
+   0x0000021c: ld
+   0x00000220: add
+   0x00000224: sw
+   0x00000228: lw
+   0x0000022c: addiw
+   0x00000230: sw
+   0x00000234: j
+
+📌 Block 0x238 (merge)
+   Address: 0x238 - 0x244
+   Instructions: 4
+   Source lines: [46]
+   0x00000238: lw
+   0x0000023c: addiw
+   0x00000240: sw
+   0x00000244: j
+
+📌 Block 0x248 (merge)
+   Address: 0x248 - 0x24c
+   Instructions: 2
+   Source lines: [51]
+   0x00000248: addi
+   0x0000024c: ret
+
+📌 Block 0x250 (m_sort)
+   Address: 0x250 - 0x278
+   Instructions: 11
+   Source lines: [55, 58]
+   0x00000250: addi
+   0x00000254: sd
+   0x00000258: sd
+   0x0000025c: addi
+   0x00000260: sd
+   0x00000264: sd
+   0x00000268: sw
+   0x0000026c: sw
+   0x00000270: lw
+   0x00000274: lw
+   0x00000278: bge
+
+📌 Block 0x27c (m_sort)
+   Address: 0x27c - 0x27c
+   Instructions: 1
+   Source lines: [58]
+   0x0000027c: j
+
+📌 Block 0x280 (m_sort)
+   Address: 0x280 - 0x2b0
+   Instructions: 13
+   Source lines: [60, 61]
+   0x00000280: lw
+   0x00000284: lw
+   0x00000288: addw
+   0x0000028c: srliw
+   0x00000290: addw
+   0x00000294: sraiw
+   0x00000298: sw
+   0x0000029c: ld
+   0x000002a0: ld
+   0x000002a4: lw
+   0x000002a8: lw
+   0x000002ac: auipc
+   0x000002b0: jalr
+
+📌 Block 0x2b4 (m_sort)
+   Address: 0x2b4 - 0x2cc
+   Instructions: 7
+   Source lines: [62]
+   0x000002b4: ld
+   0x000002b8: ld
+   0x000002bc: lw
+   0x000002c0: addiw
+   0x000002c4: lw
+   0x000002c8: auipc
+   0x000002cc: jalr
+
+📌 Block 0x2d0 (m_sort)
+   Address: 0x2d0 - 0x2ec
+   Instructions: 8
+   Source lines: [64]
+   0x000002d0: ld
+   0x000002d4: ld
+   0x000002d8: lw
+   0x000002dc: addiw
+   0x000002e0: lw
+   0x000002e4: lw
+   0x000002e8: auipc
+   0x000002ec: jalr
+
+📌 Block 0x2f0 (m_sort)
+   Address: 0x2f0 - 0x2f0
+   Instructions: 1
+   Source lines: [65]
+   0x000002f0: j
+
+📌 Block 0x2f4 (m_sort)
+   Address: 0x2f4 - 0x300
+   Instructions: 4
+   Source lines: [65, 66]
+   0x000002f4: ld
+   0x000002f8: ld
+   0x000002fc: addi
+   0x00000300: ret
+
+📌 Block 0x304 (mergeSort)
+   Address: 0x304 - 0x338
+   Instructions: 14
+   Source lines: [71, 72]
+   0x00000304: addi
+   0x00000308: sd
+   0x0000030c: sd
+   0x00000310: addi
+   0x00000314: sd
+   0x00000318: sd
+   0x0000031c: sw
+   0x00000320: ld
+   0x00000324: ld
+   0x00000328: lw
+   0x0000032c: addiw
+   0x00000330: li
+   0x00000334: auipc
+   0x00000338: jalr
+
+📌 Block 0x33c (mergeSort)
+   Address: 0x33c - 0x348
+   Instructions: 4
+   Source lines: [72, 73]
+   0x0000033c: ld
+   0x00000340: ld
+   0x00000344: addi
+   0x00000348: ret
+
+📌 Block 0x34c (main)
+   Address: 0x34c - 0x39c
+   Instructions: 21
+   Source lines: [43, 75, 76, 77, 78]
+   0x0000034c: addi
+   0x00000350: sd
+   0x00000354: sd
+   0x00000358: addi
+   0x0000035c: sw
+   0x00000360: sd
+   0x00000364: lwu
+   0x00000368: lui
+   0x0000036c: addiw
+   0x00000370: and
+   0x00000374: sw
+   0x00000378: ld
+   0x0000037c: sd
+   0x00000380: lui
+   0x00000384: mv
+   0x00000388: lui
+   0x0000038c: mv
+   0x00000390: sd
+   0x00000394: li
+   0x00000398: auipc
+   0x0000039c: jalr
+
+📌 Block 0x3a0 (main)
+   Address: 0x3a0 - 0x3c0
+   Instructions: 9
+   Source lines: [43, 79]
+   0x000003a0: ld
+   0x000003a4: sd
+   0x000003a8: ld
+   0x000003ac: ld
+   0x000003b0: sub
+   0x000003b4: lui
+   0x000003b8: mv
+   0x000003bc: auipc
+   0x000003c0: jalr
+
+📌 Block 0x3c4 (main)
+   Address: 0x3c4 - 0x3ec
+   Instructions: 11
+   Source lines: [79, 80, 81]
+   0x000003c4: ld
+   0x000003c8: lw
+   0x000003cc: slli
+   0x000003d0: add
+   0x000003d4: lw
+   0x000003d8: sw
+   0x000003dc: li
+   0x000003e0: ld
+   0x000003e4: ld
+   0x000003e8: addi
+   0x000003ec: ret

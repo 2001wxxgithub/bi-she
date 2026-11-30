@@ -1,0 +1,408 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+📌 Block 0x0 (merge)
+   Address: 0x0 - 0x40
+   Instructions: 17
+   Source lines: [10, 13, 14, 15, 17]
+   0x00000000: sub
+   0x00000004: str
+   0x00000008: str
+   0x0000000c: str
+   0x00000010: str
+   0x00000014: str
+   0x00000018: ldr
+   0x0000001c: subs
+   0x00000020: str
+   0x00000024: ldr
+   0x00000028: str
+   0x0000002c: ldr
+   0x00000030: ldr
+   0x00000034: subs
+   0x00000038: add
+   0x0000003c: str
+   0x00000040: b
+
+📌 Block 0x44 (merge)
+   Address: 0x44 - 0x58
+   Instructions: 6
+   Source lines: [17]
+   0x00000044: ldr
+   0x00000048: ldr
+   0x0000004c: mov
+   0x00000050: subs
+   0x00000054: str
+   0x00000058: b.gt
+
+📌 Block 0x5c (merge)
+   Address: 0x5c - 0x5c
+   Instructions: 1
+   Source lines: [17]
+   0x0000005c: b
+
+📌 Block 0x60 (merge)
+   Address: 0x60 - 0x74
+   Instructions: 6
+   Source lines: [17]
+   0x00000060: ldr
+   0x00000064: ldr
+   0x00000068: subs
+   0x0000006c: cset
+   0x00000070: str
+   0x00000074: b
+
+📌 Block 0x78 (merge)
+   Address: 0x78 - 0x7c
+   Instructions: 2
+   Source lines: [17]
+   0x00000078: ldr
+   0x0000007c: tbz
+
+📌 Block 0x80 (merge)
+   Address: 0x80 - 0x80
+   Instructions: 1
+   Source lines: [17]
+   0x00000080: b
+
+📌 Block 0x84 (merge)
+   Address: 0x84 - 0xa0
+   Instructions: 8
+   Source lines: [19]
+   0x00000084: ldr
+   0x00000088: ldrsw
+   0x0000008c: ldr
+   0x00000090: ldr
+   0x00000094: ldrsw
+   0x00000098: ldr
+   0x0000009c: subs
+   0x000000a0: b.gt
+
+📌 Block 0xa4 (merge)
+   Address: 0xa4 - 0xa4
+   Instructions: 1
+   Source lines: [19]
+   0x000000a4: b
+
+📌 Block 0xa8 (merge)
+   Address: 0xa8 - 0xd8
+   Instructions: 13
+   Source lines: [21, 22, 23, 24]
+   0x000000a8: ldr
+   0x000000ac: ldrsw
+   0x000000b0: ldr
+   0x000000b4: ldr
+   0x000000b8: ldrsw
+   0x000000bc: str
+   0x000000c0: ldr
+   0x000000c4: add
+   0x000000c8: str
+   0x000000cc: ldr
+   0x000000d0: add
+   0x000000d4: str
+   0x000000d8: b
+
+📌 Block 0xdc (merge)
+   Address: 0xdc - 0x10c
+   Instructions: 13
+   Source lines: [27, 28, 29]
+   0x000000dc: ldr
+   0x000000e0: ldrsw
+   0x000000e4: ldr
+   0x000000e8: ldr
+   0x000000ec: ldrsw
+   0x000000f0: str
+   0x000000f4: ldr
+   0x000000f8: add
+   0x000000fc: str
+   0x00000100: ldr
+   0x00000104: add
+   0x00000108: str
+   0x0000010c: b
+
+📌 Block 0x110 (merge)
+   Address: 0x110 - 0x110
+   Instructions: 1
+   Source lines: [17]
+   0x00000110: b
+
+📌 Block 0x114 (merge)
+   Address: 0x114 - 0x114
+   Instructions: 1
+   Source lines: [33]
+   0x00000114: b
+
+📌 Block 0x118 (merge)
+   Address: 0x118 - 0x124
+   Instructions: 4
+   Source lines: [33]
+   0x00000118: ldr
+   0x0000011c: ldr
+   0x00000120: subs
+   0x00000124: b.gt
+
+📌 Block 0x128 (merge)
+   Address: 0x128 - 0x128
+   Instructions: 1
+   Source lines: [33]
+   0x00000128: b
+
+📌 Block 0x12c (merge)
+   Address: 0x12c - 0x15c
+   Instructions: 13
+   Source lines: [33, 35, 36, 37]
+   0x0000012c: ldr
+   0x00000130: ldrsw
+   0x00000134: ldr
+   0x00000138: ldr
+   0x0000013c: ldrsw
+   0x00000140: str
+   0x00000144: ldr
+   0x00000148: add
+   0x0000014c: str
+   0x00000150: ldr
+   0x00000154: add
+   0x00000158: str
+   0x0000015c: b
+
+📌 Block 0x160 (merge)
+   Address: 0x160 - 0x160
+   Instructions: 1
+   Source lines: [39]
+   0x00000160: b
+
+📌 Block 0x164 (merge)
+   Address: 0x164 - 0x170
+   Instructions: 4
+   Source lines: [39]
+   0x00000164: ldr
+   0x00000168: ldr
+   0x0000016c: subs
+   0x00000170: b.gt
+
+📌 Block 0x174 (merge)
+   Address: 0x174 - 0x174
+   Instructions: 1
+   Source lines: [39]
+   0x00000174: b
+
+📌 Block 0x178 (merge)
+   Address: 0x178 - 0x1a8
+   Instructions: 13
+   Source lines: [39, 41, 42, 43]
+   0x00000178: ldr
+   0x0000017c: ldrsw
+   0x00000180: ldr
+   0x00000184: ldr
+   0x00000188: ldrsw
+   0x0000018c: str
+   0x00000190: ldr
+   0x00000194: add
+   0x00000198: str
+   0x0000019c: ldr
+   0x000001a0: add
+   0x000001a4: str
+   0x000001a8: b
+
+📌 Block 0x1ac (merge)
+   Address: 0x1ac - 0x1b0
+   Instructions: 2
+   Source lines: [46]
+   0x000001ac: str
+   0x000001b0: b
+
+📌 Block 0x1b4 (merge)
+   Address: 0x1b4 - 0x1c0
+   Instructions: 4
+   Source lines: [46]
+   0x000001b4: ldr
+   0x000001b8: ldr
+   0x000001bc: subs
+   0x000001c0: b.gt
+
+📌 Block 0x1c4 (merge)
+   Address: 0x1c4 - 0x1c4
+   Instructions: 1
+   Source lines: [46]
+   0x000001c4: b
+
+📌 Block 0x1c8 (merge)
+   Address: 0x1c8 - 0x1ec
+   Instructions: 10
+   Source lines: [48, 49, 50]
+   0x000001c8: ldr
+   0x000001cc: ldrsw
+   0x000001d0: ldr
+   0x000001d4: ldr
+   0x000001d8: ldrsw
+   0x000001dc: str
+   0x000001e0: ldr
+   0x000001e4: subs
+   0x000001e8: str
+   0x000001ec: b
+
+📌 Block 0x1f0 (merge)
+   Address: 0x1f0 - 0x1fc
+   Instructions: 4
+   Source lines: [46]
+   0x000001f0: ldr
+   0x000001f4: add
+   0x000001f8: str
+   0x000001fc: b
+
+📌 Block 0x200 (merge)
+   Address: 0x200 - 0x204
+   Instructions: 2
+   Source lines: [51]
+   0x00000200: add
+   0x00000204: ret
+
+📌 Block 0x208 (m_sort)
+   Address: 0x208 - 0x230
+   Instructions: 11
+   Source lines: [55, 58]
+   0x00000208: sub
+   0x0000020c: stp
+   0x00000210: add
+   0x00000214: stur
+   0x00000218: str
+   0x0000021c: str
+   0x00000220: str
+   0x00000224: ldr
+   0x00000228: ldr
+   0x0000022c: subs
+   0x00000230: b.le
+
+📌 Block 0x234 (m_sort)
+   Address: 0x234 - 0x234
+   Instructions: 1
+   Source lines: [58]
+   0x00000234: b
+
+📌 Block 0x238 (m_sort)
+   Address: 0x238 - 0x260
+   Instructions: 11
+   Source lines: [60, 61]
+   0x00000238: ldr
+   0x0000023c: ldr
+   0x00000240: add
+   0x00000244: mov
+   0x00000248: sdiv
+   0x0000024c: str
+   0x00000250: ldur
+   0x00000254: ldr
+   0x00000258: ldr
+   0x0000025c: ldr
+   0x00000260: bl
+
+📌 Block 0x264 (m_sort)
+   Address: 0x264 - 0x278
+   Instructions: 6
+   Source lines: [62]
+   0x00000264: ldur
+   0x00000268: ldr
+   0x0000026c: ldr
+   0x00000270: add
+   0x00000274: ldr
+   0x00000278: bl
+
+📌 Block 0x27c (m_sort)
+   Address: 0x27c - 0x294
+   Instructions: 7
+   Source lines: [64]
+   0x0000027c: ldur
+   0x00000280: ldr
+   0x00000284: ldr
+   0x00000288: ldr
+   0x0000028c: add
+   0x00000290: ldr
+   0x00000294: bl
+
+📌 Block 0x298 (m_sort)
+   Address: 0x298 - 0x298
+   Instructions: 1
+   Source lines: [65]
+   0x00000298: b
+
+📌 Block 0x29c (m_sort)
+   Address: 0x29c - 0x2a4
+   Instructions: 3
+   Source lines: [66]
+   0x0000029c: ldp
+   0x000002a0: add
+   0x000002a4: ret
+
+📌 Block 0x2a8 (mergeSort)
+   Address: 0x2a8 - 0x2d4
+   Instructions: 12
+   Source lines: [71, 72]
+   0x000002a8: sub
+   0x000002ac: stp
+   0x000002b0: add
+   0x000002b4: stur
+   0x000002b8: str
+   0x000002bc: str
+   0x000002c0: ldur
+   0x000002c4: ldr
+   0x000002c8: ldr
+   0x000002cc: subs
+   0x000002d0: mov
+   0x000002d4: bl
+
+📌 Block 0x2d8 (mergeSort)
+   Address: 0x2d8 - 0x2e0
+   Instructions: 3
+   Source lines: [73]
+   0x000002d8: ldp
+   0x000002dc: add
+   0x000002e0: ret
+
+📌 Block 0x2e4 (main)
+   Address: 0x2e4 - 0x328
+   Instructions: 18
+   Source lines: [43, 75, 76, 77, 78]
+   0x000002e4: sub
+   0x000002e8: stp
+   0x000002ec: add
+   0x000002f0: stur
+   0x000002f4: str
+   0x000002f8: ldur
+   0x000002fc: mov
+   0x00000300: and
+   0x00000304: stur
+   0x00000308: ldur
+   0x0000030c: str
+   0x00000310: adrp
+   0x00000314: add
+   0x00000318: adrp
+   0x0000031c: add
+   0x00000320: str
+   0x00000324: mov
+   0x00000328: bl
+
+📌 Block 0x32c (main)
+   Address: 0x32c - 0x348
+   Instructions: 8
+   Source lines: [43, 79]
+   0x0000032c: ldur
+   0x00000330: str
+   0x00000334: ldr
+   0x00000338: ldr
+   0x0000033c: subs
+   0x00000340: adrp
+   0x00000344: add
+   0x00000348: bl
+
+📌 Block 0x34c (main)
+   Address: 0x34c - 0x368
+   Instructions: 8
+   Source lines: [79, 80, 81]
+   0x0000034c: ldr
+   0x00000350: ldursw
+   0x00000354: ldr
+   0x00000358: str
+   0x0000035c: mov
+   0x00000360: ldp
+   0x00000364: add
+   0x00000368: ret

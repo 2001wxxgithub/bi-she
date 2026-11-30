@@ -1,0 +1,213 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+📌 Block 0x0 (rec)
+   Address: 0x0 - 0x14
+   Instructions: 6
+   Source lines: [9, 10]
+   0x00000000: sub
+   0x00000004: stp
+   0x00000008: add
+   0x0000000c: str
+   0x00000010: ldr
+   0x00000014: cbnz
+
+📌 Block 0x18 (rec)
+   Address: 0x18 - 0x18
+   Instructions: 1
+   Source lines: [10]
+   0x00000018: b
+
+📌 Block 0x1c (rec)
+   Address: 0x1c - 0x20
+   Instructions: 2
+   Source lines: [10]
+   0x0000001c: stur
+   0x00000020: b
+
+📌 Block 0x24 (rec)
+   Address: 0x24 - 0x2c
+   Instructions: 3
+   Source lines: [11]
+   0x00000024: ldr
+   0x00000028: subs
+   0x0000002c: b.ne
+
+📌 Block 0x30 (rec)
+   Address: 0x30 - 0x30
+   Instructions: 1
+   Source lines: [11]
+   0x00000030: b
+
+📌 Block 0x34 (rec)
+   Address: 0x34 - 0x3c
+   Instructions: 3
+   Source lines: [11]
+   0x00000034: mov
+   0x00000038: stur
+   0x0000003c: b
+
+📌 Block 0x40 (rec)
+   Address: 0x40 - 0x48
+   Instructions: 3
+   Source lines: [12]
+   0x00000040: ldr
+   0x00000044: subs
+   0x00000048: b.ge
+
+📌 Block 0x4c (rec)
+   Address: 0x4c - 0x4c
+   Instructions: 1
+   Source lines: [12]
+   0x0000004c: b
+
+📌 Block 0x50 (rec)
+   Address: 0x50 - 0x58
+   Instructions: 3
+   Source lines: [13]
+   0x00000050: ldr
+   0x00000054: subs
+   0x00000058: bl
+
+📌 Block 0x5c (rec)
+   Address: 0x5c - 0x6c
+   Instructions: 5
+   Source lines: [13]
+   0x0000005c: str
+   0x00000060: ldr
+   0x00000064: mov
+   0x00000068: sdiv
+   0x0000006c: bl
+
+📌 Block 0x70 (rec)
+   Address: 0x70 - 0x80
+   Instructions: 5
+   Source lines: [13]
+   0x00000070: mov
+   0x00000074: ldr
+   0x00000078: add
+   0x0000007c: stur
+   0x00000080: b
+
+📌 Block 0x84 (rec)
+   Address: 0x84 - 0x8c
+   Instructions: 3
+   Source lines: [15]
+   0x00000084: mov
+   0x00000088: stur
+   0x0000008c: b
+
+📌 Block 0x90 (rec)
+   Address: 0x90 - 0x9c
+   Instructions: 4
+   Source lines: [17]
+   0x00000090: ldur
+   0x00000094: ldp
+   0x00000098: add
+   0x0000009c: ret
+
+📌 Block 0xa0 (loop)
+   Address: 0xa0 - 0xb8
+   Instructions: 7
+   Source lines: [20, 21, 22]
+   0x000000a0: sub
+   0x000000a4: stp
+   0x000000a8: add
+   0x000000ac: stur
+   0x000000b0: str
+   0x000000b4: str
+   0x000000b8: b
+
+📌 Block 0xbc (loop)
+   Address: 0xbc - 0xc4
+   Instructions: 3
+   Source lines: [22]
+   0x000000bc: ldr
+   0x000000c0: subs
+   0x000000c4: b.ge
+
+📌 Block 0xc8 (loop)
+   Address: 0xc8 - 0xc8
+   Instructions: 1
+   Source lines: [22]
+   0x000000c8: b
+
+📌 Block 0xcc (loop)
+   Address: 0xcc - 0xd4
+   Instructions: 3
+   Source lines: [23]
+   0x000000cc: ldr
+   0x000000d0: lsl
+   0x000000d4: bl
+
+📌 Block 0xd8 (loop)
+   Address: 0xd8 - 0xe4
+   Instructions: 4
+   Source lines: [23, 24]
+   0x000000d8: ldr
+   0x000000dc: add
+   0x000000e0: str
+   0x000000e4: b
+
+📌 Block 0xe8 (loop)
+   Address: 0xe8 - 0xf4
+   Instructions: 4
+   Source lines: [22]
+   0x000000e8: ldr
+   0x000000ec: add
+   0x000000f0: str
+   0x000000f4: b
+
+📌 Block 0xf8 (loop)
+   Address: 0xf8 - 0x104
+   Instructions: 4
+   Source lines: [25]
+   0x000000f8: ldr
+   0x000000fc: ldp
+   0x00000100: add
+   0x00000104: ret
+
+📌 Block 0x108 (main)
+   Address: 0x108 - 0x138
+   Instructions: 13
+   Source lines: [28, 29, 30, 31, 43]
+   0x00000108: sub
+   0x0000010c: stp
+   0x00000110: add
+   0x00000114: stur
+   0x00000118: str
+   0x0000011c: ldur
+   0x00000120: mov
+   0x00000124: and
+   0x00000128: stur
+   0x0000012c: ldur
+   0x00000130: str
+   0x00000134: ldur
+   0x00000138: bl
+
+📌 Block 0x13c (main)
+   Address: 0x13c - 0x15c
+   Instructions: 9
+   Source lines: [31, 32, 43]
+   0x0000013c: str
+   0x00000140: ldur
+   0x00000144: str
+   0x00000148: ldr
+   0x0000014c: ldr
+   0x00000150: subs
+   0x00000154: adrp
+   0x00000158: add
+   0x0000015c: bl
+
+📌 Block 0x160 (main)
+   Address: 0x160 - 0x174
+   Instructions: 6
+   Source lines: [33, 34]
+   0x00000160: ldr
+   0x00000164: str
+   0x00000168: mov
+   0x0000016c: ldp
+   0x00000170: add
+   0x00000174: ret

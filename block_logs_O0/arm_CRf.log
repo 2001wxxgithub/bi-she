@@ -1,0 +1,189 @@
+================================================================================
+ARM 基本块分析（IR元数据路径）
+================================================================================
+
+
+📌 Block 0x0 (fib)
+   Address: 0x0 - 0x14
+   Instructions: 6
+   Source lines: [9, 10]
+   0x00000000: sub
+   0x00000004: stp
+   0x00000008: add
+   0x0000000c: str
+   0x00000010: ldr
+   0x00000014: cbnz
+
+📌 Block 0x18 (fib)
+   Address: 0x18 - 0x18
+   Instructions: 1
+   Source lines: [10]
+   0x00000018: b
+
+📌 Block 0x1c (fib)
+   Address: 0x1c - 0x20
+   Instructions: 2
+   Source lines: [10]
+   0x0000001c: stur
+   0x00000020: b
+
+📌 Block 0x24 (fib)
+   Address: 0x24 - 0x2c
+   Instructions: 3
+   Source lines: [11]
+   0x00000024: ldr
+   0x00000028: subs
+   0x0000002c: b.ne
+
+📌 Block 0x30 (fib)
+   Address: 0x30 - 0x30
+   Instructions: 1
+   Source lines: [11]
+   0x00000030: b
+
+📌 Block 0x34 (fib)
+   Address: 0x34 - 0x3c
+   Instructions: 3
+   Source lines: [11]
+   0x00000034: mov
+   0x00000038: stur
+   0x0000003c: b
+
+📌 Block 0x40 (fib)
+   Address: 0x40 - 0x48
+   Instructions: 3
+   Source lines: [12]
+   0x00000040: ldr
+   0x00000044: subs
+   0x00000048: bl
+
+📌 Block 0x4c (fib)
+   Address: 0x4c - 0x58
+   Instructions: 4
+   Source lines: [12]
+   0x0000004c: str
+   0x00000050: ldr
+   0x00000054: subs
+   0x00000058: bl
+
+📌 Block 0x5c (fib)
+   Address: 0x5c - 0x6c
+   Instructions: 5
+   Source lines: [12]
+   0x0000005c: mov
+   0x00000060: ldr
+   0x00000064: add
+   0x00000068: stur
+   0x0000006c: b
+
+📌 Block 0x70 (fib)
+   Address: 0x70 - 0x7c
+   Instructions: 4
+   Source lines: [13]
+   0x00000070: ldur
+   0x00000074: ldp
+   0x00000078: add
+   0x0000007c: ret
+
+📌 Block 0x80 (loop)
+   Address: 0x80 - 0x98
+   Instructions: 7
+   Source lines: [16, 17, 18]
+   0x00000080: sub
+   0x00000084: stp
+   0x00000088: add
+   0x0000008c: stur
+   0x00000090: str
+   0x00000094: str
+   0x00000098: b
+
+📌 Block 0x9c (loop)
+   Address: 0x9c - 0xa4
+   Instructions: 3
+   Source lines: [18]
+   0x0000009c: ldr
+   0x000000a0: subs
+   0x000000a4: b.ge
+
+📌 Block 0xa8 (loop)
+   Address: 0xa8 - 0xa8
+   Instructions: 1
+   Source lines: [18]
+   0x000000a8: b
+
+📌 Block 0xac (loop)
+   Address: 0xac - 0xb0
+   Instructions: 2
+   Source lines: [19]
+   0x000000ac: ldr
+   0x000000b0: bl
+
+📌 Block 0xb4 (loop)
+   Address: 0xb4 - 0xc0
+   Instructions: 4
+   Source lines: [19, 20]
+   0x000000b4: ldr
+   0x000000b8: add
+   0x000000bc: str
+   0x000000c0: b
+
+📌 Block 0xc4 (loop)
+   Address: 0xc4 - 0xd0
+   Instructions: 4
+   Source lines: [18]
+   0x000000c4: ldr
+   0x000000c8: add
+   0x000000cc: str
+   0x000000d0: b
+
+📌 Block 0xd4 (loop)
+   Address: 0xd4 - 0xe0
+   Instructions: 4
+   Source lines: [21]
+   0x000000d4: ldr
+   0x000000d8: ldp
+   0x000000dc: add
+   0x000000e0: ret
+
+📌 Block 0xe4 (main)
+   Address: 0xe4 - 0x114
+   Instructions: 13
+   Source lines: [24, 25, 26, 27, 43]
+   0x000000e4: sub
+   0x000000e8: stp
+   0x000000ec: add
+   0x000000f0: stur
+   0x000000f4: str
+   0x000000f8: ldur
+   0x000000fc: mov
+   0x00000100: and
+   0x00000104: stur
+   0x00000108: ldur
+   0x0000010c: str
+   0x00000110: ldur
+   0x00000114: bl
+
+📌 Block 0x118 (main)
+   Address: 0x118 - 0x138
+   Instructions: 9
+   Source lines: [27, 28, 43]
+   0x00000118: str
+   0x0000011c: ldur
+   0x00000120: str
+   0x00000124: ldr
+   0x00000128: ldr
+   0x0000012c: subs
+   0x00000130: adrp
+   0x00000134: add
+   0x00000138: bl
+
+📌 Block 0x13c (main)
+   Address: 0x13c - 0x150
+   Instructions: 6
+   Source lines: [29, 30]
+   0x0000013c: ldr
+   0x00000140: str
+   0x00000144: mov
+   0x00000148: ldp
+   0x0000014c: add
+   0x00000150: ret
