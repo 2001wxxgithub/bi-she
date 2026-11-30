@@ -78,7 +78,16 @@ RiscvProcess64::RiscvProcess64(const ProcessParams &params,
     const Addr brk_point = roundUp(image.maxAddr(), PageBytes);
     const Addr mmap_end = 0x4000000000000000L;
     memState = std::make_shared<MemState>(this, brk_point, stack_base,
-            max_stack_size, next_thread_stack_base, mmap_end);
+            max_stack_size, next_thread_stack_base, mmap_end);   
+    // 修改为更大的值-wxx
+    //const Addr mmap_end = 0x0000800000000000L;  
+        // ============ 新增代码开始 ============
+    // 预先为 glibc 硬编码地址创建 VMA
+    Addr glibc_fixed_addr = 0x4000000000000000L;
+    Addr glibc_region_size = 128 * 1024 * 1024;  // 128MB 应该足够  
+    // 预先映射这个区域（PROT_NONE 表示不可访问，但创建了 VMA）
+    memState->mapRegion(glibc_fixed_addr, glibc_region_size, "glibc_reserved");  // wxx
+
 }
 
 RiscvProcess32::RiscvProcess32(const ProcessParams &params,

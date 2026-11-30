@@ -841,6 +841,10 @@ class BaseCPU : public ClockedObject
         statistics::Vector committedControl;
         void updateComCtrlStats(const StaticInstPtr staticInst);
 
+        // wxx- 统计提交指令数
+        statistics::Vector committedMacroInstType;  // 架构指令类型统计
+        statistics::Scalar numMacroInsts;  // 架构指令数
+
     };
 
     std::vector<std::unique_ptr<FetchCPUStats>> fetchStats;

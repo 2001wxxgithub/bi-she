@@ -1039,7 +1039,13 @@ CommitCPUStats::CommitCPUStats(statistics::Group *parent, int thread_id)
     ADD_STAT(committedInstType, statistics::units::Count::get(),
             "Class of committed instruction."),
     ADD_STAT(committedControl, statistics::units::Count::get(),
-             "Class of control type instructions committed")
+             "Class of control type instructions committed"),
+    // wxx- 统计提交指令数         
+    ADD_STAT(committedMacroInstType, statistics::units::Count::get(),
+            "Class of macro committed instruction."),
+    ADD_STAT(numMacroInsts, statistics::units::Count::get(),
+             "Number of committed macro instructions")
+    // wxx- 统计提交指令数
 {
     numInsts
         .prereq(numInsts);
@@ -1062,6 +1068,16 @@ CommitCPUStats::CommitCPUStats(statistics::Group *parent, int thread_id)
     for (unsigned i = 0; i < StaticInstFlags::Flags::Num_Flags; i++) {
         committedControl.subname(i, StaticInstFlags::FlagsStrings[i]);
     }
+    // wxx- 统计提交指令数
+    committedMacroInstType
+        .init(enums::Num_OpClass)
+        .flags(statistics::total | statistics::pdf | statistics::dist);
+    for (unsigned i = 0; i < Num_OpClasses; ++i) {
+        committedMacroInstType.subname(i, enums::OpClassStrings[i]);
+    }
+    numMacroInsts
+        .flags(statistics::nozero);
+    // wxx- 统计提交指令数
 }
 
 

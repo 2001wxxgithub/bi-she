@@ -217,3 +217,15 @@ class BaseO3CPU(BaseCPU):
     recvRespBufferSize = Param.Unsigned(
         64, "Maximum number of receive response bytes per cycle"
     )
+    # ===== Block Profiler 参数 =====
+    enable_block_profiler = Param.Bool(False, 
+        "Enable basic block profiler")
+    block_mapping_file = Param.String("", 
+        "CSV file with block PC mappings")
+    block_stats_output = Param.String("block_stats.csv", 
+        "Output file for block statistics")
+    elf_file_path = Param.String("", 
+        "elf file path")        
+    block_profiler_is_arm = Param.Bool(True,  # 新增参数
+        "Target ISA is ARM (True) or RISC-V (False)")
+    # ================================

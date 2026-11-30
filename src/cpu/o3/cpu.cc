@@ -60,6 +60,9 @@
 #include "sim/process.hh"
 #include "sim/stat_control.hh"
 #include "sim/system.hh"
+#include "base/output.hh"    // For simout
+#include "base/callback.hh"  // For registerExitCallback (如果需要)
+#include <fstream>
 
 namespace gem5
 {
@@ -114,7 +117,14 @@ CPU::CPU(const BaseO3CPUParams &params)
       globalSeqNum(1),
       system(params.system),
       lastRunningCycle(curCycle()),
-      cpuStats(this)
+      cpuStats(this),
+        // ===== 添加 Block Profiler 参数初始化 =====
+      enableBlockProfiler(params.enable_block_profiler),
+      blockMappingFile(params.block_mapping_file),
+      blockStatsOutput(params.block_stats_output),
+      blockProfilerIsArm(params.block_profiler_is_arm),
+      elfFilePath(params.elf_file_path)
+      // ==========================================
 {
     fatal_if(FullSystem && params.numThreads > 1,
             "SMT is not supported in O3 in full system mode currently.");
@@ -433,6 +443,42 @@ CPU::init()
         thread[tid]->noSquashFromTC = false;
 
     commit.setThreads(thread);
+
+    // ===== 初始化 Block Profiler =====
+    if (enableBlockProfiler) {
+        blockProfiler = new BlockProfiler(this);
+        
+        // 直接使用从 Python 传入的参数
+        blockProfiler->setTargetISA(blockProfilerIsArm);
+        blockProfiler->setElfPath(elfFilePath);
+        
+        if (!blockMappingFile.empty()) {
+            inform("BlockProfiler: Loading mapping from %s", blockMappingFile);
+            blockProfiler->loadFromCSV(blockMappingFile);
+        }
+        Addr base_offset = blockProfiler->autoDetectBaseOffset();
+        blockProfiler->setOffset(base_offset);
+        
+        // 连接到 Commit 阶段
+        commit.setBlockProfiler(blockProfiler);
+        
+        inform("BlockProfiler enabled for %s\n", 
+            blockProfilerIsArm ? "ARM" : "RISC-V");
+        // 一次性写入表格
+        registerExitCallback([this]() {
+        if (blockProfiler && !blockStatsOutput.empty()) {
+            std::ofstream out(blockStatsOutput);
+            if (out.is_open()) {
+                blockProfiler->dumpStats(out);
+                out.close();
+                inform("Exit callback: stats written to %s",
+                       blockStatsOutput);
+            }
+        } });
+    }else {
+        inform("BlockProfiler: NOT enabled (enableBlockProfiler=%d)\n", enableBlockProfiler);
+    }
+    // ==================================
 }
 
 void
@@ -738,6 +784,7 @@ CPU::drain()
     // the CPU was not able to immediately drain.
     if (!isCpuDrained())  {
         // If a thread is suspended, wake it up so it can be drained
+        inform("CPU not drained, returning Draining");
         for (auto t : threadContexts) {
             if (t->status() == gem5::ThreadContext::Suspended){
                 DPRINTF(Drain, "Currently suspended so activate %i \n",
@@ -755,6 +802,7 @@ CPU::drain()
 
         return DrainState::Draining;
     } else {
+        inform("CPU is drained, entering cleanup phase");  // 添加这行
         DPRINTF(Drain, "CPU is already drained\n");
         if (tickEvent.scheduled())
             deschedule(tickEvent);
@@ -1413,7 +1461,6 @@ CPU::scheduleThreadExitEvent(ThreadID tid)
 void
 CPU::exitThreads()
 {
-    // there must be at least one thread trying to exit
     assert(exitingThreads.size() > 0);
 
     // terminate all threads that are ready to exit
@@ -1432,7 +1479,6 @@ CPU::exitThreads()
         }
     }
 }
-
 void
 CPU::htmSendAbortSignal(ThreadID tid, uint64_t htm_uid,
         HtmFailureFaultCause cause)
