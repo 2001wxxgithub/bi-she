@@ -1,3 +1,5 @@
+
+
 # 1. 精准强制添加你需要的新文件（千万别加那些巨大的环境文件）
 git add -f configs/Hetero_core/
 git add -f analyze_blocks.py
@@ -33,3 +35,6 @@ git remote set-url origin https://github.com/2001wxxgithub/bi-she.git
 
 # 9.把另一个分支里的特定文件，直接复制到我现在所在的分支里
 git checkout branch-O1 -- src/cpu/o3/commit.cc
+
+# 10.从GitHub pull到本地
+ git pull origin main --no-rebase
