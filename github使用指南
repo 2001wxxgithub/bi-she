@@ -30,3 +30,6 @@ git checkout -- block_logs_O0/
 # 8.切回 SSH /http 地址
 git remote set-url origin git@github.com:2001wxxgithub/bi-she.git
 git remote set-url origin https://github.com/2001wxxgithub/bi-she.git
+
+# 9.把另一个分支里的特定文件，直接复制到我现在所在的分支里
+git checkout branch-O1 -- src/cpu/o3/commit.cc
