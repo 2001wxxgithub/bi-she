@@ -1,0 +1,32 @@
+# 1. 精准强制添加你需要的新文件（千万别加那些巨大的环境文件）
+git add -f configs/Hetero_core/
+git add -f analyze_blocks.py
+git add -f *.sh
+git add -f *.py
+
+# 2. 检查一下是不是只有你想要的（一定要看一眼！）
+git diff --cached --stat
+
+# 3. 提交
+git commit -m "Add configs and analysis scripts"
+
+# 4. 推送
+git push origin main
+
+# 5.查看当前所在的 Git 分支
+
+git branch  或  git status
+
+# 6.仅仅取消 Git 的追踪，保留硬盘文件。
+
+git rm -r --cached block_logs_O0/
+
+# 7.取消这次修改，改为上个commit版本
+
+git checkout -- .
+# 只恢复 block_logs_O0 目录
+git checkout -- block_logs_O0/
+
+# 8.切回 SSH /http 地址
+git remote set-url origin git@github.com:2001wxxgithub/bi-she.git
+git remote set-url origin https://github.com/2001wxxgithub/bi-she.git
