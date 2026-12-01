@@ -98,6 +98,7 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
     : DynInst(arrays, static_inst, _macroop, seq_num, _cpu)
 {
     set(pc, _pc);
+    // set(origPc, _pc);     // wxx新增：保存原始 PC
     set(predPC, pred_pc);
 }
 

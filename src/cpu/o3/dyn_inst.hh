@@ -207,6 +207,8 @@ class DynInst : public ExecContext, public RefCounted
 
     /** PC state for this instruction. */
     std::unique_ptr<PCStateBase> pc;
+        /** wxx 新增：保存原始 PC（创建时的 PC，不会被修改） */
+    // std::unique_ptr<PCStateBase> origPc;
 
     /** Values to be written to the destination misc. registers. */
     std::vector<RegVal> _destMiscRegVal;
@@ -898,6 +900,13 @@ class DynInst : public ExecContext, public RefCounted
     {
         return *pc;
     }
+
+    /** wxx 新增：获取原始 PC */
+    // const PCStateBase &
+    // origPcState() const
+    // {
+    //     return *origPc;
+    // }
 
     /** Set the PC state of this instruction. */
     void pcState(const PCStateBase &val) override { set(pc, val); }

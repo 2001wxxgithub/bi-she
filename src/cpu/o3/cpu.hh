@@ -48,6 +48,7 @@
 #include <queue>
 #include <set>
 #include <vector>
+#include <string>
 
 #include "arch/generic/pcstate.hh"
 #include "base/statistics.hh"
@@ -69,6 +70,7 @@
 #include "cpu/timebuf.hh"
 #include "params/BaseO3CPU.hh"
 #include "sim/process.hh"
+#include "cpu/o3/block_profiler.hh"
 
 namespace gem5
 {
@@ -115,6 +117,7 @@ class CPU : public BaseCPU
 
     /** Overall CPU status. */
     Status _status;
+    // ~CPU();
 
   private:
 
@@ -587,6 +590,17 @@ class CPU : public BaseCPU
     } cpuStats;
 
   public:
+      // ===== 添加 Block Profiler 成员和参数 =====
+    BlockProfiler* blockProfiler = nullptr;
+    
+    // 从 Python 传入的参数
+    bool enableBlockProfiler = false;
+    std::string blockMappingFile;
+    std::string blockStatsOutput;
+    std::string elfFilePath;
+    bool blockProfilerIsArm = true;  // 新增参数
+    // ==========================================
+    
     // hardware transactional memory
     void htmSendAbortSignal(ThreadID tid, uint64_t htm_uid,
                             HtmFailureFaultCause cause) override;

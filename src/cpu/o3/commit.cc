@@ -66,6 +66,8 @@
 #include "params/BaseO3CPU.hh"
 #include "sim/faults.hh"
 #include "sim/full_system.hh"
+#include "debug/WXX.hh"
+// #include "cpu/o3/block_profiler.hh"
 
 namespace gem5
 {
@@ -164,6 +166,12 @@ Commit::CommitStats::CommitStats(CPU *cpu, Commit *commit)
                "Number of function calls committed."),
       ADD_STAT(committedInstType, statistics::units::Count::get(),
                "Class of committed instruction"),
+    // wxx- 统计提交指令数
+      ADD_STAT(committedMacroInstType, statistics::units::Count::get(),
+               "Class of committed instruction"),
+      ADD_STAT(numMacroInsts, statistics::units::Count::get(),
+               "number of committed instruction"),
+    // wxx- 统计提交指令数
       ADD_STAT(commitEligibleSamples, statistics::units::Cycle::get(),
                "number cycles where commit BW limit reached")
 {
@@ -194,6 +202,14 @@ Commit::CommitStats::CommitStats(CPU *cpu, Commit *commit)
         .flags(total | pdf | dist);
 
     committedInstType.ysubnames(enums::OpClassStrings);
+    
+    // wxx- 统计提交指令数
+    committedMacroInstType
+        .init(commit->numThreads,enums::Num_OpClass)
+        .flags(total | pdf | dist);
+    committedMacroInstType.ysubnames(enums::OpClassStrings);
+
+    // wxx- 统计提交指令数
 }
 
 void
@@ -934,6 +950,10 @@ Commit::commitInsts()
             DPRINTF(Commit, "Retiring squashed instruction from "
                     "ROB.\n");
 
+            // if (head_inst->isControl()){
+            //     DPRINTF(WXX,"wxx : the asm %s of pc %x", head_inst->staticInst->disassemble(head_inst->pcState().instAddr()), head_inst->pcState().instAddr());
+            // }
+
             rob->retireHead(commit_thread);
 
             ++stats.commitSquashedInsts;
@@ -959,13 +979,41 @@ Commit::commitInsts()
             // Try to commit the head instruction.
             bool commit_success = commitHead(head_inst, num_committed);
 
+            // ===== wxx Block Profiler 钩子 =====
+            if (blockProfiler) {
+                    // 获取 PC
+                Addr pc = head_inst->pcState().instAddr();
+                bool isFault = head_inst->isSquashed() || (head_inst->getFault() != NoFault);
+                bool isBranch = head_inst->isControl();           
+                blockProfiler->onCommit(pc, curTick(), isBranch, isFault, commit_success);
+            }else {
+                // 如果 blockProfiler 是 NULL，也输出警告
+                static bool warned = false;
+                if (!warned) {
+                    std::cerr << "=== Commit: blockProfiler is NULL! ===" << std::endl;
+                    warned = true;
+                }
+            }
+            // ================================
+
             if (commit_success) {
                 ++num_committed;
                 cpu->commitStats[tid]
                     ->committedInstType[head_inst->opClass()]++;
-                stats.committedInstType[tid][head_inst->opClass()]++;
+                stats.committedInstType[tid][head_inst->staticInst->opClass()]++;
                 ppCommit->notify(head_inst);
-
+                // wxx- 统计提交指令数
+                if (head_inst->isLastMicroop()) {
+                        cpu->commitStats[tid]->numMacroInsts++;
+                        cpu->commitStats[tid]
+                            ->committedMacroInstType[head_inst->staticInst->opClass()]++;
+                    }               
+                if (!head_inst->isMicroop()) {
+                        stats.numMacroInsts++; 
+                        stats.committedMacroInstType[tid][head_inst->opClass()]++;
+                    }
+                    
+                // wxx- 统计提交指令数
                 // hardware transactional memory
 
                 // update nesting depth
@@ -1012,6 +1060,13 @@ Commit::commitInsts()
 
                 // Keep track of the last sequence number commited
                 lastCommitedSeqNum[tid] = head_inst->seqNum;
+            // ---- 以分支为界打印基本块 wxx-begin ----
+            //    if (head_inst->isControl()) {
+            //       fprintf(stderr, "=== BLOCK_END PC=%llx ===\n",
+            //       (unsigned long long)head_inst->pcState().instAddr());
+            //        //archName());          // "ARM" or "RISCV"
+            //    }
+            // ---- 以分支为界打印基本块 wxx-end ----
 
                 // If this is an instruction that doesn't play nicely with
                 // others squash everything and restart fetch
@@ -1378,8 +1433,9 @@ Commit::updateComInstStats(const DynInstPtr &inst)
     }
 
     // Function Calls
-    if (inst->isCall())
+    if (inst->isCall()){
         stats.functionCalls[tid]++;
+    }
 
 }
 

@@ -55,6 +55,7 @@
 #include "cpu/timebuf.hh"
 #include "enums/CommitPolicy.hh"
 #include "sim/probe/probe.hh"
+#include "cpu/o3/block_profiler.hh" 
 
 namespace gem5
 {
@@ -460,6 +461,13 @@ class Commit
     // HTM
     int htmStarts[MaxThreads];
     int htmStops[MaxThreads];
+    // ===== 添加 Block Profiler 成员 =====
+  public:
+    void setBlockProfiler(BlockProfiler* profiler) { blockProfiler = profiler; }
+    
+  private:
+    BlockProfiler* blockProfiler = nullptr;
+    // =====================================
 
     struct CommitStats : public statistics::Group
     {
@@ -490,6 +498,11 @@ class Commit
 
         /** Number of cycles where the commit bandwidth limit is reached. */
         statistics::Scalar commitEligibleSamples;
+
+        // wxx- 统计提交指令数
+        statistics::Vector2d committedMacroInstType;  // 架构指令类型统计
+        statistics::Scalar numMacroInsts;  // 架构指令数
+
     } stats;
 };
 
