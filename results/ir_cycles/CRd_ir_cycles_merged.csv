@@ -1,0 +1,10 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+loop,6,54,31
+loop,9,60,64
+loop,15,42,39
+rec,1,24178907,26885745
+rec,7,5637126,3
+rec,10,340485,343642
+rec,11,336051,168095
+rec,14,65590812,21609942
+rec,23,10180799,194014

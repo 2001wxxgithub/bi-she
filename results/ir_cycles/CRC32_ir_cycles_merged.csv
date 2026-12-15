@@ -1,0 +1,4 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+crc32file,18,180,2737681
+crc32file,22,8219628,12324903
+main,9,8,138

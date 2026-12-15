@@ -1,0 +1,11 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+parse_graph_mtx,27,4,1
+parse_graph_mtx,71,45,32
+parse_graph_mtx,76,9,38
+parse_graph_mtx,81,44,51
+parse_graph_mtx,85,518,261
+parse_graph_mtx,89,1423,3348
+parse_graph_mtx,119,495,85
+parse_graph_mtx,123,30,18
+parse_graph_mtx,127,333,346
+parse_graph_mtx,148,11,5
