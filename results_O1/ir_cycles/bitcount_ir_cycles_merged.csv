@@ -1,0 +1,13 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+AR_btbl_bitcount,1,40007,40196
+BW_btbl_bitcount,1,40211,30431
+bit_count,1,20007,40355
+bit_shifter,3,190012,40142
+bitcount,1,40246,50343
+main,27,10256,0
+main,28,0,70136
+main,35,297,323
+ntbl_bitcnt,2,30215,20182
+ntbl_bitcnt,10,69997,0
+ntbl_bitcnt,11,0,4
+ntbl_bitcount,1,50340,60334

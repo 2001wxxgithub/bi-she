@@ -1,0 +1,17 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+alloc_aligned,1,142,149
+alloc_aligned,6,8,4
+alloc_aligned,17,2,0
+alloc_aligned.52,1,144,149
+alloc_aligned.52,8,5,7
+check_seed,0,5,6
+knuth_shuffle,1,810,898
+knuth_shuffle,9,18375971,18533756
+knuth_shuffle,21,0,3
+knuth_shuffle,25,1,0
+parse_args,5,224,307
+random_unique_gen,1,1,0
+random_unique_gen,8,148,0
+random_unique_gen,9,0,4
+seed_generator,1,4,153
+task_queue_init,1,159,22

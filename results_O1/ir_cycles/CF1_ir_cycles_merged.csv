@@ -1,0 +1,10 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+func_loopy,2,73,245
+func_loopy,4,257,191
+func_loopy,7,32,1
+func_loopy,14,248,249
+func_loopy,27,32,64
+func_no_loopy,1,202,172
+loop,3,69,23
+loop,14,48,46
+loopy_helper,2,2091,2645

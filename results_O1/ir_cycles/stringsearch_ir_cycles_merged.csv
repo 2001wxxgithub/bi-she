@@ -1,0 +1,17 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+init_search,1,30,31
+init_search,6,59,194
+init_search,7,0,336
+init_search,8,243,0
+init_search,12,0,102
+init_search,13,148,0
+main,1,56,100
+main,8,20,28
+main,10,28,55
+strsearch,1,424,367
+strsearch,7,7,46
+strsearch,9,668,195
+strsearch,12,828,2717
+strsearch,23,93,159
+strsearch,28,19,6
+strsearch,33,112,138

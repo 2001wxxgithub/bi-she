@@ -1,0 +1,14 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+m_sort,4,274,416
+m_sort,7,1711,1968
+merge,5,330,235
+merge,28,1537,2782
+merge,40,134,46
+merge,42,2572,2417
+merge,48,55,116
+merge,58,472,0
+merge,61,0,390
+merge,68,373,0
+merge,71,929,0
+merge,72,0,780
+merge,74,0,668

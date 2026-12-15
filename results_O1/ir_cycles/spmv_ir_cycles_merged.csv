@@ -1,0 +1,9 @@
+FunctionName,IR_ID,ARM_ir_cycles,RISCV_ir_cycles
+main,69,3,162
+main,71,35,0
+main,85,0,234
+main,87,201,0
+main,99,1,0
+parse_csr_mtx,12,4,0
+parse_csr_mtx,59,345,0
+parse_csr_mtx,61,0,431
